@@ -19,6 +19,8 @@ A quality harness is not only a set of hooks for an agent. It is a way of seeing
 | Change | Hours to days | People agree the spec before work starts and review the outcome | The commit and CI gates; [spec traceability](concepts-spec-traceability.md) |
 | Agent | Seconds to minutes | The agent, within the rules | The tool, edit and stop gates; see [the agent loop](concepts-agent-loop.md) |
 
+Each loop is a habit at its own scale. The agent checks after every edit; each change is specced and reviewed; the project learns from what slipped through. Small habits, repeated, add up to quality.
+
 The inner loops turn fast and often. That is where machines are strongest, so most checks live there. The outer loops turn slowly and carry the decisions that need judgment: what to build, whether the result is right, and what to change next time.
 
 ## Where people stay in the loop
@@ -46,4 +48,4 @@ Working with agents also turns a mirror on how we work. Writing down what "good"
 
 ## Further reading
 
-Build, measure, learn (*The Lean Startup*); fast and slow thinking (*Thinking, Fast and Slow*); and systems that loop back on themselves (Hofstadter). See [ideas behind the harness](https://brylie.github.io/agent-quality-harness/background/ideas/).
+Build, measure, learn (*The Lean Startup*); habits that compound (*Atomic Habits*); fast and slow thinking (*Thinking, Fast and Slow*); and systems that loop back on themselves (Hofstadter). See [ideas behind the harness](https://brylie.github.io/agent-quality-harness/background/ideas/).

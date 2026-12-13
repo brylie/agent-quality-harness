@@ -15,6 +15,8 @@ A hook is a command that the coding agent runs at a fixed point in its work, suc
 
 Hooks are deterministic. The model cannot skip them or talk its way past them, which is why they suit quality checks better than instructions do.
 
+A hook works like a habit anchored to something you already do: after every edit, run the fast checks. The agent does not have to remember; the habit is built into the work.
+
 *Diagram: The agent loop. Every tool call passes the tool gate and every edit passes the edit gate, whose messages go back to the agent. The agent cannot finish until the stop gate passes; failures send it back to work.*
 
 Coding agents such as Claude Code, OpenAI Codex, GitHub Copilot and Google Antigravity can run commands at fixed points, called hooks. They give the quality harness three [gates](concepts-terms.md) inside the agent:

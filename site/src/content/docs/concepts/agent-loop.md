@@ -16,6 +16,8 @@ A hook is a command that the coding agent runs at a fixed point in its work, suc
 
 Hooks are deterministic. The model cannot skip them or talk its way past them, which is why they suit quality checks better than instructions do.
 
+A hook works like a habit anchored to something you already do: after every edit, run the fast checks. The agent does not have to remember; the habit is built into the work.
+
 <svg viewBox="0 0 760 300" role="img" aria-label="The agent loop. Every tool call passes the tool gate and every edit passes the edit gate, whose messages go back to the agent. The agent cannot finish until the stop gate passes; failures send it back to work." style="width:100%;height:auto;font-family:inherit">
   <defs><marker id="aqh-l-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--sl-color-gray-3)"/></marker></defs>
   <g font-size="12.5" fill="var(--sl-color-white)" text-anchor="middle">
