@@ -288,3 +288,10 @@ test('a fence closes only with its own character, so prose after a mixed line is
   assert.equal(r.status, 1);
   assert.match(r.stderr, /\[\^missing\] has no definition/);
 });
+
+test('fences are read in document order, so a backtick line inside a tilde fence does not hide prose', () => {
+  const body = ['~~~', '```', '~~~', 'Prose [^missing]', '```'].join('\n');
+  const r = run(repo({ 'site/src/content/docs/a/one.md': page('One', '', body) }));
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /\[\^missing\] has no definition/);
+});

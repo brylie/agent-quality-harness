@@ -158,18 +158,35 @@ for (const page of pages) {
   }
 }
 
+// Removes fenced code and inline code, so example syntax is not read as
+// content. Fences are read line by line, in document order (CommonMark): a
+// fence closes only with its own character, at least as long, and nothing
+// else on the line. Text inside a fence, including other fence markers, is
+// code.
+function withoutCode(body) {
+  const kept = [];
+  let open = null;
+  for (const line of body.split('\n')) {
+    const fence = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
+    if (open) {
+      if (fence && fence[1][0] === open[0] && fence[1].length >= open.length && fence[2].trim() === '') open = null;
+      continue;
+    }
+    if (fence && !(fence[1][0] === '`' && fence[2].includes('`'))) {
+      open = fence[1];
+      continue;
+    }
+    kept.push(line);
+  }
+  return kept.join('\n').replace(/`[^`\n]*`/g, '');
+}
+
 // Footnotes hold a page's sources (see /contributing/writing-docs/). Every
 // reference needs a definition, every definition is used, and every
 // definition links to its source, so a reader or agent can check the claim.
 // Code is ignored, because "[^x]" there is example text, not a footnote.
 for (const page of pages) {
-  // Fenced code may use backticks or tildes (CommonMark).
-  const text = page.body
-    // A fence closes only with the same character, at least as long, and
-    // nothing after it, so a mixed line like "~~~```" does not close it.
-    .replace(/^ {0,3}(`{3,})[^\n]*\n[\s\S]*?^ {0,3}\1`*[ \t]*$/gm, '')
-    .replace(/^ {0,3}(~{3,})[^\n]*\n[\s\S]*?^ {0,3}\1~*[ \t]*$/gm, '')
-    .replace(/`[^`\n]*`/g, '');
+  const text = withoutCode(page.body);
   const defs = new Map();
   // A definition may continue on indented lines, so read those too.
   for (const [, id, source] of text.matchAll(/^\[\^([^\]\s]+)\]:[ \t]*(.*(?:\n(?: {2,}|\t).*)*)/gm)) {
