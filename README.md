@@ -46,7 +46,7 @@ There is no single official setup. Most projects already have many checks; the s
 | Commit | On commit and push | The quick checks |
 | CI | On every pull request | Everything, including slow checks |
 
-Every gate calls the same tasks, so a check that passes for the agent passes the same way in CI.
+Every gate calls the same tasks, so a check that passes for the agent passes the same way in CI. People and agents meet the same checks and get the same explanations: one standard, whoever makes the change.
 
 ## Works with your coding agent
 

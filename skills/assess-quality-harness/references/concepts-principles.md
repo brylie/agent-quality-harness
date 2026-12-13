@@ -3,9 +3,9 @@
 
 # Principles
 
-Eight rules that shape every other choice on this site, with the reason for each.
+Nine rules that shape every other choice on this site, with the reason for each.
 
-Eight principles shape every other choice on this site. Each comes with its reason. A rule without a reason gets followed badly, or dropped the first time it is inconvenient.
+Nine principles shape every other choice on this site. Each comes with its reason. A rule without a reason gets followed badly, or dropped the first time it is inconvenient.
 
 1. **Tools enforce, prose explains.** Agents often skip or misread instruction files. Anything a machine can check goes into a tool. The instruction file stays short and covers intent and navigation.
 2. **Every rule carries its reason.** A failure message says what is wrong, why it matters and how to fix it. Agents fix explained failures correctly far more often. People six months later understand the rule too.
@@ -15,3 +15,4 @@ Eight principles shape every other choice on this site. Each comes with its reas
 6. **Exceptions are official.** A waiver has a reason, an owner and an expiry date, and a check enforces all three. Otherwise people and agents switch rules off quietly.
 7. **Add rules after real failures, and delete rules that stop earning their place.** Each rule costs runtime, noise and attention. Start small and grow from evidence. Rules are policies, and a policy can become the [constraint](https://brylie.github.io/agent-quality-harness/concepts/constraints/#rules-can-be-the-constraint) that holds the whole system back. Fixing the same agent mistake by hand every week is working *in* the system; turning it into a check is working *on* it.
 8. **People stay in the loop where judgment matters.** Machines check what can be defined. People decide the intent, agree the spec, review the outcome and learn from what went wrong. The harness exists to free attention for those steps, not to replace them. See [the life cycle](https://brylie.github.io/agent-quality-harness/concepts/life-cycle/).
+9. **The same checks for everyone with agency.** An agent here means anyone who can act on the project: a coding agent, an engineer, or a product owner who now edits specs and docs in the repository. All of them meet the same checks, with the same explanations. Agent hooks call the same tasks as the git hooks and CI, so a commit is judged the same way whoever made it. This keeps one standard instead of two. It also means people get the feedback agents get: what failed, why, and how to fix it. And anyone can contest a rule. Nobody edits a policy to get past it in the moment, but anyone can propose a change, reviewed like any other change. That is how the rules improve instead of hardening.
