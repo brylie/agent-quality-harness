@@ -62,6 +62,7 @@ Protected files are a boundary between the agent and the rules that judge it. Wi
 
 - **Let the compiler enforce it where it can.** A separate package or crate per layer means code cannot import what its package does not depend on. But a dependency is one line in a manifest, which anyone can add. So pair the split with a check on which packages may depend on which, or make the manifests protected files.
 - **Otherwise, declare the rule.** Tools like dependency-cruiser and import-linter read a short list of allowed and forbidden directions.
+- **Fail when a rule matches nothing.** A rule about `src/payment/` passes forever once an agent renames the folder to `src/payments/`. Check that every boundary rule still matches some files, or use a tool that fails on empty matches.
 - **Explain every failure.** Say which import broke which rule, and where the code should go instead, for example "core must not import ui; move shared types to core/types." Agents fix explained failures correctly far more often.
 - **Start with one boundary.** The most important layer rule in the project is enough. Add more after a real violation slips through.
 

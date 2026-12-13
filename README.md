@@ -2,6 +2,8 @@
 
 **Quality gates for agent-written code.** Keep complexity, drift and over-engineering in check with deterministic checks that run inside your coding agent, in git hooks and in CI. Your agent fixes what fails; you review what matters.
 
+This project checks the code that coding agents write. It is not a tool for evaluating how AI agents behave at runtime, which some projects with similar names do.
+
 [![Checks](https://github.com/brylie/agent-quality-harness/actions/workflows/checks.yml/badge.svg)](https://github.com/brylie/agent-quality-harness/actions/workflows/checks.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Docs](https://img.shields.io/badge/docs-site-blueviolet.svg)](https://brylie.github.io/agent-quality-harness/)

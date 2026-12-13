@@ -39,6 +39,8 @@ Gaming is not rare. One evaluation saw a frontier model game its scoring in abou
 - A test's expected value changed in the same change as the code it tests. See [refactor or change behavior](/concepts/refactor-or-change/).
 - A suppression, cast or coverage exclusion was added. See [suppressions](/concepts/suppressions/).
 
+For TypeScript and JavaScript, assertrust flags removed or loosened checks, skipped tests and relaxed CI gates in a diff.[^assertrust] For other languages, a small collector can count tests, skip markers and assertions before and after the change, for a policy to compare.
+
 These do not all have to block. Some have honest reasons, so many work better as warnings that a reviewer must see and accept.
 
 **3. Measure more than one thing.** One number is easy to move. Two that check each other are much harder: coverage with mutation testing, complexity with module size, tests with [spec traceability](/concepts/spec-traceability/). Gaming one shows up in the other. See [test coverage](/concepts/coverage/).
@@ -62,3 +64,4 @@ Agents game checks most when they see no other way to finish. Tell the agent pla
 [^metr-hacking]: Sydney Von Arx, Lawrence Chan and Beth Barnes, [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/), METR, 2025.
 [^impossiblebench]: Ziqian Zhong, Aditi Raghunathan and Nicholas Carlini, [ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases](https://arxiv.org/abs/2510.20270), 2025.
 [^cot-monitoring]: Bowen Baker and others, [Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation](https://arxiv.org/abs/2503.11926), OpenAI, 2025.
+[^assertrust]: BeyondFolder, [assertrust](https://github.com/BeyondFolder/assertrust), checked December 2026.

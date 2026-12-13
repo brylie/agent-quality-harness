@@ -55,7 +55,7 @@ Keep the tools a project already uses. Switch only when a tool cannot do a job y
 | Lint | Ruff |
 | Types | ty, Pyrefly, mypy, basedpyright |
 | API bans with reasons | Ruff banned imports, ast-grep |
-| Complexity | Ruff McCabe (C901) |
+| Complexity | Ruff McCabe (C901) for cyclomatic complexity; complexipy for cognitive complexity, with a diff mode that blocks regressions against a git reference[^complexipy] |
 | Layer boundaries | import-linter |
 | Dependencies | osv-scanner, pip-audit |
 | Dead code | Vulture |
@@ -72,3 +72,5 @@ Keep the tools a project already uses. Switch only when a tool cannot do a job y
 - **Rust boundaries are strong, but not complete.** Put each layer in its own crate, and code cannot import a crate it does not depend on. But anyone can add that dependency to `Cargo.toml`. So also check which crates may depend on which, or make the manifests protected files.
 - **Complexity tools disagree.** The same numeric limit flags different functions in different tools. Pick one tool and use it with a ratchet, rather than tuning one number.
 - **Fast tools matter for agents.** A check that runs after every edit must be fast. Linters written in Rust or Go (Oxlint, Biome, Ruff) are fast enough for this; slower ones belong at task end.
+
+[^complexipy]: rohaquinlop, [complexipy](https://github.com/rohaquinlop/complexipy), checked December 2026.

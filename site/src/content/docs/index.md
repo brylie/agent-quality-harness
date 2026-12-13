@@ -13,6 +13,8 @@ hero:
       variant: minimal
 ---
 
+Agent Quality Harness checks the code that coding agents write. It is not a tool for evaluating how AI agents behave at runtime; some projects with similar names do that.
+
 ## The problem
 
 Coding agents started by completing single lines. Then we asked them questions. Then they began writing whole changes, which we reviewed one session at a time. Now teams run many agent sessions in parallel, and some are moving towards a software factory, where people set the specs and review at key points.
