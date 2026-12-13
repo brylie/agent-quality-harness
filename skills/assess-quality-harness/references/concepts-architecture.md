@@ -28,15 +28,15 @@ A policy reads facts and returns pass or fail, with a message. Policies can be:
 
 Rego is optional. A short script is fine for a small project. Rego pays off when several projects share the same policies.
 
-## Runners
+## Runners and gates
 
-The same checks run at three moments:
+Three runners carry the checks to the [gates](concepts-terms.md):
 
-| Runner | When | What runs |
+| Runner | Gates | What runs |
 | --- | --- | --- |
-| Agent hooks | After each edit; when the agent stops | Fast checks on the edited file; the full check |
-| Git hooks | On commit and push | The quick checks |
-| CI | On every pull request | Everything, including slow checks |
+| Agent hooks | Tool, edit and stop gates | Protected-file guard; fast checks on the edited file; the full check |
+| Git hooks | Commit gate | The quick checks |
+| CI | CI gate | Everything, including slow checks |
 
 Every runner calls the same named tasks, for example `mise run check`. So a check that passes locally passes the same way in CI, and the agent sees the same message a person would.
 

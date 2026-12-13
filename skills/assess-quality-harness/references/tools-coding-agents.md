@@ -7,14 +7,9 @@ Running the same checks from Claude Code, OpenAI Codex, GitHub Copilot and Googl
 
 The checks on this site work with any coding agent. Keep them in your task runner, such as `mise run check`, and give each agent a small hook file that calls the same tasks. Then a team can use several agents, and switch between them, without changing its rules.
 
-## Two meanings of "harness"
+## Words used here
 
-The word has two meanings, and this site uses both:
-
-- **Agent harness**: the tool that runs a model as a coding agent, such as Claude Code or Codex. It gives the model tools, permissions and hooks.
-- **Quality harness**: the checks described on this site. It runs inside an agent harness, through its hooks, and outside it, in git hooks and CI.
-
-Elsewhere on this site, "harness" means the quality harness, and the tools are called coding agents.
+A coding agent comes with a base harness: its tools, permissions and hooks. The quality harness on this site adds checks to it, through those hooks, and also runs outside it, in git hooks and CI. See [terms](concepts-terms.md) for how this site uses "harness", "gate" and "check".
 
 ## What each agent offers
 
@@ -31,19 +26,19 @@ Each agent name links to its hooks documentation. For the full list of instructi
 
 `AGENTS.md` is the common ground. Write the instructions once there. For Claude Code, add a `CLAUDE.md` containing the single line `@AGENTS.md`.
 
-## The three moments, by agent
+## The gates, by agent
 
-The [agent loop](concepts-agent-loop.md) runs checks at three moments. Each agent names its events differently:
+The [agent loop](concepts-agent-loop.md) has three gates inside the agent. Each agent names its events differently:
 
-| Moment | Claude Code | Codex | Copilot | Antigravity |
+| Gate | Claude Code | Codex | Copilot | Antigravity |
 | --- | --- | --- | --- | --- |
-| Before a tool call: block edits to protected files | `PreToolUse` | `PreToolUse` | `preToolUse` | `PreToolUse` |
-| After an edit: fast checks on the file | `PostToolUse` | `PostToolUse` | `postToolUse` | `PostToolUse` |
-| When the agent stops: full check, keep working on failure | `Stop` | `Stop` | `agentStop` | `Stop` |
+| Tool gate: block edits to protected files | `PreToolUse` | `PreToolUse` | `preToolUse` | `PreToolUse` |
+| Edit gate: fast checks on the file | `PostToolUse` | `PostToolUse` | `postToolUse` | `PostToolUse` |
+| Stop gate: full check, keep working on failure | `Stop` | `Stop` | `agentStop` | `Stop` |
 
 Differences that matter:
 
-- **Keeping the agent working.** Claude Code, Codex and Antigravity document a way for a stop hook to send the agent back to work with the failures. Copilot's documentation describes `agentStop` but not a way to continue, so rely on CI to catch what the full check finds.
+- **Keeping the agent working.** Claude Code, Codex and Antigravity document a way for the stop gate to send the agent back to work with the failures. Copilot's documentation describes `agentStop` but not a way to continue, so rely on the CI gate to catch what the full check finds.
 - **Where hooks run.** Copilot's cloud agent supports only some of the events its CLI supports. Check the hooks reference for the surface you use.
 - **Hooks are not a security boundary.** Codex's documentation calls tool hooks "a useful guardrail, not a complete enforcement boundary." The same is true for every agent. Code owners and CI on protected files are the backstop.
 

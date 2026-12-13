@@ -6,15 +6,15 @@ sidebar:
 skills: [assess-quality-harness]
 ---
 
-Checks in CI find problems after the agent has finished and built more code on top of them. Checks inside the agent's loop find them at the moment they appear, when they are cheapest to fix.
+The CI gate finds problems after the agent has finished and built more code on top of them. Gates inside the agent's loop find them at the moment they appear, when they are cheapest to fix.
 
 ## Hooks
 
-Coding agents such as Claude Code, OpenAI Codex, GitHub Copilot and Google Antigravity can run commands at fixed points. Most have hooks for these moments:
+Coding agents such as Claude Code, OpenAI Codex, GitHub Copilot and Google Antigravity can run commands at fixed points, called hooks. They give the quality harness three [gates](/concepts/terms/) inside the agent:
 
-- **Before a tool call.** Block an edit to a protected file, or a destructive git command.
-- **After a file edit.** Run the formatter and a fast lint on that file. Keep this under a second.
-- **When the agent stops.** Run the full check. If anything fails, the errors go back to the agent and it keeps working.
+- **Tool gate**, before a tool call. Block an edit to a protected file, or a destructive git command.
+- **Edit gate**, after a file edit. Run the formatter and a fast lint on that file. Keep this under a second.
+- **Stop gate**, when the agent says it is done. Run the full check. If anything fails, the errors go back to the agent and it keeps working.
 
 The event names differ between agents, but the checks stay the same; only the hook file differs. See [coding agents](/tools/coding-agents/) for each agent's events and files.
 

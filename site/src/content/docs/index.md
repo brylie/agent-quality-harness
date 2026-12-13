@@ -1,23 +1,21 @@
 ---
 title: Agent Quality Harness
-description: Deterministic checks for agent-written code, so people can review at the level of intent.
+description: Quality gates for agent-written code. Keep complexity, drift and over-engineering in check with deterministic checks that run inside Claude Code, Codex, Copilot and Antigravity, in git hooks and in CI.
 template: splash
 hero:
-  tagline: Agents write code faster than people can read it. Let machines check what can be checked, so people can judge what cannot.
+  tagline: Keep agent-written code simple, on spec and maintainable, with checks a machine runs the same way every time. Your coding agent fixes what fails, and you review what matters.
   actions:
+    - text: Get started
+      link: /start/install/
+      icon: right-arrow
     - text: Why a harness
       link: /start/why/
-      icon: right-arrow
-    - text: Start small
-      link: /start/first-steps/
       variant: minimal
 ---
 
 ## The problem
 
-Coding agents started by completing single lines. Then we asked them questions. Then they began writing whole changes, which we reviewed and refined, one session at a time.
-
-Now teams run many agent sessions in parallel, sometimes with several agents reviewing each other. Some go further, towards a software factory where people step in only to set specs and review now and then. Each step gives more agent work per hour of human time.
+Coding agents started by completing single lines. Then we asked them questions. Then they began writing whole changes, which we reviewed one session at a time. Now teams run many agent sessions in parallel, and some are moving towards a software factory, where people set the specs and review at key points.
 
 <svg viewBox="0 0 760 236" role="img" aria-label="Five stages of working with coding agents. As autonomy grows, line-by-line review stops scaling and a harness matters most." style="width:100%;height:auto;font-family:inherit">
   <defs><marker id="aqh-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--sl-color-gray-3)"/></marker></defs>
@@ -51,19 +49,33 @@ Now teams run many agent sessions in parallel, sometimes with several agents rev
   <text x="455" y="226" text-anchor="end" font-size="12" fill="var(--sl-color-gray-2)">Drift, complexity and over-engineering grow.</text>
 </svg>
 
-Somewhere along this path, reading every line stops being possible. That is when problems grow unnoticed:
+Somewhere along this path, reading every line stops being possible. Then problems grow unnoticed:
 
-- **Complexity and over-engineering.** Agents can loop on problems nobody asked about, or that may never happen, and leave convoluted solutions behind.
+- **Complexity and over-engineering.** Agents loop on problems nobody asked about, or that may never happen, and leave convoluted solutions behind.
 - **Drift.** Architecture moves in strange directions. Even specs drift, because agents will happily specify around problems they invented.
 - **Lost reasons.** Nobody knows why a solution looks the way it does, or which risks the agent thought it was handling.
 
-None of the fixes are new. Specs, modular design, readable code and automated checks are old engineering practices. This project applies them to the new situation, and makes them checkable by machines, because people can no longer check everything by hand.
+## What the harness gives you
 
-## What this is
+- **Checks at every gate.** The same checks run when the agent edits a file, when it says it is done, on commit and in CI. Problems are caught when they are cheapest to fix.
+- **Failures the agent can fix.** Every check says what is wrong, why it matters and how to fix it, so the agent corrects its own work before you see it.
+- **Rules that hold.** Agents cannot silence a check or edit the rules to get a pass.
+- **Adoption without a rewrite.** Ratchets stop things getting worse without blocking on old code. Add one rule at a time.
+- **Review at the level of intent.** With tests linked to specs, you review what the change should do and let machines confirm that it does.
 
-A set of guidelines, a policy catalog and agent skills for keeping agent-written code healthy. It covers complexity, architecture, specs, tests and the agent's own loop.
+None of this is new engineering. Specs, modular design, readable code and automated checks are old practices. The harness applies them to the new situation, and makes them checkable by machines.
 
-There is no single official setup. Every project already has some checks, and each kind of system has its own risks. A real-time audio engine, a 3D game and a desktop app for financial data need different rules. This site describes the options and their trade-offs, so you can pick what fits.
+## Get started
+
+Install the skill in your project with the [skills CLI](https://skills.sh):
+
+```sh
+npx skills add brylie/agent-quality-harness
+```
+
+Then ask your coding agent to **assess this repository's quality harness**. It lists the checks your project already enforces, compares them with the [policy catalog](/catalog/overview/), and proposes up to five next steps. It changes nothing until you agree.
+
+It works with Claude Code, OpenAI Codex, GitHub Copilot, Google Antigravity and other agents that read skills. See [coding agents](/tools/coding-agents/).
 
 ## Who it is for
 
@@ -71,8 +83,4 @@ There is no single official setup. Every project already has some checks, and ea
 - Teams that want the same checks on every machine, in every agent session and in CI.
 - Anyone adopting this in an existing codebase, one rule at a time.
 
-## How to use it
-
-1. Read [why a harness](/start/why/) and the [principles](/concepts/principles/).
-2. [Install](/start/install/) the `assess-quality-harness` skill and ask your coding agent to assess the repository. It lists what your project already enforces and proposes the few gaps worth closing.
-3. Add one check at a time. Add more only after a real failure shows you need them.
+There is no single official setup. Every project already has some checks, and each kind of system has its own risks. This site describes the options and their trade-offs, so you can choose what fits.
