@@ -2,7 +2,7 @@
 title: The agent loop
 description: Running checks while the agent works, and stopping it from weakening the checks.
 sidebar:
-  order: 9
+  order: 10
 skills: [assess-quality-harness]
 ---
 

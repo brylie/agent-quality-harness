@@ -1,0 +1,67 @@
+---
+title: The organization is a loop too
+description: When code gets cheap, the slowest part of delivery is often process, not code. The same ideas that steer agents can steer release and governance.
+sidebar:
+  order: 7
+---
+
+Code has rarely been the constraint in software delivery. It was simply the part everyone could see. When agents make code cheap, the narrow point shows up wherever work waits longest. In many organizations that is quality assurance, security review or release approval.
+
+Many teams know the shape. They plan in sprints and work in small steps, inside an organization that releases a few times a year through slow approval processes. Forrester's Dave West called this *water-scrum-fall*: agile in the middle, waterfall at both ends.[^water-scrum-fall] Agents speed up the middle. The ends stay as slow as before, and the queues in front of them grow. See [constraints and flow](/concepts/constraints/).
+
+## A loop that feeds itself
+
+<svg viewBox="0 0 760 300" role="img" aria-label="A reinforcing loop. Slow approvals lead to bigger batches. Bigger batches carry more risk per release. More risk brings more governance, and more governance slows approvals further. Small changes that carry their own evidence break the loop." style="width:100%;height:auto;font-family:inherit">
+  <defs><marker id="aqh-org-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--sl-color-gray-3)"/></marker></defs>
+  <g fill="none" stroke-width="1.5" stroke="var(--sl-color-gray-4)">
+    <rect x="280" y="20" width="200" height="56" rx="8"/>
+    <rect x="520" y="122" width="200" height="56" rx="8"/>
+    <rect x="280" y="224" width="200" height="56" rx="8"/>
+    <rect x="40" y="122" width="200" height="56" rx="8"/>
+  </g>
+  <g fill="none" stroke="var(--sl-color-gray-3)" stroke-width="1.75" marker-end="url(#aqh-org-arrow)">
+    <path d="M480 48Q610 48 616 118"/>
+    <path d="M620 178Q620 252 484 252"/>
+    <path d="M280 252Q144 252 140 182"/>
+    <path d="M140 122Q140 48 276 48"/>
+  </g>
+  <g text-anchor="middle" font-size="14" font-weight="600" fill="var(--sl-color-white)">
+    <text x="380" y="53">Slow approvals</text>
+    <text x="620" y="155">Bigger batches</text>
+    <text x="380" y="257">More risk per release</text>
+    <text x="140" y="155">More governance</text>
+  </g>
+  <text x="380" y="146" text-anchor="middle" font-size="13" font-weight="600" fill="var(--sl-color-gray-2)">Each turn makes it worse</text>
+  <text x="380" y="170" text-anchor="middle" font-size="12" font-weight="600" fill="var(--sl-color-accent-high)">Break it: small changes with evidence</text>
+</svg>
+
+Slow approvals push teams to release many changes at once. Big releases are risky, so the organization adds more review and sign-off. That slows approvals further, and the next release is bigger still. Donella Meadows called this a *reinforcing loop*: each turn strengthens the next.
+
+The research does not support the intuition behind it. DORA found that heavyweight change approval, such as a change advisory board, hurts delivery performance, and found no evidence that it lowers the rate of failed changes.[^dora-approval] Bigger, rarer releases are part of the problem, not the protection they seem.
+
+## Evidence as code
+
+Governance asks a reasonable question: how do we know this change is safe? Today, people answer it by hand, release by release.
+
+A harness already produces much of the answer, for every change, as data. Its collectors record facts: the tests passed, the boundaries held, no new suppressions appeared, new dependencies were checked. Its policies decide pass or fail on those facts, the same way every time. See [architecture](/concepts/architecture/).
+
+That evidence can travel with each change. Governance then moves from reviewing each release to two other jobs: agreeing on the rules the policies enforce, and auditing by surprise to check that the evidence means what it claims. This is the same split between machines and people that the harness uses for code review. The industry calls it *policy as code* or *continuous compliance*.
+
+Small changes make this work. A small change with its evidence attached is easy to approve, easy to undo and easy to understand. It breaks the loop above at its first step.
+
+## The bottleneck keeps moving
+
+Each fix moves the constraint. Speed up code, and review becomes the narrow point. Automate the mechanical part of review, and QA or security review takes its place. Then release approval. Then deciding what to build. This is the fifth focusing step, at the scale of the whole organization: start again, and watch for rules that outlived the constraint they were made for. See [the inertia trap](/concepts/constraints/#the-five-focusing-steps).
+
+## Making it visible
+
+Most of this is invisible from inside one team. A team sees its own sprint, not the months its work waits for release. Three practices help:
+
+- **Map where work waits.** Follow one change from idea to users, and write down how long it was worked on and how long it waited at each step. The waiting usually dwarfs the working.
+- **Measure the whole flow.** Time from idea to users, and how much is waiting at each step, says more than any team's own speed. See [queues and batch size](/concepts/queues/).
+- **Price the delay.** For work waiting on approval, ask what a week of waiting costs. It turns "the process is slow" into a number people can weigh against the risk the process guards against.
+
+The practical advice on this site stays with agents and automation. But the same ideas apply all the way up: closed loops, short delays, small batches and evidence that a machine can check.
+
+[^water-scrum-fall]: Dave West, [Water-Scrum-Fall Is The Reality Of Agile For Most Organizations Today](https://www.forrester.com/report/water-scrum-fall-is-the-reality-of-agile-for-most-organizations-today/RES60109), Forrester, 2011.
+[^dora-approval]: DORA, [Streamlining change approval](https://dora.dev/capabilities/streamlining-change-approval/), based on the 2019 State of DevOps Report, checked December 2026.

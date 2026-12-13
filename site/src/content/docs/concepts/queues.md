@@ -36,6 +36,22 @@ In the simplest model of a queue, the average wait, measured in units of the wor
 
 Waiting is not only slow. It is [feedback delay](/concepts/control/#three-ways-control-goes-wrong). While a change waits, the agent and the team build more on top of it. When review finally finds a problem, more work has to be redone. A reviewer kept fully busy is the most expensive way to run a team.
 
+## Hidden overload
+
+The curve is not a straight line, and that is why overload surprises people. Going from 50% to 60% busy adds about half a review's time to the wait. Going from 85% to 95% busy more than triples it. Near the top, small changes in load cause large, unpredictable swings in delay.
+
+Variation makes it worse. Kingman's formula, a well-known approximation, multiplies three things: a term for how busy the server is, a term for how much the arrivals and the work vary, and the time one item takes.[^kingman] Agentic work adds variation: one request gives a ten-line change, the next a change to fifty files. More variation means longer waits at the same level of load.
+
+The same holds for whole teams, not only reviewers. A team planned at 100% of its hours has no room for the variation real work brings, and its queues grow. From outside, it looks like a mystery: everyone is busy, yet a single feature takes months. Product managers ask why everything is so slow. The answer is often that the team is overloaded and nobody can see it, because capacity and load are not visible anywhere.
+
+Three habits make overload visible and keep it in check:
+
+- **Show capacity and load side by side.** Hours available against hours planned, and work started against work finished.
+- **Plan below full load,** so the variation in real work has room.
+- **Reduce variation.** Small changes of similar size flow better than a mix of tiny and huge ones.
+
+This is one of the main reasons agentic development disappoints. The agents are fast, but the gain disappears into queues in front of overloaded people. See [the organization is a loop too](/concepts/organization/).
+
 ## Small batches
 
 Every change has two costs. The *transaction cost* is the fixed effort of handling it at all: running the checks, opening the review, deploying. The *holding cost* is the damage done while it waits: stale context, merge conflicts, bugs found late. Large batches save transaction cost and pay a lot of holding cost. Small batches do the opposite. The best size is where the two balance.
@@ -63,3 +79,4 @@ Risk matters as much as value. A change to payment handling or access control de
 
 [^reinertsen]: Donald G. Reinertsen, *The Principles of Product Development Flow*, Celeritas Publishing, 2009. A short introduction to two of its ideas: Stefan Thomke and Donald Reinertsen, [Six Myths of Product Development](https://hbr.org/2012/05/six-myths-of-product-development), *Harvard Business Review*, 2012.
 [^mm1]: Wikipedia, [M/M/1 queue](https://en.wikipedia.org/wiki/M/M/1_queue). The average waiting time is ρ/(μ(1 − ρ)), where ρ is utilization and 1/μ is the time one item takes.
+[^kingman]: Wikipedia, [Kingman's formula](https://en.wikipedia.org/wiki/Kingman%27s_formula). Average wait ≈ (ρ / (1 − ρ)) × ((c_a² + c_s²) / 2) × τ, where ρ is utilization, c_a and c_s measure how much arrivals and work vary, and τ is the time one item takes.

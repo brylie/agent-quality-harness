@@ -2,7 +2,7 @@
 title: Ratchets and waivers
 description: Adopting rules in an existing codebase without a big cleanup first.
 sidebar:
-  order: 10
+  order: 11
 skills: [assess-quality-harness]
 ---
 
