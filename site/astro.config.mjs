@@ -24,6 +24,10 @@ export default defineConfig({
         baseUrl: 'https://github.com/brylie/agent-quality-harness/edit/main/site/',
       },
       lastUpdated: true,
+      // Dark by default; the theme menu still offers Light and Auto.
+      components: {
+        ThemeProvider: './src/components/ThemeProvider.astro',
+      },
       // llms.txt, llms-full.txt and llms-small.txt for agents that read the site.
       plugins: [starlightLlmsTxt()],
       sidebar: [
