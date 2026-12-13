@@ -18,6 +18,6 @@ Short, direct sentences and plain words; many readers use English as a second la
 
 ## Checks
 
-`npm test` and `npm run bundle:check` must pass, and the site must build (`npm run site:build`). `npm run bundle:check` also checks every diagram's text alternative and colors, and that every footnote is used, defined and linked.
+`npm test` and `npm run bundle:check` must pass, and the site must build (`npm run site:build`). `npm run bundle:check` also checks every diagram's text alternative and colors, and that every footnote is used, defined and linked. `npm test` also checks the prose (`scripts/docs.test.mjs`): links to headings resolve, no em dashes or overused words, US spelling, a counted list matches its count, no long sentence is copied onto a second page, and each `SKILL.md` names every reference it carries. When a reviewer finds a new kind of mistake that a script could find, add a check there.
 
 To look at a page, run `node scripts/screenshot-page.mjs /path/of/page/`. It saves dark, light and phone screenshots to `site/screenshots/`.

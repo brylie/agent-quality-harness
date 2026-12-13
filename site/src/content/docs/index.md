@@ -59,7 +59,7 @@ Somewhere along this path, reading every line stops being possible. Then problem
 
 - **Complexity and over-engineering.** Agents loop on problems nobody asked about, or that may never happen, and leave convoluted solutions behind.
 - **Drift.** Architecture moves in strange directions. Even specs drift, because agents will happily specify around problems they invented.
-- **Lost reasons.** Nobody knows why a solution looks the way it does, or which risks the agent thought it was handling.
+- **Lost reasons.** The reasons behind the code are never written down. See [why a harness](/start/why/).
 
 ## What the harness gives you
 

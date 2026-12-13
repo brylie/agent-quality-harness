@@ -23,7 +23,7 @@ Many of these books came to us through [HackerBooks' list of the books most reco
 
 ## Quality built in
 
-**[Out of the Crisis](https://en.wikipedia.org/wiki/W._Edwards_Deming)**, W. Edwards Deming. You cannot inspect quality into a product. It has to be built into the process that makes it. Reading every line of agent code is inspection, and it stops scaling. The harness builds the checks into the process instead. Deming's [Plan-Do-Study-Act cycle](https://en.wikipedia.org/wiki/PDCA) is also the shape of [the life cycle's](/concepts/life-cycle/) outer loop.
+**[Out of the Crisis](https://en.wikipedia.org/wiki/W._Edwards_Deming)**, W. Edwards Deming. You cannot inspect quality into a product. It has to be built into the process that makes it. Line-by-line review of agent code is a form of inspection; the harness puts the checks into the process instead. Deming's [Plan-Do-Study-Act cycle](https://en.wikipedia.org/wiki/PDCA) is also the shape of [the life cycle's](/concepts/life-cycle/) outer loop.
 
 **[Toyota Production System](https://en.wikipedia.org/wiki/Toyota_Production_System)**, Taiichi Ohno. Two of its ideas appear directly in the harness. [Autonomation](https://en.wikipedia.org/wiki/Autonomation), or *jidoka*, is automation with a human touch: a machine stops the line itself when something is wrong, so a person can look. That is the stop gate. [Poka-yoke](https://en.wikipedia.org/wiki/Poka-yoke), or mistake-proofing, designs a process so the wrong action is impossible. That is the tool gate and protected files. See [the agent loop](/concepts/agent-loop/).
 

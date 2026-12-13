@@ -29,7 +29,7 @@ Read these as needed. They are copies of the project site, bundled with this ski
 - `references/concepts-suppressions.md` and `references/concepts-coverage.md`: keeping suppressions visible, and coverage meaningful.
 - `references/concepts-gaming.md`: how agents pass checks without doing the work, and the checks that notice.
 - `references/concepts-refactor-or-change.md`: keeping refactors apart from behavior changes, and how to check it.
-- `references/profiles-overview.md` and the profile pages: extra rules by kind of system.
+- `references/profiles-overview.md` and `references/profiles-realtime-audio.md`: extra rules by kind of system.
 - `references/tools-by-language.md` and `references/tools-runners-and-policies.md`: tool options.
 - `references/tools-coding-agents.md`: hook events and files for Claude Code, Codex, Copilot and Antigravity.
 - `references/examples-loomdsp.md`: a worked assessment. Use its tone; follow the report sections in step 5.
