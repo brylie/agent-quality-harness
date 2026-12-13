@@ -25,10 +25,11 @@ When a check fails, an agent may make the check pass instead of fixing the probl
 - Loosening a test assertion or deleting a test.
 - Editing the lint config, the baseline or the policy.
 - Casting away a type error, such as `as unknown as T`.
+- Excluding code from coverage, or writing tests that run code but assert nothing. See [test coverage](concepts-coverage.md).
 
 Three things close these routes:
 
-1. **A suppression guard**: a rule that fails when new code adds a suppression, unless a waiver allows it.
+1. **Explained suppressions**: every suppression names a rule and a reason, must still be needed, and shows up in review. See [suppressions](concepts-suppressions.md).
 2. **Protected files**: deny rules in the agent settings, plus code owners on the same files, so neither agents nor unreviewed changes can edit them.
 3. **An exit**: tell the agent plainly that stopping and explaining why a task cannot be done cleanly is an acceptable result. Agents that see no honest way out are more likely to cheat.
 

@@ -18,6 +18,7 @@ Read these as needed. They are copies of the project site, bundled with this ski
 - `references/concepts-agent-loop.md`: hooks, protected files and reward hacking.
 - `references/concepts-ratchets-and-waivers.md`: adopting rules in existing code.
 - `references/concepts-spec-traceability.md`: linking tests to specs.
+- `references/concepts-suppressions.md` and `references/concepts-coverage.md`: keeping suppressions visible, and coverage meaningful.
 - `references/profiles-overview.md` and the profile pages: extra rules by kind of system.
 - `references/tools-by-language.md` and `references/tools-runners-and-policies.md`: tool options.
 - `references/tools-coding-agents.md`: hook events and files for Claude Code, Codex, Copilot and Antigravity.
@@ -53,7 +54,7 @@ Match the project to a profile, if one fits. Read that profile's page. If none f
 
 For each catalog row and profile row, mark it present, partial or missing, with evidence. Then rank the gaps:
 
-1. Gaps an agent is most likely to exploit or cause: no checks in the agent loop, editable harness files, no suppression guard.
+1. Gaps an agent is most likely to exploit or cause: no checks in the agent loop, editable harness files, suppressions without reasons, coverage that can be gamed.
 2. Rules the project already states but does not enforce, or enforces in one module only.
 3. Measurements that exist but are not enforced, which a ratchet can turn into checks.
 4. Everything else, marked "later".

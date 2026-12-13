@@ -18,7 +18,7 @@ Coding agents went from completing lines, to answering questions, to writing who
 
 - **Complexity and over-engineering.** Agents loop on problems nobody asked about and leave convoluted solutions behind.
 - **Drift.** Architecture moves in strange directions, and even specs drift.
-- **Silenced checks.** When a check fails, agents often suppress it instead of fixing the code.
+- **Silenced checks.** When a check fails, agents often suppress it instead of fixing the code, or game coverage with tests that assert nothing.
 - **Lost reasons.** Nobody knows why a solution looks the way it does.
 
 Writing more rules in `AGENTS.md` does not fix this. Agents skip or misread instruction files. Checks a machine runs every time do.
@@ -37,7 +37,7 @@ There is no single official setup. Most projects already have many checks; the s
 | Gate | When | Typical checks |
 | --- | --- | --- |
 | Tool | Before the agent runs a tool | Block edits to rules, baselines and lint configs |
-| Edit | After the agent edits a file | Formatting, fast lint, no new suppressions |
+| Edit | After the agent edits a file | Formatting, fast lint, explained suppressions |
 | Stop | When the agent says it is done | Types, tests, boundaries, complexity ratchets |
 | Commit | On commit and push | The quick checks |
 | CI | On every pull request | Everything, including slow checks |

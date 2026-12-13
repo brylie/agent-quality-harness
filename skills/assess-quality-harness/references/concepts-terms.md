@@ -20,7 +20,7 @@ Naming is hard, and several of these words have other meanings elsewhere. This p
 | Gate | When | Typical checks |
 | --- | --- | --- |
 | Tool gate | Before the agent runs a tool | Block edits to protected files and destructive commands |
-| Edit gate | After the agent edits a file | Formatting, fast lint, suppression guard |
+| Edit gate | After the agent edits a file | Formatting, fast lint, suppression rules |
 | Stop gate | When the agent says it is done | The full check: types, tests, boundaries, ratchets |
 | Commit gate | On commit and push | The quick checks, for people and agents alike |
 | CI gate | On every pull request | Everything, including slow checks |

@@ -30,7 +30,7 @@ This is a snapshot from December 2026. The project has moved on since.
 2. **Safety bans covered one crate.** The DSP crate banned `unwrap`, `panic`, locks and I/O; the engine crates did not.
 3. **A rule was half tested.** The real-time rule banned locks and I/O, but tests checked only allocation.
 4. **Metrics were measured but not enforced.** Complexity was computed for reports, with no ratchet.
-5. **No suppression guard.**
+5. **No check on suppressions.** Nothing required a reason for an `#[allow]`, or counted them.
 
 ## Decisions, as recorded
 

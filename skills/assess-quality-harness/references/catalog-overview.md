@@ -13,7 +13,9 @@ The catalog lists checks a project can adopt. No project needs all of them. The 
 | --- | --- | --- | --- | --- |
 | Formatting and line length | Style drift | rustfmt, Prettier, Biome, oxfmt, Ruff | After each edit | Yes |
 | Language lint rules | Common bugs and smells | Clippy, Oxlint, ESLint, Biome, Ruff | After each edit | Yes |
-| No new suppressions | Agents silencing checks | ast-grep on the diff | After each edit | Yes |
+| Suppressions are explained and needed | Checks silenced without a reason, and stale suppressions | Built-in lint rules (`#[expect]` with reasons, `ban-ts-comment`, Ruff `PGH004` and `RUF100`), ast-grep | After each edit | Yes |
+| Suppressions do not grow | Checks switched off bit by bit | A suppression report against a baseline | Task end, CI | Later |
+| Lint config is not loosened | Rules switched off in the config | Conftest on the config, or on `eslint --print-config` output | CI | Later |
 | Project-specific bans | Banned APIs, such as `unwrap` in library code | ast-grep, Clippy `disallowed_methods`, Ruff banned imports | After each edit | Yes |
 
 ## Size
@@ -63,7 +65,13 @@ The catalog lists checks a project can adopt. No project needs all of them. The 
 
 | Check | Catches | Typical tools | Runs | Start |
 | --- | --- | --- | --- | --- |
+| Changed lines are covered | New code without tests | diff-cover, Codecov patch coverage | CI | Yes |
+| Coverage does not drop | Untested code added over time | Coverage tool with a ratchet | CI | Later |
+| Every test asserts something | Tests that only run code | Jest and Vitest `expect-expect` | After each edit | Later |
+| Coverage exclusions are explained and counted | Code quietly removed from measurement | Treated as suppressions | CI | Later |
 | Tests catch mutations | Tests that run code without checking it | cargo-mutants, Stryker, mutmut | CI, nightly | Later |
+
+See [suppressions](concepts-suppressions.md) and [test coverage](concepts-coverage.md) for why these checks look the way they do.
 
 ## Notes on size limits
 

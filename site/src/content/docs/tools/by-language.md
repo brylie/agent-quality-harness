@@ -8,21 +8,67 @@ skills: [assess-quality-harness]
 
 Keep the tools a project already uses. Switch only when a tool cannot do a job you need. Two tools doing the same job make the harness slower and their messages can disagree.
 
-| Concern | Rust | TypeScript | Python |
-| --- | --- | --- | --- |
-| Format | rustfmt | Prettier, Biome, oxfmt | Ruff format |
-| Lint | Clippy, shared through `[workspace.lints]` | Oxlint, Biome, ESLint | Ruff |
-| Types | Compiler | tsc, tsgo | ty, Pyrefly, mypy, basedpyright |
-| API bans with reasons | `clippy.toml` `disallowed_methods`, `disallowed_types` | ast-grep, lint restricted imports | Ruff banned imports, ast-grep |
-| Complexity | Clippy `cognitive_complexity`, rust-code-analysis | Oxlint and ESLint complexity rules | Ruff McCabe (C901) |
-| Layer boundaries | Separate workspace crates | dependency-cruiser, Nx module boundaries | import-linter |
-| Dependencies | cargo-deny | osv-scanner, npm audit | osv-scanner, pip-audit |
-| Dead code | Compiler warnings, cargo-machete | Knip | Vulture |
-| Property tests | proptest | fast-check | Hypothesis |
-| Mutation tests | cargo-mutants | Stryker | mutmut |
-| Contracts | Prusti, Creusot, Kani | Zod at boundaries | deal, CrossHair |
+## Rust
 
-## Notes
+| Concern | Tools |
+| --- | --- |
+| Format | rustfmt |
+| Lint | Clippy, shared through `[workspace.lints]` |
+| Types | Compiler |
+| API bans with reasons | `clippy.toml` `disallowed_methods`, `disallowed_types` |
+| Complexity | Clippy `cognitive_complexity`, rust-code-analysis |
+| Layer boundaries | Separate workspace crates |
+| Dependencies | cargo-deny |
+| Dead code | Compiler warnings, cargo-machete |
+| Suppression reasons | `#[expect(..., reason = "...")]`, Clippy `allow_attributes_without_reason` |
+| Unused suppressions | `#[expect]`, Clippy `allow_attributes` |
+| Coverage | cargo-llvm-cov |
+| Changed-line coverage | diff-cover with lcov output |
+| Property tests | proptest |
+| Mutation tests | cargo-mutants |
+| Contracts | Prusti, Creusot, Kani |
+
+## TypeScript
+
+| Concern | Tools |
+| --- | --- |
+| Format | Prettier, Biome, oxfmt |
+| Lint | Oxlint, Biome, ESLint |
+| Types | tsc, tsgo |
+| API bans with reasons | ast-grep, lint restricted imports |
+| Complexity | Oxlint and ESLint complexity rules |
+| Layer boundaries | dependency-cruiser, Nx module boundaries |
+| Dependencies | osv-scanner, npm audit |
+| Dead code | Knip |
+| Suppression reasons | `ban-ts-comment`, ESLint comments `require-description` |
+| Unused suppressions | `reportUnusedDisableDirectives`, `@ts-expect-error` |
+| Coverage | V8 or Istanbul through Vitest or Jest, c8 |
+| Changed-line coverage | diff-cover, Codecov patch coverage |
+| Property tests | fast-check |
+| Mutation tests | Stryker |
+| Contracts | Zod at boundaries |
+
+## Python
+
+| Concern | Tools |
+| --- | --- |
+| Format | Ruff format |
+| Lint | Ruff |
+| Types | ty, Pyrefly, mypy, basedpyright |
+| API bans with reasons | Ruff banned imports, ast-grep |
+| Complexity | Ruff McCabe (C901) |
+| Layer boundaries | import-linter |
+| Dependencies | osv-scanner, pip-audit |
+| Dead code | Vulture |
+| Suppression reasons | Ruff `PGH003`, `PGH004` |
+| Unused suppressions | Ruff `RUF100` |
+| Coverage | coverage.py, pytest-cov |
+| Changed-line coverage | diff-cover |
+| Property tests | Hypothesis |
+| Mutation tests | mutmut |
+| Contracts | deal, CrossHair |
+
+## Notes on choosing
 
 - **Rust boundaries are the strongest.** Put each layer in its own crate, and the compiler refuses the wrong import. No extra check is needed.
 - **Complexity tools disagree.** The same numeric limit flags different functions in different tools. Pick one tool and use it with a ratchet, rather than tuning one number.

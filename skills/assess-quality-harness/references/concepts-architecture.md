@@ -42,7 +42,7 @@ Every runner calls the same named tasks, for example `mise run check`. So a chec
 
 ## Two task levels
 
-- **Fast**: under a second, on changed files only. Formatting, single-file lint, suppression guard.
+- **Fast**: under a second, on changed files only. Formatting, single-file lint, suppression rules.
 - **Full**: everything. Types, tests, boundaries, ratchets, policies.
 
 Keeping these separate is what makes it practical to run checks inside the agent's loop.

@@ -15,7 +15,7 @@ Take stock of what the project already has. Most projects already run a formatte
 ## A minimal first version
 
 1. **Your existing linters, with complexity limits turned on.** Most linters have cognitive complexity or function length rules that are off by default.
-2. **A suppression guard.** A rule that fails when new code adds `#[allow(...)]`, `// eslint-disable`, `# noqa`, `@ts-ignore` or similar. Without it, every other rule can be switched off quietly.
+2. **Explained suppressions.** Turn on the lint rules that require every suppression to name a rule, give a reason and still be needed. Suppressions stay allowed, but never silent. Without this, every other rule can be switched off quietly. See [suppressions](/concepts/suppressions/).
 3. **One boundary check** for the most important layer rule in the project.
 4. **A ratchet** for file size and complexity, so existing code is not blocked but new code cannot make it worse.
 5. **Agent hooks**: a fast check after each edit, and the full check when the agent says it is done.

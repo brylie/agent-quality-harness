@@ -59,7 +59,7 @@ Somewhere along this path, reading every line stops being possible. Then problem
 
 - **Checks at every gate.** The same checks run when the agent edits a file, when it says it is done, on commit and in CI. Problems are caught when they are cheapest to fix.
 - **Failures the agent can fix.** Every check says what is wrong, why it matters and how to fix it, so the agent corrects its own work before you see it.
-- **Rules that hold.** Agents cannot silence a check or edit the rules to get a pass.
+- **Rules that hold.** Agents cannot quietly silence a check, game coverage or edit the rules to get a pass.
 - **Adoption without a rewrite.** Ratchets stop things getting worse without blocking on old code. Add one rule at a time.
 - **Review at the level of intent.** With tests linked to specs, you review what the change should do and let machines confirm that it does.
 
