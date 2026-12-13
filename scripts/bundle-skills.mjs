@@ -165,7 +165,10 @@ for (const page of pages) {
 for (const page of pages) {
   // Fenced code may use backticks or tildes (CommonMark).
   const text = page.body
-    .replace(/^ {0,3}(`{3,}|~{3,})[^\n]*\n[\s\S]*?^ {0,3}\1[`~]*[ \t]*$/gm, '')
+    // A fence closes only with the same character, at least as long, and
+    // nothing after it, so a mixed line like "~~~```" does not close it.
+    .replace(/^ {0,3}(`{3,})[^\n]*\n[\s\S]*?^ {0,3}\1`*[ \t]*$/gm, '')
+    .replace(/^ {0,3}(~{3,})[^\n]*\n[\s\S]*?^ {0,3}\1~*[ \t]*$/gm, '')
     .replace(/`[^`\n]*`/g, '');
   const defs = new Map();
   // A definition may continue on indented lines, so read those too.

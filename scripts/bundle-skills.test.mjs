@@ -281,3 +281,10 @@ test('reads footnote definitions over several lines, and ignores tilde-fenced co
   const r = run(dir);
   assert.equal(r.status, 0, r.stderr);
 });
+
+test('a fence closes only with its own character, so prose after a mixed line is still checked', () => {
+  const body = ['~~~', 'code', '~~~```', 'still code', '~~~', 'Prose [^missing]', '~~~', 'more code', '~~~'].join('\n');
+  const r = run(repo({ 'site/src/content/docs/a/one.md': page('One', '', body) }));
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /\[\^missing\] has no definition/);
+});
