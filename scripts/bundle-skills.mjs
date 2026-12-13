@@ -128,23 +128,27 @@ for (const page of pages) {
       errors.push(`${rel(page.file)}: a diagram needs role="img" and an aria-label that states its point.`);
     }
     // Check only colour values: colour attributes and CSS declarations.
-    // Label text ("color: red") and fragment references (href="#beef")
-    // set no colour, so text contents are removed before matching.
+    // Label text ("color: red"), other attributes (aria-label) and fragment
+    // references (href="#beef") set no colour. So the check reads each tag's
+    // attributes one by one, and CSS only from style attributes and <style>.
     const body = svg.replace(/(<text\b[^>]*>)[\s\S]*?(<\/text>)/g, '$1$2');
-    // CSS lives only in style attributes and <style> elements; other
-    // attributes, such as aria-label="color: red", are not CSS.
-    const css = [
-      ...[...body.matchAll(/\sstyle\s*=\s*(["'])(.*?)\1/g)].map((m) => m[2]),
-      ...[...body.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]),
-    ];
-    const props = 'fill|stroke|stop-color|flood-color|lighting-color|color|background(?:-color)?';
-    const values = [
-      ...[...body.matchAll(new RegExp(`(?<![\\w-])(?:${props})\\s*=\\s*(["'])(.*?)\\1`, 'g'))].map((m) => m[2]),
-      ...css.flatMap((block) => [...block.matchAll(new RegExp(`(?<![\\w-])(?:${props})\\s*:\\s*([^;}]+)`, 'g'))].map((m) => m[1])),
-    ].map((v) => v.trim());
+    const colourAttr = /^(fill|stroke|stop-color|flood-color|lighting-color|color)$/;
+    const cssColour = /(?<![\w-])(?:fill|stroke|stop-color|flood-color|lighting-color|color|background(?:-color)?)\s*:\s*([^;}]+)/g;
+    const tag = /<[a-zA-Z][\w:-]*((?:\s+[\w:-]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'>]+))?)*)\s*\/?>/g;
+    const attr = /([\w:-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g;
+    const values = [];
+    const css = [...body.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]);
+    for (const [, attrs] of body.matchAll(tag)) {
+      for (const [, name, dq, sq, bare] of attrs.matchAll(attr)) {
+        const value = dq ?? sq ?? bare ?? '';
+        if (colourAttr.test(name)) values.push(value);
+        if (name === 'style') css.push(value);
+      }
+    }
+    for (const block of css) for (const m of block.matchAll(cssColour)) values.push(m[1]);
     // Only theme variables, references and the neutral keywords are allowed.
     const allowed = /^(none|currentColor|transparent|inherit|url\(#[^)]*\)|var\(--[\w-]+\))$/;
-    const bad = values.find((value) => !allowed.test(value));
+    const bad = values.map((v) => v.trim()).find((value) => !allowed.test(value));
     if (bad) {
       errors.push(`${rel(page.file)}: a diagram uses a fixed colour ("${bad}"). Use theme variables such as var(--sl-color-accent), so it works in dark and light mode.`);
     }

@@ -216,7 +216,7 @@ test('pages that produce no file, or go to different skills, do not collide', ()
 
 test('label text and fragment references are not colours, but CSS colour declarations are', () => {
   const ok = repo({
-    'site/src/content/docs/a/one.md': page('One', '', svg('role="img" aria-label="x"', '<g aria-label="color: red"><use href="#beef"/><text fill="currentColor">color: red, #fff</text></g>')),
+    'site/src/content/docs/a/one.md': page('One', '', svg('role="img" aria-label="x"', '<g aria-label="color: red"><g aria-label=\'fill="red"\'/><use href="#beef"/><text fill="currentColor">color: red, #fff</text></g>')),
   });
   assert.equal(run(ok).status, 0);
   const bad = repo({
