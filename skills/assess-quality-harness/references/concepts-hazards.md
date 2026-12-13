@@ -1,7 +1,7 @@
 <!-- Generated from site/src/content/docs/concepts/hazards.md at v0.1.0 by scripts/bundle-skills.mjs.
      Edit the site page, not this file. Latest: https://brylie.github.io/agent-quality-harness/concepts/hazards/ -->
 
-# Hazards, not only accidents
+# Hazards
 
 Safety engineering looks for risky states before anything breaks. The same view finds hotspots in code, queues and teams, and asks what keeps a system in them.
 

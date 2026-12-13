@@ -64,7 +64,14 @@ export default defineConfig({
       plugins: [starlightLlmsTxt()],
       sidebar: [
         { label: 'Start here', items: [{ autogenerate: { directory: 'start' } }] },
-        { label: 'Concepts', items: [{ autogenerate: { directory: 'concepts' } }] },
+        // Concept pages are grouped by theme. The files stay in concepts/ so
+        // URLs and the skill's reference names do not change; a page left
+        // out of these lists does not appear in the sidebar.
+        { label: 'Foundations', items: ['concepts/terms', 'concepts/principles', 'concepts/life-cycle'] },
+        { label: 'Building the harness', items: ['concepts/architecture', 'concepts/agent-loop', 'concepts/ratchets-and-waivers', 'concepts/spec-traceability'] },
+        { label: 'Keeping code healthy', items: ['concepts/complexity', 'concepts/boundaries', 'concepts/drift', 'concepts/refactor-or-change', 'concepts/suppressions', 'concepts/coverage', 'concepts/gaming'] },
+        { label: 'Systems and flow', items: ['concepts/control', 'concepts/hazards', 'concepts/constraints', 'concepts/queues', 'concepts/organization'] },
+        { label: 'People and judgment', items: ['concepts/oversight', 'concepts/limits'] },
         { label: 'Policy catalog', items: [{ autogenerate: { directory: 'catalog' } }] },
         { label: 'Profiles', items: [{ autogenerate: { directory: 'profiles' } }] },
         { label: 'Tools', items: [{ autogenerate: { directory: 'tools' } }] },

@@ -1,5 +1,5 @@
 ---
-title: Hazards, not only accidents
+title: Hazards
 description: Safety engineering looks for risky states before anything breaks. The same view finds hotspots in code, queues and teams, and asks what keeps a system in them.
 sidebar:
   label: Hazards
