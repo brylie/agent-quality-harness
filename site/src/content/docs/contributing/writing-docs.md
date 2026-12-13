@@ -9,6 +9,7 @@ sidebar:
 
 - Short, direct sentences and plain words. Many readers use English as a second language.
 - Explain the reason behind every rule.
+- Show, don't tell. When an idea has a shape, such as stages, layers or a flow, draw it. See [show, don't tell](/contributing/diagrams/).
 - Present options and trade-offs. This site describes choices; it does not prescribe one way.
 - Cite sources for numbers. Leave out numbers you cannot trace to an original source.
 - No em dashes.

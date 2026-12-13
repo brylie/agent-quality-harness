@@ -99,3 +99,47 @@ test('fails when references exceed the size budget', () => {
   assert.equal(r.status, 1);
   assert.match(r.stderr, /over the budget/);
 });
+
+const svg = (attrs, inner = '<rect fill="var(--sl-color-accent)"/>') => `<svg viewBox="0 0 10 10" ${attrs}>${inner}</svg>`;
+
+test('a bundled diagram becomes its text alternative', () => {
+  const dir = repo({
+    'site/src/content/docs/a/one.md': page('One', 'demo', `Before.\n\n${svg('role="img" aria-label="Review stops scaling at stage three."')}\n\nAfter.`),
+  });
+  assert.equal(run(dir).status, 0);
+  const out = readFileSync(join(dir, 'skills/demo/references/a-one.md'), 'utf8');
+  assert.match(out, /\*Diagram: Review stops scaling at stage three\.\*/);
+  assert.doesNotMatch(out, /<svg|<rect/);
+});
+
+test('fails on a diagram without a text alternative, bundled or not', () => {
+  const dir = repo({ 'site/src/content/docs/a/one.md': page('One', '', svg('role="img"')) });
+  const r = run(dir);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /needs role="img" and an aria-label/);
+});
+
+test('fails on a diagram with a fixed colour', () => {
+  for (const colour of ['#ff0000', '#fff', 'rgb(0, 0, 0)']) {
+    const dir = repo({
+      'site/src/content/docs/a/one.md': page('One', '', svg('role="img" aria-label="x"', `<rect fill="${colour}"/>`)),
+    });
+    const r = run(dir);
+    assert.equal(r.status, 1, colour);
+    assert.match(r.stderr, /fixed colour/);
+  }
+});
+
+test('allows url(#marker) references inside a diagram', () => {
+  const dir = repo({
+    'site/src/content/docs/a/one.md': page('One', '', svg('role="img" aria-label="x"', '<path marker-end="url(#aqh-arrow)"/>')),
+  });
+  assert.equal(run(dir).status, 0);
+});
+
+test('a marker id made of hex letters is not a colour', () => {
+  const dir = repo({
+    'site/src/content/docs/a/one.md': page('One', '', svg('role="img" aria-label="x"', '<path marker-end="url(#abc-arrow)"/>')),
+  });
+  assert.equal(run(dir).status, 0);
+});

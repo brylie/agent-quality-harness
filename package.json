@@ -9,6 +9,7 @@
     "bundle": "node scripts/bundle-skills.mjs",
     "bundle:check": "node scripts/bundle-skills.mjs --check",
     "test": "node --test scripts/*.test.mjs",
+    "screenshot": "node scripts/screenshot-page.mjs",
     "site:dev": "npm --prefix site run dev",
     "site:build": "npm --prefix site run build"
   },

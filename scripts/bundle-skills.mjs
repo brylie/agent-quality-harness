@@ -80,6 +80,27 @@ const known = new Set(pages.map((p) => p.slug));
 
 const skills = readdirSync(skillsDir).filter((d) => existsSync(join(skillsDir, d, 'SKILL.md')));
 
+// Diagrams are inline SVG (see /contributing/diagrams/). Every one needs a
+// text alternative, because screen readers and the skill copies use only
+// that. Colours must be theme variables, so a diagram works in dark and
+// light mode; a fixed colour vanishes against one of the two backgrounds.
+const svgPattern = /<svg\b[^>]*>[\s\S]*?<\/svg>/g;
+const labelOf = (svg) => svg.match(/^<svg\b[^>]*\baria-label="([^"]+)"/)?.[1];
+for (const page of pages) {
+  for (const svg of page.body.match(svgPattern) ?? []) {
+    const open = svg.match(/^<svg\b[^>]*>/)[0];
+    if (!/\brole="img"/.test(open) || !labelOf(svg)) {
+      errors.push(`${rel(page.file)}: a diagram needs role="img" and an aria-label that states its point.`);
+    }
+    // A hex colour is # and 3 to 8 hex digits, not followed by more of a
+    // name, so marker references like url(#abc-arrow) are not caught.
+    const fixed = svg.match(/#[0-9a-fA-F]{3,8}(?![\w-])|\brgba?\(|\bhsla?\(/);
+    if (fixed) {
+      errors.push(`${rel(page.file)}: a diagram uses a fixed colour ("${fixed[0]}"). Use theme variables such as var(--sl-color-accent), so it works in dark and light mode.`);
+    }
+  }
+}
+
 for (const page of pages) {
   for (const skill of page.data.skills ?? []) {
     if (!skills.includes(skill)) errors.push(`${rel(page.file)}: no skill named "${skill}" in skills/.`);
@@ -116,7 +137,9 @@ for (const skill of skills) {
       `<!-- Generated from ${rel(page.file)} at v${pkg.version} by scripts/bundle-skills.mjs.\n` +
       `     Edit the site page, not this file. Latest: ${SITE}/${page.slug}/ -->\n\n`;
     const intro = page.data.description ? `${page.data.description}\n\n` : '';
-    const content = `${header}# ${page.data.title}\n\n${intro}${rewriteLinks(page.body.trim(), page, bundled)}\n`;
+    // A diagram becomes its text alternative: SVG markup is noise to an agent.
+    const body = page.body.trim().replace(svgPattern, (svg) => `*Diagram: ${labelOf(svg) ?? 'no description'}*`);
+    const content = `${header}# ${page.data.title}\n\n${intro}${rewriteLinks(body, page, bundled)}\n`;
     expected.set(bundledName(page.slug), content);
     total += Buffer.byteLength(content);
   }
