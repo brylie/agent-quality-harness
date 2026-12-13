@@ -7,12 +7,12 @@ Linking tests to specs, so people can review intent and machines can check cover
 
 Spec-driven development writes down what to build before building it. Behavior-driven development goes a step further and writes specs as scenarios a machine can run. Both give a person something to review that is smaller and clearer than the code.
 
-Traceability links the two. If every test names the acceptance criterion it covers, two questions become checkable:
+Traceability links the two. If every test names the acceptance criterion it covers, two questions get easier to answer:
 
-1. **Does every criterion have a passing test?**
-2. **Does the change add behavior that no criterion asked for?**
+1. **Does every criterion have a passing test?** A machine can check this fully.
+2. **Does the change add behavior that no criterion asked for?** A machine can only help here. Tags cannot see new behavior that has no test. Changed-line [coverage](concepts-coverage.md) flags new code with no test, and a test without a valid tag is flagged too. The rest falls to a reviewer comparing the change with the spec.
 
-The second question is the main defense against over-engineering.
+The second question is the main defense against over-engineering, which is why spec review stays a human step in [the life cycle](concepts-life-cycle.md).
 
 ## Options, from loose to strict
 

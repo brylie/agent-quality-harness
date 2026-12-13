@@ -15,13 +15,13 @@ Keep the tools a project already uses. Switch only when a tool cannot do a job y
 | Format | rustfmt |
 | Lint | Clippy, shared through `[workspace.lints]` |
 | Types | Compiler |
-| API bans with reasons | `clippy.toml` `disallowed_methods`, `disallowed_types` |
+| API bans with reasons | `clippy.toml` keys `disallowed-methods`, `disallowed-types`, `disallowed-macros` |
 | Complexity | Clippy `cognitive_complexity`, rust-code-analysis |
-| Layer boundaries | Separate workspace crates |
+| Layer boundaries | Separate workspace crates, plus a check on which crates may depend on which (cargo-deny or a dependency-graph policy) |
 | Dependencies | cargo-deny |
 | Dead code | Compiler warnings, cargo-machete |
-| Suppression reasons | `#[expect(..., reason = "...")]`, Clippy `allow_attributes_without_reason` |
-| Unused suppressions | `#[expect]`, Clippy `allow_attributes` |
+| Suppression reasons | `#[expect(..., reason = "...")]`; Clippy `allow_attributes_without_reason` |
+| Unused suppressions | `#[expect]` (an unfulfilled expectation warns; deny warnings in CI); Clippy `allow_attributes` flags `#[allow]` |
 | Coverage | cargo-llvm-cov |
 | Changed-line coverage | diff-cover with lcov output |
 | Property tests | proptest |
@@ -60,7 +60,7 @@ Keep the tools a project already uses. Switch only when a tool cannot do a job y
 | Layer boundaries | import-linter |
 | Dependencies | osv-scanner, pip-audit |
 | Dead code | Vulture |
-| Suppression reasons | Ruff `PGH003`, `PGH004` |
+| Suppression reasons | Ruff `PGH003` and `PGH004` require a specific rule code; a reason needs a small extra check, such as ast-grep |
 | Unused suppressions | Ruff `RUF100` |
 | Coverage | coverage.py, pytest-cov |
 | Changed-line coverage | diff-cover |
@@ -70,6 +70,6 @@ Keep the tools a project already uses. Switch only when a tool cannot do a job y
 
 ## Notes on choosing
 
-- **Rust boundaries are the strongest.** Put each layer in its own crate, and the compiler refuses the wrong import. No extra check is needed.
+- **Rust boundaries are strong, but not complete.** Put each layer in its own crate, and code cannot import a crate it does not depend on. But anyone can add that dependency to `Cargo.toml`. So also check which crates may depend on which, or make the manifests protected files.
 - **Complexity tools disagree.** The same numeric limit flags different functions in different tools. Pick one tool and use it with a ratchet, rather than tuning one number.
 - **Fast tools matter for agents.** A check that runs after every edit must be fast. Linters written in Rust or Go (Oxlint, Biome, Ruff) are fast enough for this; slower ones belong at task end.

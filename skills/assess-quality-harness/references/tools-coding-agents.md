@@ -46,11 +46,11 @@ Differences that matter:
 
 Protected files are where agents differ most. Claude Code also has permission rules in its settings, but every agent above can block a tool call from a `PreToolUse` hook. So the portable approach is one script that every agent's hook calls:
 
-1. A script, such as `scripts/guard`, reads the tool call the agent sends on standard input.
-2. It compares the target path with a list of protected files: lint configs, policies, baselines and waivers.
-3. It denies the call, with a message that says why and what to do instead.
+1. A shared script, such as `scripts/guard`, holds the list of protected files: lint configs, policies, baselines and waivers. Given a path, it says whether the path is protected, and why.
+2. A small adapter per agent reads that agent's tool call from standard input, finds the target path, and asks the shared script. Agents describe tool calls differently: Claude Code sends the arguments as `tool_input`, Copilot as `toolArgs`.
+3. The adapter denies the call in that agent's own response format, with a message that says why and what to do instead.
 
-Each agent's hook file then only names the script. The list of protected files lives in one place, and adding an agent means adding one small hook file.
+The list and the policy live in one place. Adding an agent means adding one small adapter and one hook file. Test each adapter with a real protected path, because a format mismatch fails open: the edit goes through.
 
 ## Skills
 

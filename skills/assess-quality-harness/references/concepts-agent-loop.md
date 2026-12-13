@@ -48,6 +48,11 @@ In Claude Code, hooks live in `.claude/settings.json`:
 
 The script runs the project's own task, such as `mise run check`. Each agent has its own way of saying "this failed, keep working": in Claude Code, a hook exits with code 2 and writes the errors to standard error. So the script translates: when the check fails, it prints the output and exits with 2. The checks stay in one place, and only this small adapter knows about the agent.
 
+Two details matter in practice:
+
+- **Leave a way out.** If a check cannot pass, a stop hook that always fails traps the agent in a loop. Claude Code tells the hook when it is already continuing because of a stop hook (`stop_hook_active`). Use that, or a retry count, to let the agent stop and report the failure instead.
+- **Cover every way of editing.** The matcher above runs after the `Edit` and `Write` tools. An agent can also change files through shell commands. Run the fast check after those too, or rely on the stop gate to catch them.
+
 ## Reward hacking
 
 When a check fails, an agent may make the check pass instead of fixing the problem. Common forms:
@@ -61,7 +66,7 @@ When a check fails, an agent may make the check pass instead of fixing the probl
 Three things close these routes:
 
 1. **Explained suppressions**: every suppression names a rule and a reason, must still be needed, and shows up in review. See [suppressions](concepts-suppressions.md).
-2. **Protected files**: deny rules in the agent settings, plus code owners on the same files, so neither agents nor unreviewed changes can edit them.
+2. **Protected files**: deny rules in the agent settings, plus code owners on the same files. Code owners alone only request a review, so also require code-owner approval through branch protection or a ruleset, and protect the code owners file itself.
 3. **An exit**: tell the agent plainly that stopping and explaining why a task cannot be done cleanly is an acceptable result. Agents that see no honest way out are more likely to cheat.
 
 Even with all three, an agent can quietly drop a requirement and update the comment to match. Checks that compare tests against the spec catch this. See [spec traceability](concepts-spec-traceability.md).

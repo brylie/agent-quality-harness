@@ -23,7 +23,7 @@ Most of this is built into the tools you already use.
 **Rust**
 
 - Reason: `#[expect(lint, reason = "...")]`, enforced by Clippy's `allow_attributes_without_reason`.
-- Still needed: `#[expect]` fails when the lint stops firing. Clippy's `allow_attributes` turns every `#[allow]` into `#[expect]`.
+- Still needed: `#[expect]` warns when the lint stops firing; deny warnings in CI so it fails the build. Clippy's `allow_attributes` flags each `#[allow]` and suggests `#[expect]`.
 - Scope: `[lints]` per crate, and `#[cfg(test)]` modules.
 
 **TypeScript**
@@ -34,7 +34,7 @@ Most of this is built into the tools you already use.
 
 **Python**
 
-- Reason: Ruff's `PGH004` rejects a bare `noqa`, and `PGH003` a bare `type: ignore`.
+- Rule code: Ruff's `PGH004` rejects a bare `noqa`, and `PGH003` a bare `type: ignore`. Both require a specific rule code, but not a reason. To require a reason as well, add a small check, such as an ast-grep rule that needs a comment after the code.
 - Still needed: Ruff's `RUF100` reports unused `noqa` comments.
 - Scope: `per-file-ignores` in the Ruff config.
 

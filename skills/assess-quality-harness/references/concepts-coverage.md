@@ -22,7 +22,7 @@ So treat coverage as a floor that catches untested code, and use other checks to
 | --- | --- | --- |
 | Coverage does not drop | Untested code added to the project | Your coverage tool, with a ratchet against a baseline |
 | Changed lines are covered | New code without tests, even when the total stays high | diff-cover, Codecov patch coverage |
-| Branch coverage, not only lines | An `if` whose other side never runs | coverage.py `--branch`, Istanbul and V8 branch reports, cargo-llvm-cov `--branch` |
+| Branch coverage, not only lines | An `if` whose other side never runs | coverage.py `--branch`, Istanbul and V8 branch reports, cargo-llvm-cov `--branch` (needs a nightly Rust toolchain) |
 | Exclusions are explained and counted | Code quietly removed from measurement | Treat each exclusion as a [suppression](concepts-suppressions.md) |
 | Every test asserts something | Tests that only run code | `expect-expect` in the Jest and Vitest ESLint plugins |
 | Tests catch real bugs | Tests that pass whatever the code does | Mutation testing: cargo-mutants, Stryker, mutmut |

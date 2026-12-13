@@ -19,7 +19,7 @@ Each layer may depend on the layers below it, never above. Core knows nothing ab
 
 | Boundary | What may not cross | Typical checks |
 | --- | --- | --- |
-| Layers | Imports pointing up, from inner layers to outer ones | Separate packages or crates; dependency-cruiser; import-linter layer contracts; Nx module boundaries |
+| Layers | Imports pointing up, from inner layers to outer ones | Separate packages or crates, with a check on allowed dependencies; dependency-cruiser; import-linter layer contracts; Nx module boundaries |
 | Cycles | Modules that import each other, directly or through others | dependency-cruiser `no-circular`; import-linter contracts; Rust crates cannot depend on each other in a cycle |
 | Public surface | Imports of a module's internals instead of its public entry point | `index` exports and private folders; Go `internal/`; Rust `pub(crate)` |
 | Threads and runtimes | Blocking or allocating code reaching a real-time thread; server code in a browser bundle | Crate splits and bans; see the [real-time audio profile](profiles-realtime-audio.md) |
@@ -32,7 +32,7 @@ Protected files are a boundary between the agent and the rules that judge it. Wi
 
 ## Making boundaries checkable
 
-- **Let the compiler enforce it where it can.** A separate package or crate per layer makes a wrong import fail to build. Nothing is stronger, and agents cannot argue with it.
+- **Let the compiler enforce it where it can.** A separate package or crate per layer means code cannot import what its package does not depend on. But a dependency is one line in a manifest, which anyone can add. So pair the split with a check on which packages may depend on which, or make the manifests protected files.
 - **Otherwise, declare the rule.** Tools like dependency-cruiser and import-linter read a short list of allowed and forbidden directions.
 - **Explain every failure.** Say which import broke which rule, and where the code should go instead, for example "core must not import ui; move shared types to core/types." Agents fix explained failures correctly far more often.
 - **Start with one boundary.** The most important layer rule in the project is enough. Add more after a real violation slips through.

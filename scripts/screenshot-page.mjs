@@ -62,38 +62,49 @@ if (!(await up())) {
 }
 
 mkdirSync(out, { recursive: true });
-const browser = await playwright.chromium.launch();
 const views = [
   { name: 'dark', theme: 'dark', viewport: { width: 1280, height: 900 } },
   { name: 'light', theme: 'light', viewport: { width: 1280, height: 900 } },
   { name: 'phone', theme: 'dark', viewport: { width: 390, height: 844 } },
 ];
+let browser;
+let failed = false;
 try {
+  // Launched inside the try, so the preview server stops even if this fails.
+  browser = await playwright.chromium.launch();
   for (const path of pages) {
     const slug = path.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'home';
     for (const view of views) {
       const context = await browser.newContext({ viewport: view.viewport });
       await context.addInitScript((t) => localStorage.setItem('starlight-theme', t), view.theme);
       const page = await context.newPage();
-      await page.goto(`${server}${base}${path}`);
+      const response = await page.goto(`${server}${base}${path}`);
+      // goto resolves on a 404 too; never save an error page as a screenshot.
+      if (!response || !response.ok()) {
+        console.error(`${path}: HTTP ${response?.status() ?? 'no response'}; is the path right?`);
+        failed = true;
+        await context.close();
+        break;
+      }
       const diagrams = await page.$$('svg[role="img"][aria-label]');
-      const shots = diagrams.length ? diagrams : [null];
-      for (const [i, el] of shots.entries()) {
-        const file = join(out, `${slug}-${i + 1}-${view.name}.png`);
-        if (el) {
-          await el.scrollIntoViewIfNeeded();
-          const box = await el.boundingBox();
-          await page.screenshot({ path: file, clip: { x: 0, y: Math.max(0, box.y - 16), width: view.viewport.width, height: box.height + 32 } });
-        } else {
-          await page.screenshot({ path: file, fullPage: true });
+      if (diagrams.length) {
+        for (const [i, el] of diagrams.entries()) {
+          const file = join(out, `${slug}-${i + 1}-${view.name}.png`);
+          // An element screenshot captures the whole diagram, even when it is
+          // taller than the viewport.
+          await el.screenshot({ path: file });
+          console.log(file);
         }
+      } else {
+        const file = join(out, `${slug}-1-${view.name}.png`);
+        await page.screenshot({ path: file, fullPage: true });
         console.log(file);
       }
       await context.close();
     }
   }
 } finally {
-  await browser.close();
+  await browser?.close();
   if (preview) {
     try {
       process.kill(-preview.pid);
@@ -102,3 +113,4 @@ try {
     }
   }
 }
+process.exit(failed ? 1 : 0);

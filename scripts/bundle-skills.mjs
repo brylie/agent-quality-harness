@@ -78,6 +78,17 @@ const pages = (existsSync(docsDir) ? walk(docsDir) : [])
   .map((file) => ({ file, slug: slugOf(file), ...parse(file) }));
 const known = new Set(pages.map((p) => p.slug));
 
+// Two pages must not share an output name: "a/one.md" and "a-one.md" would
+// both become "a-one.md", and one would silently replace the other.
+const outputNames = new Map();
+for (const page of pages) {
+  const name = bundledName(page.slug);
+  if (outputNames.has(name)) {
+    errors.push(`${rel(page.file)} and ${rel(outputNames.get(name))} both bundle as "${name}". Rename one of them.`);
+  }
+  outputNames.set(name, page.file);
+}
+
 const skills = readdirSync(skillsDir).filter((d) => existsSync(join(skillsDir, d, 'SKILL.md')));
 
 // Skills install with the skills CLI (skills.sh). It needs `name` and
@@ -112,11 +123,18 @@ for (const page of pages) {
     if (!/\brole="img"/.test(open) || !labelOf(svg)) {
       errors.push(`${rel(page.file)}: a diagram needs role="img" and an aria-label that states its point.`);
     }
-    // A hex colour is # and 3 to 8 hex digits, not followed by more of a
-    // name, so marker references like url(#abc-arrow) are not caught.
-    const fixed = svg.match(/#[0-9a-fA-F]{3,8}(?![\w-])|\brgba?\(|\bhsla?\(/);
-    if (fixed) {
-      errors.push(`${rel(page.file)}: a diagram uses a fixed colour ("${fixed[0]}"). Use theme variables such as var(--sl-color-accent), so it works in dark and light mode.`);
+    // Fragment references such as url(#beef) name a marker, not a colour.
+    const body = svg.replace(/url\(#[^)]*\)/g, 'url()');
+    const fixed = body.match(/#[0-9a-fA-F]{3,8}(?![\w-])|\brgba?\(|\bhsla?\(/);
+    // Named colours (fill="red") are fixed too. Only theme variables,
+    // references and the neutral keywords are allowed in colour attributes.
+    const allowed = /^(none|currentColor|transparent|inherit|url\(.*\)|var\(--[\w-]+\))$/;
+    const named = [...body.matchAll(/\b(fill|stroke|stop-color|flood-color|lighting-color|color)\s*[=:]\s*["']?([^"';>]+)/g)]
+      .map((m) => m[2].trim())
+      .find((value) => !allowed.test(value));
+    const bad = fixed?.[0] ?? named;
+    if (bad) {
+      errors.push(`${rel(page.file)}: a diagram uses a fixed colour ("${bad}"). Use theme variables such as var(--sl-color-accent), so it works in dark and light mode.`);
     }
   }
 }

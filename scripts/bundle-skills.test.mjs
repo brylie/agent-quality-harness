@@ -162,3 +162,40 @@ test('accepts a repository-internal skill marked internal', () => {
   const dir = repo({ '.claude/skills/helper/SKILL.md': '---\nname: helper\ndescription: x\nmetadata:\n  internal: true\n---\n' });
   assert.equal(run(dir).status, 0);
 });
+
+test('fails on a named fixed colour', () => {
+  const dir = repo({
+    'site/src/content/docs/a/one.md': page('One', '', svg('role="img" aria-label="x"', '<rect fill="red"/>')),
+  });
+  const r = run(dir);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /fixed colour \("red"\)/);
+});
+
+test('a marker id that looks like a hex colour is not a colour, but the same value as a fill is', () => {
+  const ok = repo({
+    'site/src/content/docs/a/one.md': page('One', '', svg('role="img" aria-label="x"', '<path marker-end="url(#beef)"/>')),
+  });
+  assert.equal(run(ok).status, 0);
+  const bad = repo({
+    'site/src/content/docs/a/one.md': page('One', '', svg('role="img" aria-label="x"', '<rect fill="#beef"/>')),
+  });
+  assert.equal(run(bad).status, 1);
+});
+
+test('allows theme variables and neutral keywords in colour attributes', () => {
+  const dir = repo({
+    'site/src/content/docs/a/one.md': page('One', '', svg('role="img" aria-label="x"', '<rect fill="none" stroke="var(--sl-color-gray-4)"/><text fill="currentColor">x</text>')),
+  });
+  assert.equal(run(dir).status, 0);
+});
+
+test('fails when two pages would bundle under the same name', () => {
+  const dir = repo({
+    'site/src/content/docs/a/one.md': page('One', 'demo', 'x'),
+    'site/src/content/docs/a-one.md': page('Other', 'demo', 'y'),
+  });
+  const r = run(dir);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /both bundle as "a-one.md"/);
+});

@@ -37,7 +37,7 @@ This is a snapshot from December 2026. The project has moved on since.
 | Decision | LoomDSP's answer |
 | --- | --- |
 | Feedback delay | One sample. Acyclic parts run in blocks; each cycle runs per sample |
-| Keeping the core real-time safe | Not `no_std`. A WebAssembly build, a scan for file and thread calls, and `clippy.toml` bans |
+| Keeping the core real-time safe | Not `no_std`. A WebAssembly build and a scan for file and thread calls, `clippy.toml` bans, and `assert_no_alloc` tests for allocation, which the WebAssembly build cannot catch |
 | Channels across the thread boundary | `rtrb` queues for commands, garbage and MIDI; an atomic pointer swap for schedules; triple buffering for telemetry |
 
 ## What the example teaches

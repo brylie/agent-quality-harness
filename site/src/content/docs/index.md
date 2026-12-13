@@ -57,7 +57,7 @@ Somewhere along this path, reading every line stops being possible. Then problem
 
 ## What the harness gives you
 
-- **Checks at every gate.** The same checks run when the agent edits a file, when it says it is done, on commit and in CI. Problems are caught when they are cheapest to fix.
+- **Checks at every gate.** Set up the same checks to run when the agent edits a file, when it says it is done, on commit and in CI. Problems are caught when they are cheapest to fix.
 - **Failures the agent can fix.** Every check says what is wrong, why it matters and how to fix it, so the agent corrects its own work before you see it.
 - **Rules that hold.** Agents cannot quietly silence a check, game coverage or edit the rules to get a pass.
 - **Adoption without a rewrite.** Ratchets stop things getting worse without blocking on old code. Add one rule at a time.
@@ -74,6 +74,8 @@ npx skills add brylie/agent-quality-harness
 ```
 
 Then ask your coding agent to **assess this repository's quality harness**. It lists the checks your project already enforces, compares them with the [policy catalog](/catalog/overview/), and proposes up to five next steps. It changes nothing until you agree.
+
+The skill assesses and proposes. The checks, hooks and protected files themselves live in your project, set up step by step with your agent. The [first steps](/start/first-steps/) page shows the order.
 
 It works with Claude Code, OpenAI Codex, GitHub Copilot, Google Antigravity and other agents that read skills. See [coding agents](/tools/coding-agents/).
 
