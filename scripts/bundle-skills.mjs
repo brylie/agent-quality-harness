@@ -178,7 +178,9 @@ function withoutCode(body) {
     }
     kept.push(line);
   }
-  return kept.join('\n').replace(/`[^`\n]*`/g, '');
+  // A code span opens and closes with the same number of backticks, and may
+  // run over lines (CommonMark), as in ``[^example]``.
+  return kept.join('\n').replace(/(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)/g, '');
 }
 
 // Footnotes hold a page's sources (see /contributing/writing-docs/). Every

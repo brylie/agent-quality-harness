@@ -295,3 +295,11 @@ test('fences are read in document order, so a backtick line inside a tilde fence
   assert.equal(r.status, 1);
   assert.match(r.stderr, /\[\^missing\] has no definition/);
 });
+
+test('code spans with several backticks hide footnote syntax, but prose is still checked', () => {
+  const ok = run(repo({ 'site/src/content/docs/a/one.md': page('One', '', 'Example: ``[^example]`` and `one` and ``two\n[^also]``.') }));
+  assert.equal(ok.status, 0, ok.stderr);
+  const bad = run(repo({ 'site/src/content/docs/a/one.md': page('One', '', 'Example: ``code`` then [^missing].') }));
+  assert.equal(bad.status, 1);
+  assert.match(bad.stderr, /\[\^missing\] has no definition/);
+});

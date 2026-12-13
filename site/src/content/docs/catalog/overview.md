@@ -51,7 +51,7 @@ The catalog lists checks a project can adopt. No project needs all of them. The 
 
 ## Dependencies
 
-Code models sometimes name packages that do not exist. One study found this in at least 5% of code from commercial models, and over 20% from open-source models. A made-up name can later be registered by an attacker.[^package-hallucination]
+Code models sometimes name packages that do not exist. In one study, at least 5% of the packages recommended by commercial models were made up, and over 20% of those from open-source models. A made-up name can later be registered by an attacker.[^package-hallucination]
 
 | Check | Catches | Typical tools | Runs | Start |
 | --- | --- | --- | --- | --- |

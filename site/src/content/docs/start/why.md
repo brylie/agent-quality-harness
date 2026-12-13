@@ -39,7 +39,7 @@ Code review used to catch these. It worked because people wrote slowly and left 
 
 A natural first step is to write the rules in `AGENTS.md` or `CLAUDE.md`. That helps with intent and navigation. It does not enforce anything.
 
-Agents do follow clear instructions in these files. But one study found that context files did not generally make agents more successful, and added over 20% to the cost of each task.[^agents-md] And the more rules a model has to follow at once, the more it drops: in one test, even the best models followed only 68% of 500 instructions.[^ifscale] A long list of rules is the wrong tool for enforcement.
+Agents do follow clear instructions in these files. But one study found that context files did not generally make agents more successful, and added over 20% to the cost on average.[^agents-md] And the more rules a model has to follow at once, the more it drops: in one test, even the best models followed only 68% of 500 instructions.[^ifscale] A long list of rules is the wrong tool for enforcement.
 
 So anything a machine can check belongs in a tool. The instruction file stays short and explains intent.
 
