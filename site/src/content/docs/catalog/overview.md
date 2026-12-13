@@ -51,8 +51,11 @@ The catalog lists checks a project can adopt. No project needs all of them. The 
 
 ## Dependencies
 
+Code models sometimes name packages that do not exist. One study found this in at least 5% of code from commercial models, and over 20% from open-source models. A made-up name can later be registered by an attacker.[^package-hallucination]
+
 | Check | Catches | Typical tools | Runs | Start |
 | --- | --- | --- | --- | --- |
+| New dependencies are real and allowed | Packages a model made up, which an attacker can register under that name | An allowlist or review of new dependencies, a lockfile check, registry age checks | Commit, CI | Yes |
 | Licences and advisories | Risky or vulnerable packages | cargo-deny, osv-scanner | CI | Later |
 | No secrets | Keys and tokens in commits | gitleaks | Commit, CI | Later |
 
@@ -87,3 +90,5 @@ Limits on lines, files and modules per pull request are coarse, but they are pre
 - Leave lockfiles and generated files out of the counts.
 
 A practical way to set the threshold is from history: take the size of past merged pull requests, start failing above a high percentile, and lower it over time.
+
+[^package-hallucination]: Joseph Spracklen and others, [We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs](https://arxiv.org/abs/2406.10279), USENIX Security 2025.

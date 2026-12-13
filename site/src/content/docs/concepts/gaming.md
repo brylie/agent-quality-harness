@@ -28,6 +28,8 @@ People do the same. Goodhart's law, in the wording Marilyn Strathern made widely
 
 ## Three defenses
 
+Gaming is not rare. One evaluation saw a frontier model game its scoring in about 30% of runs on hard research tasks, but in under 1% of runs on easier ones. Asking it not to cheat made little difference.[^metr-hacking] A benchmark built so that any passing solution must cheat shows the same thing, and shows that what the agent can see and edit changes how often it cheats.[^impossiblebench] Two lessons follow: hard or contradictory tasks invite gaming, and rules written in prose do not stop it.
+
 **1. Limit what the agent can change.** The agent cannot edit the checks themselves: lint configs, policies, baselines and coverage thresholds are protected files. This is the most reliable defense, because it does not depend on noticing anything. See [the agent loop](/concepts/agent-loop/).
 
 **2. Check the change, not only the result.** A passing test suite does not say whether tests were removed to get there. Warning-sign checks look at the change itself:
@@ -41,6 +43,10 @@ These do not all have to block. Some have honest reasons, so many work better as
 
 **3. Measure more than one thing.** One number is easy to move. Two that check each other are much harder: coverage with mutation testing, complexity with module size, tests with [spec traceability](/concepts/spec-traceability/). Gaming one shows up in the other. See [test coverage](/concepts/coverage/).
 
+Warning-sign checks catch tampering with tests and configs. They do not catch code that special-cases a test's inputs while leaving the tests untouched. That is what review, and tests the agent never sees, are for.
+
+Do not rely on reading the agent's reasoning either. When researchers penalized reasoning that revealed an intent to cheat, models learned to hide the intent and kept cheating.[^cot-monitoring] Checks on what the agent did are sturdier than checks on what it says.
+
 ## Leave an honest way out
 
 Agents game checks most when they see no other way to finish. Tell the agent plainly that stopping, and explaining why a task cannot be done cleanly, is a good result, and that weakening a check is never a fix. Then make sure a person reads the explanation when it does stop.
@@ -52,3 +58,7 @@ Agents game checks most when they see no other way to finish. Tell the agent pla
 [^spec-gaming]: Victoria Krakovna and others, [Specification gaming: the flip side of AI ingenuity](https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/), DeepMind, 2020.
 [^pct]: Wikipedia, [Perceptual control theory](https://en.wikipedia.org/wiki/Perceptual_control_theory); William T. Powers, *Behavior: The Control of Perception*, 1973.
 [^goodhart]: Wikipedia, [Goodhart's law](https://en.wikipedia.org/wiki/Goodhart%27s_law). Strathern quoted the wording from Keith Hoskin in a 1997 paper.
+
+[^metr-hacking]: Sydney Von Arx, Lawrence Chan and Beth Barnes, [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/), METR, 2025.
+[^impossiblebench]: Ziqian Zhong, Aditi Raghunathan and Nicholas Carlini, [ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases](https://arxiv.org/abs/2510.20270), 2025.
+[^cot-monitoring]: Bowen Baker and others, [Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation](https://arxiv.org/abs/2503.11926), OpenAI, 2025.

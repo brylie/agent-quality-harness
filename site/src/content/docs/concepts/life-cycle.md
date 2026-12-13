@@ -94,7 +94,7 @@ Agents can create intellectual debt quickly. They produce plausible code at a pa
 
 The harness works against this in two ways. Its checks keep code simple, bounded and on spec, so it stays possible to understand. And by taking the mechanical checking off people's hands, it leaves them attention for the parts only they can do: understanding, deciding and learning.
 
-Understanding also needs practice. Seymour Papert argued that people learn best by making things, and by treating each bug as something to learn from. A team that only reviews agent code slowly loses its grip on it. So keep some building in human hands: writing the spec, shaping the core design, making the first version of a new idea, and reading code closely enough to explain it.
+Understanding also needs practice. Seymour Papert argued that people learn best by making things, and by treating each bug as something to learn from. A 2026 experiment points the same way: developers learning a new library with AI help understood it less well, and were worse at reading and debugging its code, without finishing significantly faster. Those who used AI to ask questions and explain, rather than to write everything, kept more of their learning.[^skill-formation] A team that only reviews agent code slowly loses its grip on it. So keep some building in human hands: writing the spec, shaping the core design, making the first version of a new idea, and reading code closely enough to explain it.
 
 ## Reasoning checks
 
@@ -127,3 +127,5 @@ Working with agents also turns a mirror on how we work. Writing down what "good"
 Plan, do, study, act (Deming); build, measure, learn (*The Lean Startup*); bottlenecks (*The Goal*); leverage points (*Thinking in Systems*); man-computer symbiosis (Licklider); learning by making (*Mindstorms*); cause and effect (*The Book of Why*); leading a team (*The Manager's Path*); habits that compound (*Atomic Habits*); fast and slow thinking (*Thinking, Fast and Slow*); and systems that loop back on themselves (Hofstadter). See [ideas behind the harness](/background/ideas/).
 
 [^licklider]: J. C. R. Licklider, "Man-Computer Symbiosis", *IRE Transactions on Human Factors in Electronics*, 1960. Summary: Wikipedia, [Man-Computer Symbiosis](https://en.wikipedia.org/wiki/Man-Computer_Symbiosis).
+
+[^skill-formation]: Judy Hanwen Shen and Alex Tamkin, [How AI Impacts Skill Formation](https://arxiv.org/abs/2601.20245), 2026.

@@ -41,7 +41,7 @@ This page uses that idea to explain where agentic development gets stuck, and wh
   </g>
 </svg>
 
-This page uses review as its example, because it is where the constraint is likely to move when agents make writing code cheap: people can read and judge only so much in a day. It is an example, not a measured fact about every team. Your constraint may be elsewhere, such as slow CI, unclear specs or release approvals, so find it with the first step below before acting on it. Where review is the constraint, adding more agents makes the pile in front of it taller. It does not make the team deliver more.
+This page uses review as its example, because it is where the constraint is likely to move when agents make writing code cheap: people can read and judge only so much in a day. It is an example, not a measured fact about every team. One long study did see it happen: at a company that set a goal of twice as many merged changes per engineer, the load on each reviewer doubled, and automated review soon covered more changes than human review did.[^review-mandate] Your constraint may be elsewhere, such as slow CI, unclear specs or release approvals, so find it with the first step below before acting on it. Where review is the constraint, adding more agents makes the pile in front of it taller. It does not make the team deliver more.
 
 The constraint will move again. As checks take over more of the reading, line-by-line review shrinks. What stays with people is review of outcomes, security, and the rules themselves, along with deciding what to build. Those become the constraint, and the steps below apply to them in turn.
 
@@ -97,3 +97,5 @@ The harness is made of policies, so it can become the constraint itself. A slow 
 
 [^five-steps]: H. William Dettmer, [Goldratt's Theory of Constraints: A Systems Approach to Continuous Improvement](https://www.econbiz.de/Record/goldratt-s-theory-of-constraints-a-systems-approach-to-continuous-improvement-dettmer-william/10004321945), ASQ Quality Press, 1997. Summary: Wikipedia, [Theory of constraints](https://en.wikipedia.org/wiki/Theory_of_constraints), which lists the five focusing steps and the kinds of constraint, including policy.
 [^ta]: Wikipedia, [Throughput accounting](https://en.wikipedia.org/wiki/Throughput_accounting), which defines throughput, investment and operating expense.
+
+[^review-mandate]: Hao He, Shyam Agarwal, Yegor Denisov-Blanch, Pavel Azaletskiy, Sanmi Koyejo and Bogdan Vasilescu, [AI Writes Faster Than Humans Can Review: A Longitudinal Study of an Enterprise 2x Mandate](https://arxiv.org/abs/2607.01904), 2026.

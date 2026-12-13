@@ -135,7 +135,7 @@ Software has the same shape: the agent's loop turns in seconds, a change in hour
 
 Every input has a limit. When a controller keeps pushing against a limit, error builds up behind it and is released all at once later, as a large overshoot. Engineers call this *windup*.
 
-Review is the limit in agentic development. When agents keep producing while review is full, unreviewed work piles up and lands at once, and it gets a hurried review. The remedy is the one engineers use: stop adding input while the limit is reached. In practice, that is a limit on work in progress, such as a cap on open pull requests per person. See [the life cycle](/concepts/life-cycle/#the-bottleneck-has-moved).
+Review is often the limit in agentic development.[^review-mandate] When agents keep producing while review is full, unreviewed work piles up and lands at once, and it gets a hurried review. The remedy is the one engineers use: stop adding input while the limit is reached. In practice, that is a limit on work in progress, such as a cap on open pull requests per person. See [the life cycle](/concepts/life-cycle/#the-bottleneck-has-moved).
 
 ## Acting before the error
 
@@ -158,3 +158,5 @@ Control runs in both directions. The harness steers the agent, and the team stee
 *Cybernetics* (Norbert Wiener), *An Introduction to Cybernetics* (W. Ross Ashby), *Feedback Systems* (Karl Johan Åström and Richard Murray), *Behavior: The Control of Perception* (William T. Powers), *Thinking in Systems* (Donella Meadows) and "Man-Computer Symbiosis" (J. C. R. Licklider). See [ideas behind the harness](/background/ideas/#feedback-and-control).
 
 [^cybernetics]: Norbert Wiener, [Cybernetics: Or Control and Communication in the Animal and the Machine](https://www.penguinrandomhouse.com/books/663353/cybernetics-or-control-and-communication-in-the-animal-and-the-machine-reissue-of-the-1961-second-edition-by-norbert-wiener-foreword-by-doug-hill-and-sanjoy-mitter/), 1948; reissued by MIT Press. His introduction explains the name. Summary: Wikipedia, [Cybernetics](https://en.wikipedia.org/wiki/Cybernetics).
+
+[^review-mandate]: Hao He, Shyam Agarwal, Yegor Denisov-Blanch, Pavel Azaletskiy, Sanmi Koyejo and Bogdan Vasilescu, [AI Writes Faster Than Humans Can Review: A Longitudinal Study of an Enterprise 2x Mandate](https://arxiv.org/abs/2607.01904), 2026.

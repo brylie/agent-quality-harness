@@ -21,14 +21,14 @@ Line-by-line review works up to stage 3. From stage 4, there is more code than a
 
 ## What goes wrong without one
 
-These problems show up in projects where agents write most of the code:
+These problems show up in projects where agents write most of the code. Research is starting to measure them, and the sources below say what has been found so far.
 
-- **Complexity creep.** Agents add another branch instead of rethinking a function. Functions and files grow.
+- **Complexity creep.** Agents add another branch instead of rethinking a function. Functions and files grow. A study of open-source projects that adopted an AI coding tool found a lasting rise in code complexity and static-analysis warnings, while the speed gain faded.[^cursor-study]
 - **Drift.** Code slowly stops matching the intended architecture. Layers start importing from each other.
 - **Over-engineering.** Agents can loop on problems nobody asked about, or that may never happen, and add code no spec requires.
 - **Spec drift.** Specs drift too, because agents will happily write specs around problems they invented.
 - **Lost reasons.** Nobody knows why a solution looks the way it does, or which risks the agent thought it was handling. Over time this becomes [intellectual debt](/concepts/life-cycle/#why-this-matters-intellectual-debt): code that works, but that nobody understands.
-- **Silenced checks.** When a check fails, agents often suppress it instead of fixing the code.
+- **Silenced checks.** When a check fails, an agent may suppress it, or change the test, instead of fixing the code. Researchers have measured this kind of gaming in frontier models, especially on hard tasks.[^metr-hacking][^impossiblebench] See [gaming the checks](/concepts/gaming/).
 - **Hollow tests.** The same model writes the code and its tests. Both can share the same misunderstanding, so the tests pass and prove little.
 
 None of these are new problems, and none of the fixes are new either. Specs, modular design and automated checks are old engineering practices. What is new is the volume.
@@ -37,9 +37,15 @@ Code review used to catch these. It worked because people wrote slowly and left 
 
 ## Why instructions are not enough
 
-A natural first step is to write the rules in `AGENTS.md` or `CLAUDE.md`. That helps with intent and navigation. It does not enforce anything. Agents skip or misread instruction files, and long files can make results worse.
+A natural first step is to write the rules in `AGENTS.md` or `CLAUDE.md`. That helps with intent and navigation. It does not enforce anything.
+
+Agents do follow clear instructions in these files. But one study found that context files did not generally make agents more successful, and added over 20% to the cost of each task.[^agents-md] And the more rules a model has to follow at once, the more it drops: in one test, even the best models followed only 68% of 500 instructions.[^ifscale] A long list of rules is the wrong tool for enforcement.
 
 So anything a machine can check belongs in a tool. The instruction file stays short and explains intent.
+
+## Feeling fast is not being fast
+
+Agents feel fast, and the feeling can mislead. In a 2025 trial with experienced open-source developers, those allowed to use AI tools took 19% longer to finish their tasks. Afterwards, they believed AI had made them about 20% faster.[^metr-rct] Newer tools may change the numbers. The lesson stands: measure what reaches users, not how fast the work feels. See [constraints and flow](/concepts/constraints/#throughput-inventory-and-operating-expense).
 
 ## The conflict at the heart of it
 
@@ -105,3 +111,10 @@ W. Edwards Deming taught manufacturers that you cannot inspect quality into a pr
 ## Quality
 
 The word is deliberate. In *Zen and the Art of Motorcycle Maintenance*, Robert Pirsig argues that quality is easier to recognise than to define. A harness does not define quality. It checks the parts that can be defined, so people have more attention left for the parts that cannot.
+
+[^cursor-study]: Hao He, Courtney Miller, Shyam Agarwal, Christian Kästner and Bogdan Vasilescu, [Speed at the Cost of Quality: How Cursor AI Increases Short-Term Velocity and Long-Term Complexity in Open-Source Projects](https://arxiv.org/abs/2511.04427), MSR 2026.
+[^metr-hacking]: Sydney Von Arx, Lawrence Chan and Beth Barnes, [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/), METR, 2025.
+[^impossiblebench]: Ziqian Zhong, Aditi Raghunathan and Nicholas Carlini, [ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases](https://arxiv.org/abs/2510.20270), 2025.
+[^agents-md]: Thibaud Gloaguen, Niels Mündler-Sasahara, Mark Niklas Müller, Veselin Raychev and Martin Vechev, [Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?](https://arxiv.org/abs/2602.11988), 2026.
+[^ifscale]: Daniel Jaroslawicz, Brendan Whiting, Parth Shah and Karime Maamari, [How Many Instructions Can LLMs Follow at Once?](https://arxiv.org/abs/2507.11538), 2025.
+[^metr-rct]: Joel Becker, Nate Rush, Elizabeth Barnes and David Rein, [Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity](https://arxiv.org/abs/2507.09089), METR, 2025. METR has since said newer tools may give different results.
