@@ -61,6 +61,8 @@ This page traces those ideas to their sources, for readers who want to go deeper
 
 ***The Dream Machine***, M. Mitchell Waldrop. The story of [J. C. R. Licklider](https://en.wikipedia.org/wiki/J._C._R._Licklider), whose 1960 paper ["Man-Computer Symbiosis"](https://en.wikipedia.org/wiki/Man-Computer_Symbiosis) imagined people and computers as partners: people set goals and judge results, and machines do the routine work. That is the division of work in [the life cycle](/concepts/life-cycle/#where-people-stay-in-the-loop).
 
+**[Organizational Learning](https://en.wikipedia.org/wiki/Double-loop_learning)**, Chris Argyris and Donald Schön. Single-loop learning corrects the action; double-loop learning questions the rules behind it. A failing check is the first loop. Turning a repeated failure into a new check, or deleting a rule that no longer helps, is the second. See [control](/concepts/control/#present-past-and-trend).
+
 ## Systems, flow and drift
 
 **[Thinking in Systems](https://en.wikipedia.org/wiki/Thinking_In_Systems:_A_Primer)**, Donella Meadows. Systems are made of stocks, flows and feedback loops, and their behavior comes from their structure. Meadows ranked the [places to intervene](https://en.wikipedia.org/wiki/Twelve_leverage_points) in a system: changing a number is weak; changing rules, information flows and goals is stronger. Checks are rules. Spec review and shared goals sit higher. See [the life cycle](/concepts/life-cycle/#where-to-push).
@@ -78,6 +80,8 @@ This page traces those ideas to their sources, for readers who want to go deeper
 ***Engineering a Safer World***, [Nancy Leveson](https://en.wikipedia.org/wiki/Nancy_Leveson). Accidents in complex systems are control problems: a controller acts on a wrong picture of the system, or gets feedback too late. Her STPA method (System-Theoretic Process Analysis) asks what could go wrong with each control action before anything breaks. See [hazards](/concepts/hazards/#finding-hazards-before-they-happen).
 
 **Brain of the Firm**, [Stafford Beer](https://en.wikipedia.org/wiki/Stafford_Beer). The [viable system model](https://en.wikipedia.org/wiki/Viable_system_model) describes the functions any organization needs to survive, including an independent audit channel outside routine reporting. Its lesson for the harness: routine checks can be gamed, so spot checks by surprise belong in the design. See [gaming the checks](/concepts/gaming/).
+
+**[Code as a Crime Scene](https://accu.org/journals/overload/21/117/tornhill_1835)**, Adam Tornhill. Version control is a record of where a team spends its effort. Code that is both complex and changed often is where problems gather, and files that keep changing together reveal hidden coupling. See [hotspots](/concepts/hotspots/).
 
 ## Chance, cause and resilience
 
@@ -152,6 +156,8 @@ Two ideas follow for the harness, by analogy. First, no set of checks can captur
 **The [Cynefin framework](https://en.wikipedia.org/wiki/Cynefin_framework)**, Dave Snowden. In ordered situations, measure and correct. In complex ones, cause and effect are clear only looking back, and small experiments beat tight control.
 
 **Safety-II and resilience engineering**, Erik Hollnagel and David Woods. Things usually go right because people adapt, not only because they follow rules. Resilience needs slack, and efficiency quietly removes it.
+
+**[Intellectual Debt](https://medium.com/berkman-klein-center/from-technical-debt-to-intellectual-debt-in-ai-e05ac56a502c)**, Jonathan Zittrain. When we accept answers that work without knowing why, we borrow against future understanding. Agent-written code invites the same debt. See [the life cycle](/concepts/life-cycle/#why-this-matters-intellectual-debt).
 
 ## Clarity
 
