@@ -35,7 +35,7 @@ Many teams know the shape. They plan in sprints and work in small steps, inside 
   <text x="380" y="170" text-anchor="middle" font-size="12" font-weight="600" fill="var(--sl-color-accent-high)">Break it: small changes with evidence</text>
 </svg>
 
-Slow approvals push teams to release many changes at once. Big releases are risky, so the organization adds more review and sign-off. That slows approvals further, and the next release is bigger still. Donella Meadows called this a *reinforcing loop*: each turn strengthens the next.
+Slow approvals push teams to release many changes at once. Big releases are risky, so the organization adds more review and sign-off. That slows approvals further, and the next release is bigger still. Donella Meadows called this a *reinforcing loop*:[^meadows] each turn strengthens the next.
 
 The research does not support the intuition behind it. DORA found that heavyweight change approval, such as a change advisory board, hurts delivery performance, and found no evidence that it lowers the rate of failed changes.[^dora-approval] Bigger, rarer releases are part of the problem, not the protection they seem.
 
@@ -63,5 +63,6 @@ Most of this is invisible from inside one team. A team sees its own sprint, not 
 
 The practical advice on this site stays with agents and automation. But the same ideas apply all the way up: closed loops, short delays, small batches and evidence that a machine can check.
 
+[^meadows]: Donella Meadows, *Thinking in Systems: A Primer*, Chelsea Green, 2008. Summary: Wikipedia, [Thinking in Systems](https://en.wikipedia.org/wiki/Thinking_In_Systems:_A_Primer).
 [^water-scrum-fall]: Dave West, [Water-Scrum-Fall Is The Reality Of Agile For Most Organizations Today](https://www.forrester.com/report/water-scrum-fall-is-the-reality-of-agile-for-most-organizations-today/RES60109), Forrester, 2011.
 [^dora-approval]: DORA, [Streamlining change approval](https://dora.dev/capabilities/streamlining-change-approval/), based on the 2019 State of DevOps Report, checked December 2026.

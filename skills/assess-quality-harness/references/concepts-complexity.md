@@ -57,7 +57,7 @@ Exact scores vary a little between tools, because each tool counts some construc
 
 ## Tactical and strategic work
 
-John Ousterhout distinguishes two ways of working. *Tactical* work makes each change work as quickly as possible. *Strategic* work also invests a little in the design each time, so the next change is easier.
+John Ousterhout distinguishes two ways of working[^ousterhout]. *Tactical* work makes each change work as quickly as possible. *Strategic* work also invests a little in the design each time, so the next change is easier.
 
 Agents are tactical by default. They are asked to finish a task, and they finish it: another branch, another parameter, another helper for a problem that may never happen. Each step is small, and complexity grows with every one.
 
@@ -82,3 +82,5 @@ Metrics cannot make an agent strategic. They can stop tactical work from compoun
 ## Further reading
 
 *Code Complete* on managing complexity as the central technical job, *A Philosophy of Software Design* on tactical and strategic work, and *Clean Code* on small, clear units. See [ideas behind the harness](https://brylie.github.io/agent-quality-harness/background/ideas/#complexity-and-integrity).
+
+[^ousterhout]: John Ousterhout, *A Philosophy of Software Design*, Yaknyam Press, 2018. About the author: Wikipedia, [John Ousterhout](https://en.wikipedia.org/wiki/John_Ousterhout).

@@ -195,7 +195,13 @@ for (const page of pages) {
     if (defs.has(id)) errors.push(`${rel(page.file)}: footnote [^${id}] is defined twice.`);
     defs.set(id, source);
   }
-  const used = new Set([...text.matchAll(/\[\^([^\]\s]+)\](?!:)/g)].map((m) => m[1]));
+  // A definition starts a line with "[^id]:". Anywhere else, "[^id]" is a
+  // reference, even when a colon follows it in the sentence.
+  const used = new Set(
+    [...text.matchAll(/\[\^([^\]\s]+)\]/g)]
+      .filter((m) => !((m.index === 0 || text[m.index - 1] === '\n') && text[m.index + m[0].length] === ':'))
+      .map((m) => m[1]),
+  );
   for (const id of used) {
     if (!defs.has(id)) errors.push(`${rel(page.file)}: footnote [^${id}] has no definition. Add "[^${id}]: Author, [Title](https://...)".`);
   }

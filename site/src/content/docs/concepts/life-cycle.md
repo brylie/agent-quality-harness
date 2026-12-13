@@ -67,7 +67,7 @@ The harness responds in two ways: machines take over the mechanical part of revi
 
 ## Where to push
 
-Donella Meadows ranked the places to intervene in a system. Changing a number, such as a threshold, is weak. Changing the rules is stronger. Changing what information flows and what the system aims for is stronger still.
+Donella Meadows ranked the places to intervene in a system.[^leverage] Changing a number, such as a threshold, is weak. Changing the rules is stronger. Changing what information flows and what the system aims for is stronger still.
 
 The harness works at several levels at once:
 
@@ -94,7 +94,7 @@ Agents can create intellectual debt quickly. They produce plausible code at a pa
 
 The harness works against this in two ways. Its checks keep code simple, bounded and on spec, so it stays possible to understand. And by taking the mechanical checking off people's hands, it leaves them attention for the parts only they can do: understanding, deciding and learning.
 
-Understanding also needs practice. Seymour Papert argued that people learn best by making things, and by treating each bug as something to learn from. A 2026 experiment points the same way: developers learning a new library with AI help understood it less well, and were worse at reading and debugging its code, without finishing significantly faster. Those who used AI to ask questions and explain, rather than to write everything, kept more of their learning.[^skill-formation] A team that only reviews agent code slowly loses its grip on it. So keep some building in human hands: writing the spec, shaping the core design, making the first version of a new idea, and reading code closely enough to explain it.
+Understanding also needs practice. Seymour Papert argued that people learn best by making things, and by treating each bug as something to learn from.[^mindstorms] A 2026 experiment points the same way: developers learning a new library with AI help understood it less well, and were worse at reading and debugging its code, without finishing significantly faster. Those who used AI to ask questions and explain, rather than to write everything, kept more of their learning.[^skill-formation] A team that only reviews agent code slowly loses its grip on it. So keep some building in human hands: writing the spec, shaping the core design, making the first version of a new idea, and reading code closely enough to explain it.
 
 ## Reasoning checks
 
@@ -110,7 +110,7 @@ Agents write confident explanations: "this fixes the bug because...", "this desi
 
 The checklist suits review, spec agreement and learning from incidents. It also makes a good instruction for an agent that reviews another agent's work.
 
-When the same kinds of problems keep coming back, map them before adding checks. Write down the recurring problems, then trace each one to its causes, until a few causes explain most of them. Goldratt called this a *current reality tree*. Fixing a shared root cause is worth more than a check for each symptom.
+When the same kinds of problems keep coming back, map them before adding checks. Write down the recurring problems, then trace each one to its causes, until a few causes explain most of them. Goldratt called this a *current reality tree*.[^dettmer] Fixing a shared root cause is worth more than a check for each symptom.
 
 The same discipline helps with plans. Ask the agent to state each step of a plan as an action, the reason it is needed, and the effect it should have. A plan written that way can be checked step by step, not just judged on how plausible it sounds.
 
@@ -129,3 +129,6 @@ Plan, do, study, act (Deming); build, measure, learn (*The Lean Startup*); bottl
 [^licklider]: J. C. R. Licklider, "Man-Computer Symbiosis", *IRE Transactions on Human Factors in Electronics*, 1960. Summary: Wikipedia, [Man-Computer Symbiosis](https://en.wikipedia.org/wiki/Man-Computer_Symbiosis).
 
 [^skill-formation]: Judy Hanwen Shen and Alex Tamkin, [How AI Impacts Skill Formation](https://arxiv.org/abs/2601.20245), 2026.
+[^leverage]: Donella Meadows, *Thinking in Systems: A Primer*, Chelsea Green, 2008. Summary: Wikipedia, [Twelve leverage points](https://en.wikipedia.org/wiki/Twelve_leverage_points).
+[^mindstorms]: Seymour Papert, *Mindstorms: Children, Computers, and Powerful Ideas*, Basic Books, 1980. Summary: Wikipedia, [Mindstorms](https://en.wikipedia.org/wiki/Mindstorms_(book)).
+[^dettmer]: H. William Dettmer, [Goldratt's Theory of Constraints: A Systems Approach to Continuous Improvement](https://www.econbiz.de/Record/goldratt-s-theory-of-constraints-a-systems-approach-to-continuous-improvement-dettmer-william/10004321945), ASQ Quality Press, 1997.

@@ -97,7 +97,7 @@ The cloud "evaporates" when you find the assumption that holds the conflict in p
 
 ## Build quality in
 
-W. Edwards Deming taught manufacturers that you cannot inspect quality into a product; it has to be built into the process that makes it. Reading every line of agent code is inspection, and it stops scaling. A harness builds quality into the process instead: checks at every step, so problems are caught where they start. See [ideas behind the harness](/background/ideas/#quality-built-in).
+W. Edwards Deming taught manufacturers that you cannot inspect quality into a product; it has to be built into the process that makes it.[^deming] Reading every line of agent code is inspection, and it stops scaling. A harness builds quality into the process instead: checks at every step, so problems are caught where they start. See [ideas behind the harness](/background/ideas/#quality-built-in).
 
 ## Goals
 
@@ -110,7 +110,7 @@ W. Edwards Deming taught manufacturers that you cannot inspect quality into a pr
 
 ## Quality
 
-The word is deliberate. In *Zen and the Art of Motorcycle Maintenance*, Robert Pirsig argues that quality is easier to recognise than to define. A harness does not define quality. It checks the parts that can be defined, so people have more attention left for the parts that cannot.
+The word is deliberate. In *Zen and the Art of Motorcycle Maintenance*, Robert Pirsig argues that quality is easier to recognise than to define.[^pirsig] A harness does not define quality. It checks the parts that can be defined, so people have more attention left for the parts that cannot.
 
 [^cursor-study]: Hao He, Courtney Miller, Shyam Agarwal, Christian Kästner and Bogdan Vasilescu, [Speed at the Cost of Quality: How Cursor AI Increases Short-Term Velocity and Long-Term Complexity in Open-Source Projects](https://arxiv.org/abs/2511.04427), MSR 2026.
 [^metr-hacking]: Sydney Von Arx, Lawrence Chan and Beth Barnes, [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/), METR, 2025.
@@ -118,3 +118,5 @@ The word is deliberate. In *Zen and the Art of Motorcycle Maintenance*, Robert P
 [^agents-md]: Thibaud Gloaguen, Niels Mündler-Sasahara, Mark Niklas Müller, Veselin Raychev and Martin Vechev, [Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?](https://arxiv.org/abs/2602.11988), 2026.
 [^ifscale]: Daniel Jaroslawicz, Brendan Whiting, Parth Shah and Karime Maamari, [How Many Instructions Can LLMs Follow at Once?](https://arxiv.org/abs/2507.11538), 2025.
 [^metr-rct]: Joel Becker, Nate Rush, Elizabeth Barnes and David Rein, [Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity](https://arxiv.org/abs/2507.09089), METR, 2025. METR has since said newer tools may give different results.
+[^deming]: W. Edwards Deming, *Out of the Crisis*, MIT Press, 1982. Summary: Wikipedia, [W. Edwards Deming](https://en.wikipedia.org/wiki/W._Edwards_Deming).
+[^pirsig]: Robert M. Pirsig, *Zen and the Art of Motorcycle Maintenance*, William Morrow, 1974. Summary: Wikipedia, [Zen and the Art of Motorcycle Maintenance](https://en.wikipedia.org/wiki/Zen_and_the_Art_of_Motorcycle_Maintenance).

@@ -303,3 +303,8 @@ test('code spans with several backticks hide footnote syntax, but prose is still
   assert.equal(bad.status, 1);
   assert.match(bad.stderr, /\[\^missing\] has no definition/);
 });
+
+test('a reference followed by a colon in a sentence is still a reference', () => {
+  const r = run(repo({ 'site/src/content/docs/a/one.md': page('One', '', 'This is mistake-proofing[^src]: the wrong action is not possible.\n\n[^src]: Someone, [Title](https://example.org).') }));
+  assert.equal(r.status, 0, r.stderr);
+});

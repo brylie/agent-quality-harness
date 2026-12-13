@@ -21,9 +21,9 @@ A hook works like a habit anchored to something you already do: after every edit
 
 Coding agents such as Claude Code, OpenAI Codex, GitHub Copilot and Google Antigravity can run commands at fixed points, called hooks. They give the quality harness three [gates](concepts-terms.md) inside the agent:
 
-- **Tool gate**, before a tool call. Block an edit to a protected file, or a destructive git command. This is *mistake-proofing* (poka-yoke, from the Toyota Production System): the wrong action is simply not possible.
+- **Tool gate**, before a tool call. Block an edit to a protected file, or a destructive git command. This is *mistake-proofing* (poka-yoke, from the Toyota Production System)[^poka-yoke]: the wrong action is simply not possible.
 - **Edit gate**, after a file edit. Run the formatter and a fast lint on that file. Keep this under a second.
-- **Stop gate**, when the agent says it is done. Run the full check. If anything fails, the errors go back to the agent and it keeps working. This is *stopping the line* (jidoka): work does not move on while something is wrong.
+- **Stop gate**, when the agent says it is done. Run the full check. If anything fails, the errors go back to the agent and it keeps working. This is *stopping the line* (jidoka)[^autonomation]: work does not move on while something is wrong.
 
 The commit and CI gates run outside the agent, in git hooks and CI, so they catch work from people and agents alike.
 
@@ -68,3 +68,5 @@ For the full list of forms, and checks that notice them, see [gaming the checks]
 Keep `AGENTS.md` or `CLAUDE.md` short. Use it for what tools cannot say: the project's purpose, where things are, and why the rules exist. Long instruction files are read less carefully, and their rules go stale without anyone noticing.
 
 [^codeowners]: GitHub, [About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners), GitHub documentation, checked December 2026.
+[^autonomation]: Wikipedia, [Autonomation](https://en.wikipedia.org/wiki/Autonomation), on *jidoka* in the Toyota Production System.
+[^poka-yoke]: Wikipedia, [Poka-yoke](https://en.wikipedia.org/wiki/Poka-yoke).

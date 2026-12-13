@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-Picture a chain. Pull on it, and it breaks at its weakest link. Making any other link stronger changes nothing. Eliyahu Goldratt built a way of managing on this idea, the *theory of constraints*. Every system has one constraint that limits what the whole system can deliver. Improve the constraint and the whole system improves. Improve anything else and you mostly create piles of waiting work.
+Picture a chain. Pull on it, and it breaks at its weakest link. Making any other link stronger changes nothing. Eliyahu Goldratt built a way of managing on this idea, the *theory of constraints*.[^the-goal] Every system has one constraint that limits what the whole system can deliver. Improve the constraint and the whole system improves. Improve anything else and you mostly create piles of waiting work.
 
 This page uses that idea to explain where agentic development gets stuck, and what to do about it.
 
@@ -89,7 +89,7 @@ The harness is made of policies, so it can become the constraint itself. A slow 
 
 **Solutions wear out.** A solution that worked last year decays unless someone maintains it. Code drifts, checks go stale, and the conditions that made a rule right change. Review the harness itself from time to time, as you would any other part of the system.
 
-**Ideas are not solutions.** An idea becomes a solution only when it is in place and its side effects have been checked. Before adding a check, ask what could go wrong with it: will it be noisy, can it be gamed, will it slow every change? Goldratt called these the *negative branches* of an idea, and they are cheaper to find on paper than in production.
+**Ideas are not solutions.** An idea becomes a solution only when it is in place and its side effects have been checked. Before adding a check, ask what could go wrong with it: will it be noisy, can it be gamed, will it slow every change? Goldratt called these the *negative branches* of an idea,[^five-steps] and they are cheaper to find on paper than in production.
 
 ## Further reading
 
@@ -99,3 +99,4 @@ The harness is made of policies, so it can become the constraint itself. A slow 
 [^ta]: Wikipedia, [Throughput accounting](https://en.wikipedia.org/wiki/Throughput_accounting), which defines throughput, investment and operating expense.
 
 [^review-mandate]: Hao He, Shyam Agarwal, Yegor Denisov-Blanch, Pavel Azaletskiy, Sanmi Koyejo and Bogdan Vasilescu, [AI Writes Faster Than Humans Can Review: A Longitudinal Study of an Enterprise 2x Mandate](https://arxiv.org/abs/2607.01904), 2026.
+[^the-goal]: Eliyahu M. Goldratt and Jeff Cox, *The Goal: A Process of Ongoing Improvement*, North River Press, 1984. Summary: Wikipedia, [The Goal](https://en.wikipedia.org/wiki/The_Goal_(novel)).

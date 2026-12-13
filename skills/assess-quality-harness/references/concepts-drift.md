@@ -20,7 +20,7 @@ The gap at the end is drift. Nobody decided it, and no check that looks at one c
 
 ## Normalization of deviance
 
-The sociologist Diane Vaughan studied how the Challenger disaster happened. She described the *normalization of deviance*: a small departure from the rules causes no harm, so it becomes acceptable, and the next departure starts from there. Each step is reasonable. The sum is not.
+The sociologist Diane Vaughan studied how the Challenger disaster happened.[^vaughan] She described the *normalization of deviance*: a small departure from the rules causes no harm, so it becomes acceptable, and the next departure starts from there. Each step is reasonable. The sum is not.
 
 Codebases do the same. One suppression, one skipped test, one file that grew past its limit, each with a good reason. Soon they are simply how things are.
 
@@ -41,3 +41,5 @@ Some drift is learning: the code moves because the team found a better design. T
 ## Further reading
 
 *Drift into Failure* (Sidney Dekker), *The Challenger Launch Decision* (Diane Vaughan) and *Fooled by Randomness* (Nassim Nicholas Taleb). See [ideas behind the harness](https://brylie.github.io/agent-quality-harness/background/ideas/#systems-flow-and-drift).
+
+[^vaughan]: Diane Vaughan, *The Challenger Launch Decision: Risky Technology, Culture, and Deviance at NASA*, University of Chicago Press, 1996. Summary: Wikipedia, [Normalization of deviance](https://en.wikipedia.org/wiki/Normalization_of_deviance).

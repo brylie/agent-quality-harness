@@ -6,7 +6,7 @@ sidebar:
 skills: [assess-quality-harness]
 ---
 
-A change can do one of two things. It can change what the code does: a new feature or a fix. Or it can change how the code is built, without changing what it does: a refactor. Martin Fowler's *Refactoring* treats these as two separate kinds of work. Kent Beck's image for it is two hats: you wear one at a time, and you always know which one you have on.
+A change can do one of two things. It can change what the code does: a new feature or a fix. Or it can change how the code is built, without changing what it does: a refactor. Martin Fowler's *Refactoring* treats these as two separate kinds of work. Kent Beck's image for it, which Fowler uses in the book, is two hats:[^refactoring] you wear one at a time, and you always know which one you have on.
 
 Keeping them apart matters with agents, because an agent may mix the two: asked to fix a bug, it may also tidy the code around it, unless it is told not to.
 
@@ -48,3 +48,5 @@ In a small, new piece of code with no users yet, the split adds ceremony and lit
 ## Further reading
 
 *Refactoring* (Martin Fowler). See [ideas behind the harness](/background/ideas/#complexity-and-design).
+
+[^refactoring]: Martin Fowler, *Refactoring: Improving the Design of Existing Code*, Addison-Wesley, 1999; second edition 2018. Summary: Wikipedia, [Code refactoring](https://en.wikipedia.org/wiki/Code_refactoring).

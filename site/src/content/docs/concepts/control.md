@@ -123,7 +123,7 @@ Two questions decide whether a system can be controlled at all.
 
 **Observability: can we tell what state the system is in from what we can measure?** Code that nobody understands is a part of the system nobody can see into. That is what intellectual debt is: a loss of observability. Spec traceability, trends, suppression reports and recorded decisions all make the state visible. On the product side, so do usage data and talking to users.
 
-A harness can only steer what its checks can see. W. Ross Ashby, another founder of cybernetics, put it as the law of requisite variety: a controller can only handle as many kinds of problem as it can tell apart. Agent output varies in more ways than any set of checks can see. Does the design fit? Was the feature worth building? Those are left to people. This is not a gap to close with more and more checks. It is the reason people stay in the loop.
+A harness can only steer what its checks can see. W. Ross Ashby, another founder of cybernetics, put it as the law of requisite variety:[^ashby] a controller can only handle as many kinds of problem as it can tell apart. Agent output varies in more ways than any set of checks can see. Does the design fit? Was the feature worth building? Those are left to people. This is not a gap to close with more and more checks. It is the reason people stay in the loop.
 
 ## Loops inside loops
 
@@ -192,3 +192,4 @@ Control runs in both directions. The harness steers the agent, and the team stee
 [^galster]: Matthias Galster and others, [Harness Engineering for Agentic AI Coding Tools: An Exploratory Study](https://arxiv.org/abs/2602.14690), 2026.
 [^leveson]: Nancy G. Leveson, [Engineering a Safer World: Systems Thinking Applied to Safety](https://library.oapen.org/handle/20.500.12657/26043), MIT Press, 2011, open access.
 [^harness-tax]: Melissa Z. Pan and others, [HarnessTax: How Much Does the Harness Matter for Coding Agents?](https://arxiv.org/abs/2612.05657), 2026.
+[^ashby]: W. Ross Ashby, *An Introduction to Cybernetics*, Chapman and Hall, 1956. Summary: Wikipedia, [Variety (cybernetics)](https://en.wikipedia.org/wiki/Variety_(cybernetics)).

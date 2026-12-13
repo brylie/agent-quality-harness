@@ -52,6 +52,18 @@ Three habits make overload visible and keep it in check:
 
 This is one of the main reasons agentic development disappoints. The agents are fast, but the gain disappears into queues in front of overloaded people. See [the organization is a loop too](/concepts/organization/).
 
+## Slow down to speed up
+
+It sounds backwards, and it is one of the oldest lessons in the field: to get more done, start less. Aesop's tortoise beat the hare by keeping a steady pace.[^tortoise] The theory of constraints says the same in modern terms: set every step to the pace of the narrowest one, even if that leaves other steps idle. See [constraints and flow](/concepts/constraints/#the-five-focusing-steps).
+
+Road traffic shows why, in plain physics. A road carries the most cars per hour at a moderate density. Push more cars onto it and the flow does not rise; it falls, and the traffic jams.[^traffic] Jams can even form with no bottleneck at all. In a well-known experiment, drivers circling a track at steady speed soon formed a jam out of small variations alone, and the jam travelled backwards like a wave.[^sugiyama] Too much pressure on a system creates its own blockage. The same wave explains why a jam is often still there after its cause is gone: the broken-down car has been towed, but the wave keeps moving backwards through the cars behind it.[^traffic-wave]
+
+Queues of work behave the same way. A backlog that builds up during a release freeze or an incident does not vanish when the cause is fixed. It drains only while work arrives more slowly than it is finished, which takes spare capacity. A team with no slack never clears it.
+
+Little's law turns this into arithmetic: the average number of items in a system equals the rate they arrive times how long each one stays.[^little] At a fixed delivery rate, more work in progress means each item takes longer. Starting less is how each piece finishes sooner.
+
+For agentic development, slowing down looks like this: fewer parallel agent sessions than the review queue can absorb, smaller changes, a pause to write the spec before the agent starts, and spare capacity left on purpose. None of it feels fast. All of it makes the work arrive sooner.
+
 ## Small batches
 
 Every change has two costs. The *transaction cost* is the fixed effort of handling it at all: running the checks, opening the review, deploying. The *holding cost* is the damage done while it waits: stale context, merge conflicts, bugs found late. Large batches save transaction cost and pay a lot of holding cost. Small batches do the opposite. The best size is where the two balance.
@@ -80,3 +92,8 @@ Risk matters as much as value. A change to payment handling or access control de
 [^reinertsen]: Donald G. Reinertsen, *The Principles of Product Development Flow*, Celeritas Publishing, 2009. A short introduction to two of its ideas: Stefan Thomke and Donald Reinertsen, [Six Myths of Product Development](https://hbr.org/2012/05/six-myths-of-product-development), *Harvard Business Review*, 2012.
 [^mm1]: Wikipedia, [M/M/1 queue](https://en.wikipedia.org/wiki/M/M/1_queue). The average waiting time is ρ/(μ(1 − ρ)), where ρ is utilization and 1/μ is the time one item takes.
 [^kingman]: Wikipedia, [Kingman's formula](https://en.wikipedia.org/wiki/Kingman%27s_formula). Average wait ≈ (ρ / (1 − ρ)) × ((c_a² + c_s²) / 2) × τ, where ρ is utilization, c_a and c_s measure how much arrivals and work vary, and τ is the time one item takes.
+[^tortoise]: Wikipedia, [The Tortoise and the Hare](https://en.wikipedia.org/wiki/The_Tortoise_and_the_Hare), one of Aesop's fables.
+[^traffic]: Wikipedia, [Fundamental diagram of traffic flow](https://en.wikipedia.org/wiki/Fundamental_diagram_of_traffic_flow).
+[^sugiyama]: Yuki Sugiyama and others, [Traffic jams without bottlenecks: experimental evidence for the physical mechanism of the formation of a jam](https://doi.org/10.1088/1367-2630/10/3/033001), *New Journal of Physics*, 2008.
+[^little]: Wikipedia, [Little's law](https://en.wikipedia.org/wiki/Little%27s_law). L = λW: items in the system equal the arrival rate times the time each item spends there.
+[^traffic-wave]: Wikipedia, [Traffic wave](https://en.wikipedia.org/wiki/Traffic_wave).
