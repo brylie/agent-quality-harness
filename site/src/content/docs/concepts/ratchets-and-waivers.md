@@ -17,22 +17,27 @@ A big cleanup works the other way. It asks for weeks of work before anything imp
 A ratchet asks for much less. Nobody has to fix everything first. Each change only has to leave the code no worse than before, and every small improvement locks in. Quality grows through steady attention to the work in front of you, not through one large effort.
 
 <svg viewBox="0 0 760 256" role="img" aria-label="A ratchet only moves one way. Each measurement must be at or below the baseline; one that is worse fails. Each improvement lowers the baseline, which never goes back up." style="width:100%;height:auto;font-family:inherit">
-  <g stroke="var(--sl-color-gray-4)" stroke-width="1.5" fill="none">
-    <path d="M60 30 V220 H720"/>
-  </g>
+  <path d="M60 30 V220 H720" fill="none" stroke="var(--sl-color-gray-4)" stroke-width="1.5"/>
   <text x="60" y="20" font-size="12" fill="var(--sl-color-gray-2)">Complexity, lines or suppressions</text>
   <text x="720" y="244" font-size="12" text-anchor="end" fill="var(--sl-color-gray-2)">Commits over time</text>
-  <path d="M60 60 H240 V110 H430 V150 H600 V180 H720" fill="none" stroke="var(--sl-color-accent)" stroke-width="2.5"/>
+  <path d="M60 60 H210 V100 H430 V140 H595 V180 H720" fill="none" stroke="var(--sl-color-accent)" stroke-width="2.5"/>
   <text x="70" y="50" font-size="13" font-weight="600" fill="var(--sl-color-accent-high)">Baseline</text>
   <g fill="var(--sl-color-gray-2)">
-    <circle cx="110" cy="62" r="5"/><circle cx="180" cy="60" r="5"/><circle cx="240" cy="110" r="5"/>
-    <circle cx="300" cy="112" r="5"/><circle cx="400" cy="110" r="5"/><circle cx="430" cy="150" r="5"/>
-    <circle cx="500" cy="152" r="5"/><circle cx="560" cy="150" r="5"/><circle cx="600" cy="180" r="5"/>
-    <circle cx="660" cy="182" r="5"/><circle cx="705" cy="180" r="5"/>
+    <circle cx="100" cy="60" r="5"/>
+    <circle cx="155" cy="60" r="5"/>
+    <circle cx="210" cy="100" r="5"/>
+    <circle cx="265" cy="100" r="5"/>
+    <circle cx="375" cy="100" r="5"/>
+    <circle cx="430" cy="140" r="5"/>
+    <circle cx="485" cy="140" r="5"/>
+    <circle cx="540" cy="140" r="5"/>
+    <circle cx="595" cy="180" r="5"/>
+    <circle cx="650" cy="180" r="5"/>
+    <circle cx="705" cy="180" r="5"/>
   </g>
-  <circle cx="350" cy="78" r="6" fill="var(--sl-color-red)"/>
-  <text x="364" y="76" font-size="13" font-weight="600" fill="var(--sl-color-red-high)">Worse than the baseline: fails</text>
-  <text x="442" y="136" font-size="12" fill="var(--sl-color-gray-2)">Better: the baseline moves down</text>
+  <circle cx="320" cy="72" r="6" fill="var(--sl-color-red)"/>
+  <text x="334" y="77" font-size="13" font-weight="600" fill="var(--sl-color-red-high)">Worse than the baseline: fails</text>
+  <text x="444" y="127" font-size="12" fill="var(--sl-color-gray-2)">Better: the baseline moves down</text>
 </svg>
 
 The baseline is the line. A measurement on or below it passes. A measurement above it fails, and the check says which number got worse. When the code improves, the baseline drops to match, and it does not go back up without a [waiver](#waivers).
