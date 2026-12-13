@@ -48,3 +48,7 @@ expires = "2027-06-30"
 ```
 
 A check enforces that every waiver has a reason, an owner and a date in the future. An expired waiver fails the build, which forces someone to look again.
+
+## Further reading
+
+Broken windows (*The Pragmatic Programmer*) and attending to what is in your control (*Meditations*). See [ideas behind the harness](https://brylie.github.io/agent-quality-harness/background/ideas/).

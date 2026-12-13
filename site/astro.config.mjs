@@ -62,6 +62,7 @@ export default defineConfig({
         { label: 'Profiles', items: [{ autogenerate: { directory: 'profiles' } }] },
         { label: 'Tools', items: [{ autogenerate: { directory: 'tools' } }] },
         { label: 'Examples', items: [{ autogenerate: { directory: 'examples' } }] },
+        { label: 'Background', items: [{ autogenerate: { directory: 'background' } }] },
         { label: 'Contributing', items: [{ autogenerate: { directory: 'contributing' } }] },
       ],
     }),

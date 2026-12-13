@@ -8,11 +8,15 @@ sidebar:
 ## Style
 
 - Short, direct sentences and plain words. Many readers use English as a second language.
+- Cut words that add nothing. Prefer the concrete and the active: "the check fails" rather than "a failure may be encountered". (*The Elements of Style*.)
+- Make the next step obvious. A reader should not have to puzzle over what a page or a failure message wants. (*Don't Make Me Think*.)
+- Avoid rare or old-fashioned words, even good ones. Choose the word most readers know.
 - Explain the reason behind every rule.
 - Show, don't tell. When an idea has a shape, such as stages, layers or a flow, draw it. See [show, don't tell](/contributing/diagrams/).
 - Present options and trade-offs. This site describes choices; it does not prescribe one way.
 - Cite sources for numbers. Leave out numbers you cannot trace to an original source.
 - No em dashes.
+- Borrow ideas, never wording. Summarize books in your own words and name the source; do not quote them at length.
 
 ## Pages and skills
 

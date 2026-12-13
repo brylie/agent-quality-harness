@@ -57,3 +57,7 @@ When the same model writes code and tests, the tests can encode the same mistake
 - **Mutation testing** (cargo-mutants, Stryker, mutmut): the tool changes the code slightly and checks whether any test notices.
 
 Neither can catch a spec that is wrong. Only a person reviewing the spec can.
+
+## Further reading
+
+The design recipe in *How to Design Programs*: purpose, examples, then code. See [ideas behind the harness](/background/ideas/#specs-and-correctness).

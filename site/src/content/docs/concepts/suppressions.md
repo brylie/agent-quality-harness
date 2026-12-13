@@ -62,3 +62,7 @@ ast-grep or a short script can collect these as JSON. From there:
 - **As housekeeping**, run the report now and then, oldest first. Old suppressions are often for code that has since changed.
 
 This makes suppressions a normal, visible part of the code. An agent can still add one, but only openly, with a reason a reviewer will see.
+
+## Further reading
+
+Broken windows, from *The Pragmatic Programmer*. See [ideas behind the harness](/background/ideas/#small-steps-and-habits).

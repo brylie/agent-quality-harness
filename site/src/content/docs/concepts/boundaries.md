@@ -64,3 +64,7 @@ Protected files are a boundary between the agent and the rules that judge it. Wi
 - **Otherwise, declare the rule.** Tools like dependency-cruiser and import-linter read a short list of allowed and forbidden directions.
 - **Explain every failure.** Say which import broke which rule, and where the code should go instead, for example "core must not import ui; move shared types to core/types." Agents fix explained failures correctly far more often.
 - **Start with one boundary.** The most important layer rule in the project is enough. Add more after a real violation slips through.
+
+## Further reading
+
+Conceptual integrity (*The Mythical Man-Month*) and abstraction barriers (*Structure and Interpretation of Computer Programs*). See [ideas behind the harness](/background/ideas/#complexity-and-integrity).

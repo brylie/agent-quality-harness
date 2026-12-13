@@ -63,3 +63,7 @@ The harness works against this in two ways. Its checks keep code simple, bounded
 The outer loop includes the harness itself. When a problem slips through, the lesson becomes a new check, a tighter ratchet or a clearer spec. When a check only makes noise, it goes. The rules that judge the work are shaped by the work, in a loop of their own.
 
 Working with agents also turns a mirror on how we work. Writing down what "good" means, clearly enough for a machine to check, makes a team agree on things it may never have said out loud.
+
+## Further reading
+
+Build, measure, learn (*The Lean Startup*); fast and slow thinking (*Thinking, Fast and Slow*); and systems that loop back on themselves (Hofstadter). See [ideas behind the harness](/background/ideas/).

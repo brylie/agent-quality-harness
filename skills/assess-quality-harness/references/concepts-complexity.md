@@ -70,3 +70,7 @@ Exact scores vary a little between tools, because each tool counts some construc
 | TypeScript | ESLint `complexity`, `max-depth`, `max-lines-per-function`; Biome `noExcessiveCognitiveComplexity`; SonarJS cognitive complexity |
 | Python | Ruff `C901` (McCabe), `PLR0912` (branches), `PLR0915` (statements) |
 | Any language | Lizard, for cyclomatic complexity and length across many languages |
+
+## Further reading
+
+*Code Complete* on managing complexity as the central technical job, and *Clean Code* on small, clear units. See [ideas behind the harness](https://brylie.github.io/agent-quality-harness/background/ideas/#complexity-and-integrity).
