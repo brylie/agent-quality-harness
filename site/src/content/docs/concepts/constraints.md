@@ -10,32 +10,44 @@ This page uses that idea to explain where agentic development gets stuck, and wh
 ## Where the constraint is now
 
 <svg viewBox="0 0 760 220" role="img" aria-label="Work flows from specs to agents, checks, review and release. Agents and checks have plenty of capacity, but review is narrow, so unfinished work piles up in front of it. Review is the constraint: it sets the pace of the whole system." style="width:100%;height:auto;font-family:inherit">
+  <defs><marker id="aqh-cn-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--sl-color-gray-3)"/></marker></defs>
   <g fill="none" stroke-width="1.5" stroke="var(--sl-color-gray-4)">
-    <rect x="20" y="60" width="130" height="60" rx="6"/>
-    <rect x="160" y="30" width="140" height="120" rx="6"/>
-    <rect x="310" y="40" width="130" height="100" rx="6"/>
-    <rect x="450" y="78" width="130" height="24" rx="6" stroke="var(--sl-color-accent)" stroke-width="2"/>
-    <rect x="590" y="60" width="150" height="60" rx="6"/>
+    <rect x="20" y="60" width="110" height="60" rx="6"/>
+    <rect x="160" y="30" width="120" height="120" rx="6"/>
+    <rect x="310" y="40" width="110" height="100" rx="6"/>
+    <rect x="530" y="78" width="80" height="24" rx="6" stroke="var(--sl-color-accent)" stroke-width="2"/>
+    <rect x="640" y="60" width="100" height="60" rx="6"/>
+  </g>
+  <g stroke="var(--sl-color-gray-3)" stroke-width="1.5" marker-end="url(#aqh-cn-arrow)">
+    <path d="M132 90H156"/><path d="M282 90H306"/><path d="M422 90H442"/><path d="M502 90H526"/><path d="M612 90H636"/>
   </g>
   <g fill="var(--sl-color-gray-5)" stroke="var(--sl-color-gray-3)" stroke-width="1">
-    <rect x="410" y="50" width="14" height="14" rx="2"/><rect x="410" y="68" width="14" height="14" rx="2"/>
-    <rect x="410" y="86" width="14" height="14" rx="2"/><rect x="410" y="104" width="14" height="14" rx="2"/>
-    <rect x="410" y="122" width="14" height="14" rx="2"/><rect x="392" y="59" width="14" height="14" rx="2"/>
-    <rect x="392" y="77" width="14" height="14" rx="2"/><rect x="392" y="95" width="14" height="14" rx="2"/>
-    <rect x="392" y="113" width="14" height="14" rx="2"/><rect x="374" y="86" width="14" height="14" rx="2"/>
+    <rect x="448" y="116" width="14" height="14" rx="2"/>
+    <rect x="448" y="98" width="14" height="14" rx="2"/>
+    <rect x="448" y="80" width="14" height="14" rx="2"/>
+    <rect x="466" y="116" width="14" height="14" rx="2"/>
+    <rect x="466" y="98" width="14" height="14" rx="2"/>
+    <rect x="466" y="80" width="14" height="14" rx="2"/>
+    <rect x="466" y="62" width="14" height="14" rx="2"/>
+    <rect x="484" y="116" width="14" height="14" rx="2"/>
+    <rect x="484" y="98" width="14" height="14" rx="2"/>
+    <rect x="484" y="80" width="14" height="14" rx="2"/>
+    <rect x="484" y="62" width="14" height="14" rx="2"/>
+    <rect x="484" y="44" width="14" height="14" rx="2"/>
   </g>
   <g text-anchor="middle" font-size="12" fill="var(--sl-color-gray-2)">
-    <text x="85" y="176" font-size="14" font-weight="600" fill="var(--sl-color-white)">Specs</text>
-    <text x="85" y="194">people decide</text>
-    <text x="230" y="176" font-size="14" font-weight="600" fill="var(--sl-color-white)">Agents write</text>
-    <text x="230" y="194">fast and cheap</text>
-    <text x="375" y="176" font-size="14" font-weight="600" fill="var(--sl-color-white)">Checks</text>
-    <text x="375" y="194">fast, automatic</text>
-    <text x="515" y="176" font-size="14" font-weight="600" fill="var(--sl-color-accent-high)">Review</text>
-    <text x="515" y="194">the constraint</text>
-    <text x="665" y="176" font-size="14" font-weight="600" fill="var(--sl-color-white)">Release</text>
-    <text x="665" y="194">to users</text>
-    <text x="340" y="24" text-anchor="start">Waiting work piles up here</text>
+    <text x="475" y="20">Waiting work</text>
+    <text x="475" y="36">piles up here</text>
+    <text x="75" y="176" font-size="14" font-weight="600" fill="var(--sl-color-white)">Specs</text>
+    <text x="75" y="194">people decide</text>
+    <text x="220" y="176" font-size="14" font-weight="600" fill="var(--sl-color-white)">Agents write</text>
+    <text x="220" y="194">fast and cheap</text>
+    <text x="365" y="176" font-size="14" font-weight="600" fill="var(--sl-color-white)">Checks</text>
+    <text x="365" y="194">fast, automatic</text>
+    <text x="570" y="176" font-size="14" font-weight="600" fill="var(--sl-color-accent-high)">Review</text>
+    <text x="570" y="194">the constraint</text>
+    <text x="690" y="176" font-size="14" font-weight="600" fill="var(--sl-color-white)">Release</text>
+    <text x="690" y="194">to users</text>
   </g>
 </svg>
 
