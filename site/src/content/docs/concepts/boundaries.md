@@ -2,7 +2,7 @@
 title: Boundaries
 description: Lines that code, dependencies or agents may not cross, and how to make each one a check.
 sidebar:
-  order: 8
+  order: 9
 skills: [assess-quality-harness]
 ---
 

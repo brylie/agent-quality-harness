@@ -1,0 +1,96 @@
+---
+title: Constraints and flow
+description: A system moves only as fast as its narrowest point. Find it, protect its time, and expect it to move.
+sidebar:
+  order: 3
+---
+
+Picture a chain. Pull on it, and it breaks at its weakest link. Making any other link stronger changes nothing. Eliyahu Goldratt built a way of managing on this idea, the *theory of constraints*. Every system has one constraint that limits what the whole system can deliver. Improve the constraint and the whole system improves. Improve anything else and you mostly create piles of waiting work.
+
+This page uses that idea to explain where agentic development gets stuck, and what to do about it.
+
+## Where the constraint is now
+
+<svg viewBox="0 0 760 220" role="img" aria-label="Work flows from specs to agents, checks, review and release. Agents and checks have plenty of capacity, but review is narrow, so unfinished work piles up in front of it. Review is the constraint: it sets the pace of the whole system." style="width:100%;height:auto;font-family:inherit">
+  <g fill="none" stroke-width="1.5" stroke="var(--sl-color-gray-4)">
+    <rect x="20" y="60" width="130" height="60" rx="6"/>
+    <rect x="160" y="30" width="140" height="120" rx="6"/>
+    <rect x="310" y="40" width="130" height="100" rx="6"/>
+    <rect x="450" y="78" width="130" height="24" rx="6" stroke="var(--sl-color-accent)" stroke-width="2"/>
+    <rect x="590" y="60" width="150" height="60" rx="6"/>
+  </g>
+  <g fill="var(--sl-color-gray-5)" stroke="var(--sl-color-gray-3)" stroke-width="1">
+    <rect x="410" y="50" width="14" height="14" rx="2"/><rect x="410" y="68" width="14" height="14" rx="2"/>
+    <rect x="410" y="86" width="14" height="14" rx="2"/><rect x="410" y="104" width="14" height="14" rx="2"/>
+    <rect x="410" y="122" width="14" height="14" rx="2"/><rect x="392" y="59" width="14" height="14" rx="2"/>
+    <rect x="392" y="77" width="14" height="14" rx="2"/><rect x="392" y="95" width="14" height="14" rx="2"/>
+    <rect x="392" y="113" width="14" height="14" rx="2"/><rect x="374" y="86" width="14" height="14" rx="2"/>
+  </g>
+  <g text-anchor="middle" font-size="12" fill="var(--sl-color-gray-2)">
+    <text x="85" y="176" font-size="14" font-weight="600" fill="var(--sl-color-white)">Specs</text>
+    <text x="85" y="194">people decide</text>
+    <text x="230" y="176" font-size="14" font-weight="600" fill="var(--sl-color-white)">Agents write</text>
+    <text x="230" y="194">fast and cheap</text>
+    <text x="375" y="176" font-size="14" font-weight="600" fill="var(--sl-color-white)">Checks</text>
+    <text x="375" y="194">fast, automatic</text>
+    <text x="515" y="176" font-size="14" font-weight="600" fill="var(--sl-color-accent-high)">Review</text>
+    <text x="515" y="194">the constraint</text>
+    <text x="665" y="176" font-size="14" font-weight="600" fill="var(--sl-color-white)">Release</text>
+    <text x="665" y="194">to users</text>
+    <text x="340" y="24" text-anchor="start">Waiting work piles up here</text>
+  </g>
+</svg>
+
+Before agents, the constraint in most teams was writing code. Agents removed it. The constraint is now human attention, above all in review: people can read and judge only so much in a day. Adding more agents makes the pile in front of review taller. It does not make the team deliver more.
+
+The constraint will move again. As checks take over more of the reading, line-by-line review shrinks. What stays with people is review of outcomes, security, and the rules themselves, along with deciding what to build. Those become the constraint, and the steps below apply to them in turn.
+
+## The five focusing steps
+
+Goldratt's method for improving a system has five steps.
+
+1. **Find the constraint.** Look for where work waits. Today that is usually review.
+2. **Waste none of its time.** Every minute a reviewer spends on formatting, lint or a missing test is a minute lost to the whole system. Machines take all of that. Changes arrive small, with one purpose, linked to their spec, with any warning signs listed at the top. See [refactor or change behavior](/concepts/refactor-or-change/) and [gaming the checks](/concepts/gaming/).
+3. **Set everything else to its pace.** This is the step people find hardest. Agents should produce only as much as review can take in, even if that leaves agents idle. A part that is not the constraint gains nothing by running at full speed; it only builds the pile. In practice: a limit on open pull requests per reviewer. See [control](/concepts/control/#when-the-queue-is-full).
+4. **Widen the constraint.** Only after the first three steps: train more reviewers, improve review tools, or let agents do a first review pass, with a person still owning the merge.
+5. **Start again, and watch for inertia.** Once review flows, the constraint moves, perhaps to writing specs or to learning what users need. Go back to step 1.
+
+The *inertia trap* is a rule made for the old constraint that stays after the constraint has moved. "A person reads every line" made sense when people wrote every line. Kept out of habit, it becomes the thing that holds the system back.
+
+## Throughput, inventory and operating expense
+
+Goldratt measured a system with three numbers. Each has a plain match in software.
+
+| Measure | Meaning | In software |
+| --- | --- | --- |
+| **Throughput** | The rate at which the system delivers value | Working features that reach users and get used. Not lines of code |
+| **Inventory** | What has been invested but is not yet delivering value | Unreviewed pull requests, unmerged branches, unreleased features, specs nobody has built |
+| **Operating expense** | What it costs to turn inventory into throughput | People's time, compute, model usage and CI |
+
+Goldratt argued that throughput matters most. Cutting costs has a floor; delivering more value does not.
+
+The measures explain what agents do to a team. Agents cut the cost of writing code and grow inventory fast. Throughput stays where review holds it. Counting lines generated, or pull requests opened, counts inventory, not throughput. And inventory is not free: unreviewed code goes stale, conflicts with other changes, and hides problems until late.
+
+## The goal and the conditions
+
+The theory separates the *goal* from *necessary conditions*. The goal of most teams is to deliver value. Necessary conditions are things you must not break while pursuing it: working software, security, a codebase people can still change, a team that stays healthy.
+
+Quality, in this view, is a necessary condition, not the goal itself. That is a useful way to see the harness. It does not slow the team down to chase quality for its own sake. It guards the necessary conditions, so the push for speed cannot quietly break them.
+
+## Rules can be the constraint
+
+A constraint can be physical, such as the number of reviewers, or a policy, such as a rule that every change needs two approvals. Goldratt argued that most real constraints are policies.
+
+The harness is made of policies, so it can become the constraint itself. A slow CI pipeline, a check that fails on noise, or ten gates where three would do can all hold the system back. This is why fast checks run early, why noisy checks get fixed or removed, and why rules that stop earning their place are deleted. See [principles](/concepts/principles/).
+
+## Three more lessons
+
+**The best for one part is not the best for the whole.** An agent that solves its own task as fast as possible may damage the design everyone depends on. Each local choice can look right and still add up to [drift](/concepts/drift/). Boundaries and ratchets make the whole system's needs visible to each part.
+
+**Solutions wear out.** A solution that worked last year decays unless someone maintains it. Code drifts, checks go stale, and the conditions that made a rule right change. Review the harness itself from time to time, as you would any other part of the system.
+
+**Ideas are not solutions.** An idea becomes a solution only when it is in place and its side effects have been checked. Before adding a check, ask what could go wrong with it: will it be noisy, can it be gamed, will it slow every change? Goldratt called these the *negative branches* of an idea, and they are cheaper to find on paper than in production.
+
+## Further reading
+
+*The Goal* (Eliyahu Goldratt) and *Goldratt's Theory of Constraints* (H. William Dettmer). See [ideas behind the harness](/background/ideas/#systems-flow-and-drift).

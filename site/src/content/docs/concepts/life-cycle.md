@@ -61,7 +61,7 @@ The spec is the cheapest point to catch a misunderstanding, and the place to sto
 
 ## The bottleneck has moved
 
-A system moves only as fast as its slowest step. Before agents, that was usually writing code. Now agents write code faster than people can review it, so review is the bottleneck. Adding more agents only makes the queue longer.
+A system moves only as fast as its slowest step. Before agents, that was usually writing code. Now agents write code faster than people can review it, so review is the bottleneck. Adding more agents only makes the queue longer. See [constraints and flow](/concepts/constraints/).
 
 The harness responds in two ways: machines take over the mechanical part of review, and human attention moves earlier, to the spec, where an hour of thought saves many hours of review.
 
@@ -95,6 +95,24 @@ Agents can create intellectual debt quickly. They produce plausible code at a pa
 The harness works against this in two ways. Its checks keep code simple, bounded and on spec, so it stays possible to understand. And by taking the mechanical checking off people's hands, it leaves them attention for the parts only they can do: understanding, deciding and learning.
 
 Understanding also needs practice. Seymour Papert argued that people learn best by making things, and by treating each bug as something to learn from. A team that only reviews agent code slowly loses its grip on it. So keep some building in human hands: writing the spec, shaping the core design, making the first version of a new idea, and reading code closely enough to explain it.
+
+## Reasoning checks
+
+Agents write confident explanations: "this fixes the bug because...", "this design is needed because...". Specs and post-incident reviews make the same kind of claims. The theory of constraints offers a short checklist for testing any claim of cause and effect. Ask, in order:
+
+1. **Is it clear?** Would two people read it the same way? Clarity comes first, because a vague claim cannot be tested.
+2. **Does it exist?** Is the problem, or the cause, real and observed, not assumed?
+3. **Does the cause lead to the effect?** Is the link real, or only a coincidence in time?
+4. **Is the cause enough on its own?** Or does something else also have to be true?
+5. **Is there another cause?** Could something else produce the same effect?
+6. **Is it the other way round?** Could the effect be causing the "cause"?
+7. **What else would we see?** If the claim is true, what other effects should exist? Are they there?
+
+The checklist suits review, spec agreement and learning from incidents. It also makes a good instruction for an agent that reviews another agent's work.
+
+When the same kinds of problems keep coming back, map them before adding checks. Write down the recurring problems, then trace each one to its causes, until a few causes explain most of them. Goldratt called this a *current reality tree*. Fixing a shared root cause is worth more than a check for each symptom.
+
+The same discipline helps with plans. Ask the agent to state each step of a plan as an action, the reason it is needed, and the effect it should have. A plan written that way can be checked step by step, not just judged on how plausible it sounds.
 
 ## The harness learns too
 

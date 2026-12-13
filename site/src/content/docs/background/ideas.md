@@ -69,6 +69,8 @@ Many of these books came to us through [HackerBooks' list of the books most reco
 
 **[The Goal](https://en.wikipedia.org/wiki/The_Goal_(novel))**, Eliyahu Goldratt. A system moves only as fast as its bottleneck, and speeding up anything else just builds a queue. With agents, code is no longer the bottleneck; human review is. The harness relieves that bottleneck by moving checking to machines and moving human attention to the spec.
 
+***Goldratt's Theory of Constraints***, H. William Dettmer. A practical guide to the [theory of constraints](https://en.wikipedia.org/wiki/Theory_of_constraints). Its five focusing steps (find the constraint, waste none of its time, set everything else to its pace, widen it, then start again) apply directly to review in agentic development. Its thinking tools, such as the evaporating cloud and the checklist for testing causal claims, help a team reason clearly about why things go wrong. See [constraints and flow](/concepts/constraints/) and [reasoning checks](/concepts/life-cycle/#reasoning-checks).
+
 **The Phoenix Project**, Gene Kim, Kevin Behr and George Spafford. A novel about an IT department learning to work in flow, which helped start the [DevOps](https://en.wikipedia.org/wiki/DevOps) movement. Work is visible, feedback is fast, and teams learn from every failure. The same three habits run through the harness.
 
 ***Drift into Failure***, [Sidney Dekker](https://en.wikipedia.org/wiki/Sidney_Dekker), and ***The Challenger Launch Decision***, Diane Vaughan. Complex systems fail through many small steps that each seemed reasonable. Vaughan named this the [normalization of deviance](https://en.wikipedia.org/wiki/Normalization_of_deviance). It is exactly how codebases drift. See [drift](/concepts/drift/).

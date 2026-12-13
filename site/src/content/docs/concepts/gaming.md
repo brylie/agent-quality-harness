@@ -2,7 +2,7 @@
 title: Gaming the checks
 description: Agents can pass a check without doing the work it stands for. How to make that hard, and how to notice it.
 sidebar:
-  order: 13
+  order: 14
 skills: [assess-quality-harness]
 ---
 

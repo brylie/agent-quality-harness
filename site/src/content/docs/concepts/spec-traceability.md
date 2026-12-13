@@ -2,7 +2,7 @@
 title: Spec traceability
 description: Linking tests to specs, so people can review intent and machines can check coverage.
 sidebar:
-  order: 14
+  order: 15
 skills: [assess-quality-harness]
 ---
 

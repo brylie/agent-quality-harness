@@ -2,7 +2,7 @@
 title: Architecture
 description: Collectors gather facts, policies decide, and every runner calls the same tasks.
 sidebar:
-  order: 4
+  order: 5
 skills: [assess-quality-harness]
 ---
 
