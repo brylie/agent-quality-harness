@@ -131,10 +131,16 @@ for (const page of pages) {
     // Label text ("color: red") and fragment references (href="#beef")
     // set no colour, so text contents are removed before matching.
     const body = svg.replace(/(<text\b[^>]*>)[\s\S]*?(<\/text>)/g, '$1$2');
+    // CSS lives only in style attributes and <style> elements; other
+    // attributes, such as aria-label="color: red", are not CSS.
+    const css = [
+      ...[...body.matchAll(/\sstyle\s*=\s*(["'])(.*?)\1/g)].map((m) => m[2]),
+      ...[...body.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]),
+    ];
     const props = 'fill|stroke|stop-color|flood-color|lighting-color|color|background(?:-color)?';
     const values = [
       ...[...body.matchAll(new RegExp(`(?<![\\w-])(?:${props})\\s*=\\s*(["'])(.*?)\\1`, 'g'))].map((m) => m[2]),
-      ...[...body.matchAll(new RegExp(`(?<![\\w-])(?:${props})\\s*:\\s*([^;"'}<>]+)`, 'g'))].map((m) => m[1]),
+      ...css.flatMap((block) => [...block.matchAll(new RegExp(`(?<![\\w-])(?:${props})\\s*:\\s*([^;}]+)`, 'g'))].map((m) => m[1])),
     ].map((v) => v.trim());
     // Only theme variables, references and the neutral keywords are allowed.
     const allowed = /^(none|currentColor|transparent|inherit|url\(#[^)]*\)|var\(--[\w-]+\))$/;
