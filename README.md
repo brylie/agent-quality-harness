@@ -1,6 +1,8 @@
 # Agent Quality Harness
 
-**Quality gates for agent-written code.** Keep complexity, drift and over-engineering in check with deterministic checks that run inside your coding agent, in git hooks and in CI. Your agent fixes what fails; you review what matters.
+**Engineering quality, with agents in the loop.** This project is about the quality of software engineering: the code, and also the process that produces it. Its practical core is a set of checks and an agent skill that keep agent-written code simple, on spec and maintainable. The checks run inside your coding agent, in git hooks and in CI. Your agent fixes what fails; you review what matters.
+
+Coding agents are becoming as ordinary a part of engineering as the editor or code review. They are also the most demanding part right now, because they write more code than people can read. That is why the practical tools start with them. The ideas behind the tools (feedback and control, constraints, queues, capacity) apply to the whole way a team works.
 
 This project checks the code that coding agents write. It is not a tool for evaluating how AI agents behave at runtime, which some projects with similar names do.
 
@@ -55,6 +57,16 @@ Claude Code, OpenAI Codex, GitHub Copilot and Google Antigravity all support the
 **https://brylie.github.io/agent-quality-harness/**
 
 Start with [why a harness](https://brylie.github.io/agent-quality-harness/start/why/), then [first steps](https://brylie.github.io/agent-quality-harness/start/first-steps/). Agents can read the whole site through [`llms.txt`](https://brylie.github.io/agent-quality-harness/llms.txt).
+
+## Roadmap
+
+The direction, not a schedule. The project started as a harness for agent-written code and grew into a wider view of engineering quality. The plan keeps the practical agent tools first.
+
+- **Now: checks for agent-written code.** The `assess-quality-harness` skill, the policy catalog and the gates. Piloted in real projects, in Rust, TypeScript and Python.
+- **Next: more practical depth.** Worked examples from those pilots, profiles for more kinds of systems, and prose checks for the docs themselves.
+- **Next: the quality of the process.** Ways to see where work waits, how much is in progress and where the bottleneck is, so a team can [slow down to speed up](https://brylie.github.io/agent-quality-harness/concepts/queues/#slow-down-to-speed-up). Possibly a second skill that maps this in a repository and its pipeline.
+- **Later: quality beyond the code.** Capacity, alignment with intent, and outcomes, as described in [the organization is a loop too](https://brylie.github.io/agent-quality-harness/concepts/organization/) and [where the control view stops](https://brylie.github.io/agent-quality-harness/concepts/limits/).
+- **Before a wider release: a name that fits.** The name may change to match the broader scope. Quality stays at its centre; feedback loops are one of its mechanisms, not the whole idea.
 
 ## Repository layout
 

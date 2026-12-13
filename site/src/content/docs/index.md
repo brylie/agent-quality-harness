@@ -1,6 +1,6 @@
 ---
 title: Agent Quality Harness
-description: Quality gates for agent-written code. Keep complexity, drift and over-engineering in check with deterministic checks that run inside Claude Code, Codex, Copilot and Antigravity, in git hooks and in CI.
+description: Engineering quality, with agents in the loop. Checks that keep agent-written code simple, on spec and maintainable, run inside Claude Code, Codex, Copilot and Antigravity, in git hooks and in CI, plus the ideas behind them about process, flow and capacity.
 template: splash
 hero:
   tagline: Keep agent-written code simple, on spec and maintainable, with checks a machine runs the same way every time. Your coding agent fixes what fails, and you review what matters.
@@ -12,6 +12,10 @@ hero:
       link: start/why/
       variant: minimal
 ---
+
+This site is about the quality of software engineering: the code, and the process that produces it. Coding agents are becoming as ordinary a part of engineering as the editor or code review. Right now they are also the most demanding part, because they write more code than people can read. So the practical tools here start with them: checks and an agent skill for agent-written code.
+
+The ideas behind those tools reach further. Feedback and control, constraints, queues and capacity apply to the whole way a team works, with or without agents. See [beyond the code](#beyond-the-code) below.
 
 Agent Quality Harness checks the code that coding agents write. It is not a tool for evaluating how AI agents behave at runtime; some projects with similar names do that.
 
@@ -88,3 +92,13 @@ It works with Claude Code, OpenAI Codex, GitHub Copilot, Google Antigravity and 
 - Anyone adopting this in an existing codebase, one rule at a time.
 
 There is no single official setup. Every project already has some checks, and each kind of system has its own risks. This site describes the options and their trade-offs, so you can choose what fits.
+
+## Beyond the code
+
+Clean code is one kind of quality. A team can have spotless code and still be overloaded, or have fast agents feeding a review queue nobody can drain. These pages look at the rest of the system:
+
+- [Control](/concepts/control/): checks as feedback loops, and what that view explains.
+- [Constraints](/concepts/constraints/): the bottleneck sets the pace of the whole system, and it moves.
+- [Queues](/concepts/queues/): why waiting grows sharply near full load, and why you speed up by slowing down.
+- [The organization is a loop too](/concepts/organization/): review, security and governance as part of the same system.
+- [Where the control view stops](/concepts/limits/): what checks cannot see, and where judgment stays with people.
