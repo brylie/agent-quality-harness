@@ -4,7 +4,7 @@ Deterministic checks for agent-written code, so people can review at the level o
 
 Coding agents write code faster than people can read it. Complexity creeps in, architecture drifts, and failing checks get silenced instead of fixed. This project collects guidelines, a policy catalog and agent skills for keeping that code healthy, using checks a machine runs the same way every time.
 
-There is no single official setup. Every project already has some checks, and each kind of system has its own risks. The docs describe options and trade-offs; the `assess` skill finds what your project already has and proposes the few gaps worth closing.
+There is no single official setup. Every project already has some checks, and each kind of system has its own risks. The docs describe options and trade-offs; the `assess-quality-harness` skill finds what your project already has and proposes the few gaps worth closing.
 
 **Docs:** https://brylie.github.io/agent-quality-harness/
 
@@ -16,15 +16,21 @@ There is no single official setup. Every project already has some checks, and ea
 | `skills/` | Agent skills. Each is self-contained and works without network access. |
 | `scripts/` | The script that copies docs into skills, and its tests. |
 
-## Using the assess skill
+## Installing the skill
 
-Copy `skills/assess` into your agent's skills folder. For Claude Code, that is `.claude/skills/assess` in your project, or `~/.claude/skills/assess` for all projects. Then ask your agent to assess the repository's quality harness.
+Install with the [skills CLI](https://skills.sh), which works with Claude Code, Codex, GitHub Copilot, Antigravity and many other coding agents:
 
-The skill reads your repository, lists the checks it already enforces, and proposes up to five next steps. It changes nothing until you agree.
+```sh
+npx skills add brylie/agent-quality-harness
+```
+
+Then ask your agent to assess the repository's quality harness. The skill reads your repository, lists the checks it already enforces, and proposes up to five next steps. It changes nothing until you agree.
+
+More options, such as installing for all projects or for one agent only, are on the [install page](https://brylie.github.io/agent-quality-harness/start/install/).
 
 ## How docs reach the skills
 
-The site is the only place to edit docs. A page that a skill needs says so in its frontmatter (`skills: [assess]`). `npm run bundle` copies those pages into the skill's `references` folder, with links rewritten so they work offline. CI fails if the copies are out of date.
+The site is the only place to edit docs. A page that a skill needs says so in its frontmatter (`skills: [assess-quality-harness]`). `npm run bundle` copies those pages into the skill's `references` folder, with links rewritten so they work offline. CI fails if the copies are out of date.
 
 Why copies instead of fetching the site: many agents run without network access, and a pinned copy behaves the same until someone upgrades it.
 

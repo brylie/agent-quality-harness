@@ -3,7 +3,7 @@ title: Runners and policy tools
 description: Tools that pin versions, run tasks, run git hooks and evaluate policies, with trade-offs.
 sidebar:
   order: 2
-skills: [assess]
+skills: [assess-quality-harness]
 ---
 
 These tools are shared across languages. Each row has several good choices.

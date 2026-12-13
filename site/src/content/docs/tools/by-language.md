@@ -3,7 +3,7 @@ title: Tools by language
 description: Common tools for each check in Rust, TypeScript and Python, with alternatives.
 sidebar:
   order: 1
-skills: [assess]
+skills: [assess-quality-harness]
 ---
 
 Keep the tools a project already uses. Switch only when a tool cannot do a job you need. Two tools doing the same job make the harness slower and their messages can disagree.

@@ -1,5 +1,8 @@
 ---
 name: docs-diagram
+# Internal to this repository: the skills CLI (skills.sh) hides it from users.
+metadata:
+  internal: true
 description: Draw or revise a diagram for this repository's documentation site, following its show-don't-tell rules, and check it in dark mode, light mode and at phone width. Use when a docs page explains something with a shape (stages, a flow, layers, a system, two axes), when asked to add, fix or review a diagram, or when prose is struggling to explain structure.
 ---
 

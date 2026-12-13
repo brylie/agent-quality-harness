@@ -1,5 +1,5 @@
 ---
-name: assess
+name: assess-quality-harness
 description: Assess a repository's quality harness for agent-written code. Inventories the checks it already enforces (linters, hooks, CI, boundaries, ratchets, agent settings), compares them with the policy catalog, and proposes the few gaps worth closing, in order. Use when asked to assess, audit or set up quality checks, guardrails or a harness for coding agents, or when asking "what checks should this project have?"
 ---
 

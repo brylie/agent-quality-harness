@@ -3,7 +3,7 @@ title: The agent loop
 description: Running checks while the agent works, and stopping it from weakening the checks.
 sidebar:
   order: 3
-skills: [assess]
+skills: [assess-quality-harness]
 ---
 
 Checks in CI find problems after the agent has finished and built more code on top of them. Checks inside the agent's loop find them at the moment they appear, when they are cheapest to fix.

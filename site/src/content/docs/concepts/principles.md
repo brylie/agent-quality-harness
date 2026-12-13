@@ -3,7 +3,7 @@ title: Principles
 description: Seven rules that shape every other choice on this site, with the reason for each.
 sidebar:
   order: 1
-skills: [assess]
+skills: [assess-quality-harness]
 ---
 
 Each principle comes with its reason. A rule without a reason gets followed badly, or dropped the first time it is inconvenient.

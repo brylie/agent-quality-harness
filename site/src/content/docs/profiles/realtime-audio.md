@@ -3,7 +3,7 @@ title: Real-time audio
 description: Rules for code that runs in an audio callback, where a lock or an allocation is an audible bug.
 sidebar:
   order: 2
-skills: [assess]
+skills: [assess-quality-harness]
 ---
 
 The most serious audio bugs are timing bugs. A lock, an allocation or a panic in the audio thread causes clicks, dropouts or silence. Ordinary tests rarely catch these, because they depend on timing. DSP math also needs tolerance-based tests instead of exact equality.

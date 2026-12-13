@@ -3,7 +3,7 @@ title: Why a harness
 description: What goes wrong when agents write most of the code, and what a harness does about it.
 sidebar:
   order: 1
-skills: [assess]
+skills: [assess-quality-harness]
 ---
 
 A harness replaces line-by-line review with checks a machine runs the same way every time. People still review the specs, the rules and the overall shape of a change. The checks catch the rest.

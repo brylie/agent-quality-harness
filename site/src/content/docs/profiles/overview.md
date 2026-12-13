@@ -4,7 +4,7 @@ description: Extra rules for one kind of system, added on top of the core checks
 sidebar:
   label: Overview
   order: 1
-skills: [assess]
+skills: [assess-quality-harness]
 ---
 
 The core checks apply to every project. A profile adds rules for one kind of system, so a web app never carries audio rules.

@@ -3,7 +3,7 @@ title: Coding agents
 description: Running the same checks from Claude Code, OpenAI Codex, GitHub Copilot and Google Antigravity.
 sidebar:
   order: 3
-skills: [assess]
+skills: [assess-quality-harness]
 ---
 
 The checks on this site work with any coding agent. Keep them in your task runner, such as `mise run check`, and give each agent a small hook file that calls the same tasks. Then a team can use several agents, and switch between them, without changing its rules.

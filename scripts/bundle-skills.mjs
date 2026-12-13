@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Copies site pages into the agent skills that use them.
 //
-// A page lists the skills that need it in its frontmatter (`skills: [assess]`).
+// A page lists the skills that need it in its frontmatter (`skills: [assess-quality-harness]`).
 // This script writes each such page to `skills/<skill>/references/`, so a
 // skill works without network access and stays pinned to one version of the
 // docs. The site is the only place to edit; the copies are generated.
@@ -62,7 +62,7 @@ function parse(file) {
       : raw.replace(/^['"]|['"]$/g, '');
   }
   if (/^skills:\s*$/m.test(match[1])) {
-    errors.push(`${rel(file)}: write skills as an inline list, for example "skills: [assess]".`);
+    errors.push(`${rel(file)}: write skills as an inline list, for example "skills: [assess-quality-harness]".`);
   }
   return { data, body: match[2] };
 }
@@ -73,12 +73,32 @@ const rel = (p) => relative(root, p).split(sep).join('/');
 const slugOf = (file) => rel(file).replace(/^site\/src\/content\/docs\//, '').replace(/\.mdx?$/, '');
 const bundledName = (slug) => `${slug.replace(/\//g, '-')}.md`;
 
-const pages = walk(docsDir)
+const pages = (existsSync(docsDir) ? walk(docsDir) : [])
   .filter((f) => /\.mdx?$/.test(f))
   .map((file) => ({ file, slug: slugOf(file), ...parse(file) }));
 const known = new Set(pages.map((p) => p.slug));
 
 const skills = readdirSync(skillsDir).filter((d) => existsSync(join(skillsDir, d, 'SKILL.md')));
+
+// Skills install with the skills CLI (skills.sh). It needs `name` and
+// `description`; the name is the folder users get, so it must match the
+// folder and be lowercase words joined by hyphens.
+for (const skill of skills) {
+  const { data } = parse(join(skillsDir, skill, 'SKILL.md'));
+  if (data.name !== skill) errors.push(`skills/${skill}/SKILL.md: name must be "${skill}", the folder name.`);
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(skill)) errors.push(`skills/${skill}: use lowercase words joined by hyphens.`);
+  if (!data.description) errors.push(`skills/${skill}/SKILL.md: add a description; agents use it to decide when to load the skill.`);
+}
+
+// The CLI also finds skills in .claude/skills. Those are for working on
+// this repository, so each must be marked internal to stay hidden from users.
+const internalDir = join(root, '.claude', 'skills');
+for (const skill of existsSync(internalDir) ? readdirSync(internalDir) : []) {
+  const file = join(internalDir, skill, 'SKILL.md');
+  if (existsSync(file) && !/^metadata:\n(?:[ \t]+.*\n)*?[ \t]+internal:\s*true\b/m.test(readFileSync(file, 'utf8'))) {
+    errors.push(`.claude/skills/${skill}/SKILL.md: add "metadata:" with "internal: true", so the skills CLI does not offer it to users.`);
+  }
+}
 
 // Diagrams are inline SVG (see /contributing/diagrams/). Every one needs a
 // text alternative, because screen readers and the skill copies use only

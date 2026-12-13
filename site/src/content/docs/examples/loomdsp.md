@@ -3,7 +3,7 @@ title: LoomDSP
 description: An assessment of an open-source Rust audio engine that already had most of a harness.
 sidebar:
   order: 1
-skills: [assess]
+skills: [assess-quality-harness]
 ---
 
 [LoomDSP](https://github.com/brylie/LoomDSP) is an open-source modular audio environment in Rust. It was the first project assessed with this harness. It shows the most common result of an assessment: the project already had most of the checks, and the useful work was finding the few gaps.

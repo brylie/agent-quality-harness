@@ -21,7 +21,7 @@ Every page is Markdown under `site/src/content/docs`. A page that an agent skill
 ```yaml
 ---
 title: Principles
-skills: [assess]
+skills: [assess-quality-harness]
 ---
 ```
 

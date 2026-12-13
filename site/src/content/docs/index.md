@@ -74,5 +74,5 @@ There is no single official setup. Every project already has some checks, and ea
 ## How to use it
 
 1. Read [why a harness](/start/why/) and the [principles](/concepts/principles/).
-2. Run the `assess` agent skill in your repository. It lists what your project already enforces and proposes the few gaps worth closing.
+2. [Install](/start/install/) the `assess-quality-harness` skill and ask your coding agent to assess the repository. It lists what your project already enforces and proposes the few gaps worth closing.
 3. Add one check at a time. Add more only after a real failure shows you need them.

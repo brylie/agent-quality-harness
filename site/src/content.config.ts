@@ -6,7 +6,7 @@ import { docsSchema } from '@astrojs/starlight/schema';
 // The names of the skills in /skills. A page lists the skills that bundle it
 // in its `skills` frontmatter. The enum makes a typo fail the build, instead
 // of silently leaving a page out of a skill.
-export const skillNames = ['assess'] as const;
+export const skillNames = ['assess-quality-harness'] as const;
 
 export const collections = {
   docs: defineCollection({

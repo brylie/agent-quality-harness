@@ -4,7 +4,7 @@ description: Every check the harness describes, by layer, with what it catches a
 sidebar:
   label: Overview
   order: 1
-skills: [assess]
+skills: [assess-quality-harness]
 ---
 
 The catalog lists checks a project can adopt. No project needs all of them. The **Start** column marks the ones that are cheap and catch the most common agent failures; the rest wait until a real failure calls for them.

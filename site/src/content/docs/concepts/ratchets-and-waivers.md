@@ -3,7 +3,7 @@ title: Ratchets and waivers
 description: Adopting rules in an existing codebase without a big cleanup first.
 sidebar:
   order: 4
-skills: [assess]
+skills: [assess-quality-harness]
 ---
 
 Most codebases already break any rule you could add. Failing every build until the code is clean means the rule never gets added. A ratchet solves this.

@@ -3,7 +3,7 @@ title: Architecture
 description: Collectors gather facts, policies decide, and every runner calls the same tasks.
 sidebar:
   order: 2
-skills: [assess]
+skills: [assess-quality-harness]
 ---
 
 The harness has two halves. **Collectors** gather facts and write them as JSON. **Policies** read the facts and decide pass or fail. Separating the two keeps each part simple and lets teams mix languages.

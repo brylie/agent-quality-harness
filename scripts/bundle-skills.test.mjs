@@ -15,7 +15,7 @@ function repo(files) {
   const dir = mkdtempSync(join(tmpdir(), 'aqh-'));
   const all = {
     'package.json': '{"version": "1.2.3", "homepage": "https://example.org/docs"}',
-    'skills/demo/SKILL.md': '---\nname: demo\n---\n',
+    'skills/demo/SKILL.md': '---\nname: demo\ndescription: A demo skill.\n---\n',
     ...files,
   };
   for (const [path, content] of Object.entries(all)) {
@@ -141,5 +141,24 @@ test('a marker id made of hex letters is not a colour', () => {
   const dir = repo({
     'site/src/content/docs/a/one.md': page('One', '', svg('role="img" aria-label="x"', '<path marker-end="url(#abc-arrow)"/>')),
   });
+  assert.equal(run(dir).status, 0);
+});
+
+test('fails when a skill name does not match its folder', () => {
+  const dir = repo({ 'skills/demo/SKILL.md': '---\nname: other\ndescription: x\n---\n' });
+  const r = run(dir);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /name must be "demo"/);
+});
+
+test('fails when a repository-internal skill is not marked internal', () => {
+  const dir = repo({ '.claude/skills/helper/SKILL.md': '---\nname: helper\ndescription: x\n---\n' });
+  const r = run(dir);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /internal: true/);
+});
+
+test('accepts a repository-internal skill marked internal', () => {
+  const dir = repo({ '.claude/skills/helper/SKILL.md': '---\nname: helper\ndescription: x\nmetadata:\n  internal: true\n---\n' });
   assert.equal(run(dir).status, 0);
 });

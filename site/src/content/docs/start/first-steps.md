@@ -3,14 +3,14 @@ title: First steps
 description: A minimal first version of the harness, and the order to add it in.
 sidebar:
   order: 2
-skills: [assess]
+skills: [assess-quality-harness]
 ---
 
 Start with one project and one language. The goal is one full path working end to end, not wide coverage.
 
 ## Before you add anything
 
-Take stock of what the project already has. Most projects already run a formatter, a linter and tests, and some run much more. The `assess` skill does this inventory for you. Adding a second tool for a job an existing tool already does makes the harness slower and harder to trust.
+Take stock of what the project already has. Most projects already run a formatter, a linter and tests, and some run much more. The `assess-quality-harness` skill does this inventory for you. Adding a second tool for a job an existing tool already does makes the harness slower and harder to trust.
 
 ## A minimal first version
 

@@ -3,7 +3,7 @@ title: Spec traceability
 description: Linking tests to specs, so people can review intent and machines can check coverage.
 sidebar:
   order: 5
-skills: [assess]
+skills: [assess-quality-harness]
 ---
 
 Spec-driven development writes down what to build before building it. Behavior-driven development goes a step further and writes specs as scenarios a machine can run. Both give a person something to review that is smaller and clearer than the code.
