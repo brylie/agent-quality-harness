@@ -156,7 +156,7 @@ This harness leans on the left column, because those controls give the same answ
 
 ## Finding what could go wrong
 
-Nancy Leveson's STPA is a method for finding hazards in systems built from controllers, before anything breaks.[^leveson] It treats accidents as control problems: a controller acts on a wrong picture of the system, or gets feedback too late. That fits agents well. An agent rarely fails mechanically; it acts sensibly on a wrong picture, such as a stale doc or a test log cut short.
+Nancy Leveson, a safety engineer at MIT, developed *System-Theoretic Process Analysis* (STPA), a method for finding hazards in systems built from controllers, before anything breaks.[^leveson] "System-theoretic" means it treats safety as a property of the whole system and how its parts control each other, not as a chain of broken parts. It treats accidents as control problems: a controller acts on a wrong picture of the system, or gets feedback too late. That fits agents well. An agent rarely fails mechanically; it acts sensibly on a wrong picture, such as a stale doc or a test log cut short.
 
 For each action a controller can take, STPA asks four questions. Applied to agentic work:
 
