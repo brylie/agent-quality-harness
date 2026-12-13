@@ -57,11 +57,7 @@ Exact scores vary a little between tools, because each tool counts some construc
 
 ## Tactical and strategic work
 
-John Ousterhout distinguishes two ways of working[^ousterhout]. *Tactical* work makes each change work as quickly as possible. *Strategic* work also invests a little in the design each time, so the next change is easier.
-
-Agents are tactical by default. They are asked to finish a task, and they finish it: another branch, another parameter, another helper for a problem that may never happen. Each step is small, and complexity grows with every one.
-
-Metrics cannot make an agent strategic. They can stop tactical work from compounding: a ratchet refuses the extra branch, and a size limit asks for a better structure. The strategic decisions, such as what the design should be and what to leave out, belong in the spec, where people review them before any code exists.
+John Ousterhout distinguishes two ways of working.[^ousterhout] *Tactical* work makes each change work as quickly as possible. *Strategic* work also invests a little in the design each time, so the next change is easier. Agents are tactical by default. Metrics cannot make them strategic, but they can stop tactical work from compounding. For ways to bring strategic thinking into agentic work, see [tactical and strategic work](concepts-tactical-and-strategic.md).
 
 ## Using metrics well
 

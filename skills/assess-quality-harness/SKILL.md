@@ -20,6 +20,7 @@ Read these as needed. They are copies of the project site, bundled with this ski
 - `references/concepts-agent-loop.md`: hooks and protected files.
 - `references/concepts-ratchets-and-waivers.md`: adopting rules in existing code.
 - `references/concepts-complexity.md` and `references/concepts-boundaries.md`: complexity metrics, and the boundaries worth enforcing.
+- `references/concepts-tactical-and-strategic.md`: ways to bring design thinking into agentic work without growing the scope.
 - `references/concepts-spec-traceability.md`: linking tests to specs.
 - `references/concepts-suppressions.md` and `references/concepts-coverage.md`: keeping suppressions visible, and coverage meaningful.
 - `references/concepts-gaming.md`: how agents pass checks without doing the work, and the checks that notice.
