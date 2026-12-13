@@ -17,7 +17,7 @@ Aviation shows the difference. In October 2025 a Ryanair flight from Pisa divert
 
 Software teams often wait for the accident. A near miss with no harm gets no review. Agentic work has its own hazardous states, at every level of the system:
 
-- **Code:** a file that many changes touch at once, a complex file that keeps changing, a critical path with a history of severe bugs. See [hotspots](concepts-drift.md#hotspots).
+- **Code:** a file that many changes touch at once, a complex file that keeps changing, a critical path with a history of severe bugs. See [hotspots](concepts-hotspots.md).
 - **Harness:** a check that has been failing and skipped for weeks, a baseline nobody has tightened, a gate that runs too slowly to be used.
 - **Flow:** a review queue near full capacity, agents idle on questions nobody has seen, a build that is often red. See [queues](https://brylie.github.io/agent-quality-harness/concepts/queues/).
 - **Organization:** one person who alone can approve a kind of change, a known scaling limit with no owner. See [the organization](https://brylie.github.io/agent-quality-harness/concepts/organization/).
@@ -41,7 +41,7 @@ The [assess skill](https://brylie.github.io/agent-quality-harness/start/install/
 
 ## Related
 
-- [Drift](concepts-drift.md#hotspots): hotspots in code, and a report that finds them.
+- [Hotspots](concepts-hotspots.md): risky files in code, and how to find them with git.
 - [The organization is a loop too](https://brylie.github.io/agent-quality-harness/concepts/organization/#when-the-root-cause-is-somewhere-else): root causes that point elsewhere, and reviewing near misses.
 - [Queues](https://brylie.github.io/agent-quality-harness/concepts/queues/): why a review queue near full capacity is a hazardous state.
 

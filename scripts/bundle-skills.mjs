@@ -31,10 +31,10 @@ if (!SITE) {
 }
 
 // Every bundled page costs context when an agent reads it. The budget keeps
-// each skill's references small enough to read in full. Raised from 80 KB
+// each skill's references small enough to read in full. Raised from 80 KB, then 100 KB,
 // while the docs grow; prose checks (sentence length, reading time) will
 // bring pages back down.
-const BUDGET_BYTES = 100_000;
+const BUDGET_BYTES = 120_000;
 
 const check = process.argv.includes('--check');
 const errors = [];

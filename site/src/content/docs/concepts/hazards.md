@@ -19,7 +19,7 @@ Aviation shows the difference. In October 2025 a Ryanair flight from Pisa divert
 
 Software teams often wait for the accident. A near miss with no harm gets no review. Agentic work has its own hazardous states, at every level of the system:
 
-- **Code:** a file that many changes touch at once, a complex file that keeps changing, a critical path with a history of severe bugs. See [hotspots](/concepts/drift/#hotspots).
+- **Code:** a file that many changes touch at once, a complex file that keeps changing, a critical path with a history of severe bugs. See [hotspots](/concepts/hotspots/).
 - **Harness:** a check that has been failing and skipped for weeks, a baseline nobody has tightened, a gate that runs too slowly to be used.
 - **Flow:** a review queue near full capacity, agents idle on questions nobody has seen, a build that is often red. See [queues](/concepts/queues/).
 - **Organization:** one person who alone can approve a kind of change, a known scaling limit with no owner. See [the organization](/concepts/organization/).
@@ -43,7 +43,7 @@ The [assess skill](/start/install/) can use the same questions to look for gaps 
 
 ## Related
 
-- [Drift](/concepts/drift/#hotspots): hotspots in code, and a report that finds them.
+- [Hotspots](/concepts/hotspots/): risky files in code, and how to find them with git.
 - [The organization is a loop too](/concepts/organization/#when-the-root-cause-is-somewhere-else): root causes that point elsewhere, and reviewing near misses.
 - [Queues](/concepts/queues/): why a review queue near full capacity is a hazardous state.
 

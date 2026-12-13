@@ -22,7 +22,7 @@ Each of these is an option, not a requirement. They work at different points in 
 - **At the end of a task: a reflection prompt.** A stop hook can ask one question before the agent finishes: "Did this change make the next change in this area easier or harder? If you saw a design improvement, note it." Unlike a check, this is a prompt, not a gate. Ask it once per task: in Claude Code, a stop hook can see that it already continued the agent once (`stop_hook_active`) and let it stop. See [the agent loop](/concepts/agent-loop/).
 - **At commit: a design note.** A git hook can add a line to the commit message template, such as "Design note:", for anything the author noticed but did not change. It runs for people and agents alike, as [principle 9](/concepts/principles/) asks.
 - **In review: a second pass for design.** A separate reviewer, a person or an agent with fresh context, reads the change for structure only: duplication, a missing abstraction, a module that is doing two jobs. The author's context is full of the task; a fresh reader sees the shape.
-- **Over time: a design review.** On a schedule, an agent reads the [hotspot report](/concepts/drift/#hotspots) and proposes a few improvements where change is frequent. It proposes; people choose.
+- **Over time: a design review.** On a schedule, an agent reads the [hotspot report](/concepts/hotspots/) and proposes a few improvements where change is frequent. It proposes; people choose.
 
 ## Guidelines for balance
 
