@@ -89,6 +89,8 @@ Many of these books came to us through [HackerBooks' list of the books most reco
 
 **[Antifragile](https://en.wikipedia.org/wiki/Antifragile_(book))**, Nassim Nicholas Taleb. Some systems get stronger from shocks. A harness can be one: each failure that slips through becomes a new check, so the system improves from its mistakes. See [the life cycle](/concepts/life-cycle/#the-harness-learns-too).
 
+**[How Complex Systems Fail](https://how.complexsystems.fail/)**, Richard I. Cook. A short list of points about failure in complex systems. Failure needs several faults at once, so a single root cause does not exist, and hindsight makes the past look simpler than it was. A postmortem that stops at a cause outside the team changes nothing. See [the organization](/concepts/organization/#when-the-root-cause-is-somewhere-else).
+
 ## Small steps and habits
 
 **[Atomic Habits](https://en.wikipedia.org/wiki/Atomic_Habits)**, James Clear. Lasting change comes from small habits that compound, not from big efforts. A new habit sticks best when it is anchored to something you already do: "after I do this, I will do that." Good habits should be easy to start, and bad ones hard.

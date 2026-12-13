@@ -53,16 +53,37 @@ Small changes make this work. A small change with its evidence attached is easy 
 
 Each fix moves the constraint. Speed up code, and review becomes the narrow point. Automate the mechanical part of review, and QA or security review takes its place. Then release approval. Then deciding what to build. This is the fifth focusing step, at the scale of the whole organization: start again, and watch for rules that outlived the constraint they were made for. See [the inertia trap](/concepts/constraints/#the-five-focusing-steps).
 
+## When the root cause is somewhere else
+
+Root cause analysis can hide a bottleneck as easily as find one. The five whys, which comes from Toyota, asks "why?" until it reaches a cause.[^five-whys] Two weaknesses are well known. It tends to stop at one cause, when each "why" can have several. And people find the causes they already know about.
+
+There is a third trap. The chain of whys often ends at something outside the team: a vendor, a tool, another department, a policy. The analysis concludes "nothing we could have done", and the action items belong to someone else. Richard Cook, who studied failures in medicine and other complex systems, argued that a single root cause does not exist in such systems. Failure needs several faults at once. Naming one cause often meets a social need to place blame more than it explains what happened.[^cook]
+
+A simple test: **if every action in a postmortem belongs to someone else, the postmortem changed nothing.** It was a ritual. So when the answer points outside, keep asking about the part the team controls:
+
+- What made the problem harder to see, or slower to notice?
+- What made it slower to fix once we knew?
+- What did we accept as normal that made it more likely?
+
+This is not about blaming people. The questions are about the system the team runs, including its own process. Usually some of the answers point back at waiting work that nobody could see.
+
 ## Making it visible
 
 Most of this is invisible from inside one team. A team sees its own sprint, not the months its work waits for release. Three practices help:
 
 - **Map where work waits.** Follow one change from idea to users, and write down how long it was worked on and how long it waited at each step. The waiting usually dwarfs the working.
 - **Measure the whole flow.** Time from idea to users, and how much is waiting at each step, says more than any team's own speed. See [queues and batch size](/concepts/queues/).
+- **Show what is waiting on people.** With several agents working at once, the bottleneck is often a person who does not know they are one. An agent may have asked a question several messages ago and be idle since; its session looks quiet, not blocked. A change may be waiting for review. Nobody chose to leave these waiting. They were just out of sight. A single view that lists what waits on each person, with the actual question or change, turns hidden waiting into a short to-do list.
 - **Price the delay.** For work waiting on approval, ask what a week of waiting costs. It turns "the process is slow" into a number people can weigh against the risk the process guards against.
+
+Agents can build these views. They can read their own sessions, the code host's review queue and the pipeline's history, and draw what they find on a canvas or a page. The same questions work at every level: which agents wait on an answer, which changes wait for review, and how long architecture review or release planning holds work. At each level, the useful measure is time spent waiting, not time spent working, because waiting is what is hidden.
+
+One caution: show waiting work, not people. A view that ranks who is slowest becomes a target, and people game targets just as agents game checks. See [gaming](/concepts/gaming/).
 
 The practical advice on this site stays with agents and automation. But the same ideas apply all the way up: closed loops, short delays, small batches and evidence that a machine can check.
 
 [^meadows]: Donella Meadows, *Thinking in Systems: A Primer*, Chelsea Green, 2008. Summary: Wikipedia, [Thinking in Systems](https://en.wikipedia.org/wiki/Thinking_In_Systems:_A_Primer).
 [^water-scrum-fall]: Dave West, [Water-Scrum-Fall Is The Reality Of Agile For Most Organizations Today](https://www.forrester.com/report/water-scrum-fall-is-the-reality-of-agile-for-most-organizations-today/RES60109), Forrester, 2011.
 [^dora-approval]: DORA, [Streamlining change approval](https://dora.dev/capabilities/streamlining-change-approval/), based on the 2019 State of DevOps Report, checked December 2026.
+[^five-whys]: Wikipedia, [Five whys](https://en.wikipedia.org/wiki/Five_whys). The article covers its origin at Toyota and the criticisms mentioned here.
+[^cook]: Richard I. Cook, [How Complex Systems Fail](https://how.complexsystems.fail/), Cognitive Technologies Laboratory, University of Chicago. See points 7 (post-accident attribution to a root cause) and 8 (hindsight bias).

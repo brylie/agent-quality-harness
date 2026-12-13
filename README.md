@@ -64,7 +64,7 @@ The direction, not a schedule. The project started as a harness for agent-writte
 
 - **Now: checks for agent-written code.** The `assess-quality-harness` skill, the policy catalog and the gates. Piloted in real projects, in Rust, TypeScript and Python.
 - **Next: more practical depth.** Worked examples from those pilots, profiles for more kinds of systems, and prose checks for the docs themselves.
-- **Next: the quality of the process.** Ways to see where work waits, how much is in progress and where the bottleneck is, so a team can [slow down to speed up](https://brylie.github.io/agent-quality-harness/concepts/queues/#slow-down-to-speed-up). Possibly a second skill that maps this in a repository and its pipeline.
+- **Next: the quality of the process.** Ways to see where work waits, how much is in progress and where the bottleneck is, so a team can [slow down to speed up](https://brylie.github.io/agent-quality-harness/concepts/queues/#slow-down-to-speed-up). Views that show what is waiting on whom: agents with open questions, changes waiting for review. Postmortems whose actions the team can take itself. Possibly a second skill that maps this in a repository and its pipeline.
 - **Later: quality beyond the code.** Capacity, alignment with intent, and outcomes, as described in [the organization is a loop too](https://brylie.github.io/agent-quality-harness/concepts/organization/) and [where the control view stops](https://brylie.github.io/agent-quality-harness/concepts/limits/).
 - **Before a wider release: a name that fits.** The name may change to match the broader scope. Quality stays at its centre; feedback loops are one of its mechanisms, not the whole idea.
 
