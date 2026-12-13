@@ -39,7 +39,7 @@ Many of these books came to us through [HackerBooks' list of the books most reco
 
 **[Clean Code](https://en.wikipedia.org/wiki/Robert_C._Martin)**, Robert C. Martin. Small, clearly named units are easier to read and change. The harness borrows the aim, not strict size rules: fixed small limits push agents into splitting code into pointless helpers.
 
-**[Refactoring](https://en.wikipedia.org/wiki/Code_refactoring)**, [Martin Fowler](https://en.wikipedia.org/wiki/Martin_Fowler_(software_engineer)). Improve the design of existing code in small steps that do not change what it does, with tests as the proof. Fowler, borrowing Kent Beck's image, says a programmer wears one of two hats at a time: adding behavior, or restructuring. Agents easily end up wearing both at once. See [refactor or change behavior](/concepts/refactor-or-change/).
+**[Refactoring](https://en.wikipedia.org/wiki/Code_refactoring)**, [Martin Fowler](https://en.wikipedia.org/wiki/Martin_Fowler_(software_engineer)). Improve the design of existing code in small steps that do not change what it does, with tests as the proof. Fowler, borrowing Kent Beck's image, says a programmer wears one of two hats at a time: adding behavior, or restructuring. An agent may wear both at once unless told not to. See [refactor or change behavior](/concepts/refactor-or-change/).
 
 **[Design Patterns](https://en.wikipedia.org/wiki/Design_Patterns)**, Gamma, Helm, Johnson and Vlissides. Named solutions to recurring design problems. The lasting gift is a shared vocabulary: "use a strategy here" says a lot in three words. Named patterns, like named boundaries, give people and agents a common language for design, in any paradigm.
 
