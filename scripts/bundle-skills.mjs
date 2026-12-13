@@ -78,15 +78,19 @@ const pages = (existsSync(docsDir) ? walk(docsDir) : [])
   .map((file) => ({ file, slug: slugOf(file), ...parse(file) }));
 const known = new Set(pages.map((p) => p.slug));
 
-// Two pages must not share an output name: "a/one.md" and "a-one.md" would
-// both become "a-one.md", and one would silently replace the other.
+// Two pages in the same skill must not share an output name: "a/one.md" and
+// "a-one.md" would both become "a-one.md", and one would silently replace
+// the other. Untagged pages produce no file, and each skill has its own folder.
 const outputNames = new Map();
 for (const page of pages) {
-  const name = bundledName(page.slug);
-  if (outputNames.has(name)) {
-    errors.push(`${rel(page.file)} and ${rel(outputNames.get(name))} both bundle as "${name}". Rename one of them.`);
+  for (const skill of page.data.skills ?? []) {
+    const name = bundledName(page.slug);
+    const key = `${skill}/${name}`;
+    if (outputNames.has(key)) {
+      errors.push(`${rel(page.file)} and ${rel(outputNames.get(key))} both bundle as "${name}" in ${skill}. Rename one of them.`);
+    }
+    outputNames.set(key, page.file);
   }
-  outputNames.set(name, page.file);
 }
 
 const skills = readdirSync(skillsDir).filter((d) => existsSync(join(skillsDir, d, 'SKILL.md')));
@@ -123,16 +127,18 @@ for (const page of pages) {
     if (!/\brole="img"/.test(open) || !labelOf(svg)) {
       errors.push(`${rel(page.file)}: a diagram needs role="img" and an aria-label that states its point.`);
     }
-    // Fragment references such as url(#beef) name a marker, not a colour.
-    const body = svg.replace(/url\(#[^)]*\)/g, 'url()');
-    const fixed = body.match(/#[0-9a-fA-F]{3,8}(?![\w-])|\brgba?\(|\bhsla?\(/);
-    // Named colours (fill="red") are fixed too. Only theme variables,
-    // references and the neutral keywords are allowed in colour attributes.
-    const allowed = /^(none|currentColor|transparent|inherit|url\(.*\)|var\(--[\w-]+\))$/;
-    const named = [...body.matchAll(/\b(fill|stroke|stop-color|flood-color|lighting-color|color)\s*[=:]\s*["']?([^"';>]+)/g)]
-      .map((m) => m[2].trim())
-      .find((value) => !allowed.test(value));
-    const bad = fixed?.[0] ?? named;
+    // Check only colour values: colour attributes and CSS declarations.
+    // Label text ("color: red") and fragment references (href="#beef")
+    // set no colour, so text contents are removed before matching.
+    const body = svg.replace(/(<text\b[^>]*>)[\s\S]*?(<\/text>)/g, '$1$2');
+    const props = 'fill|stroke|stop-color|flood-color|lighting-color|color|background(?:-color)?';
+    const values = [
+      ...[...body.matchAll(new RegExp(`(?<![\\w-])(?:${props})\\s*=\\s*(["'])(.*?)\\1`, 'g'))].map((m) => m[2]),
+      ...[...body.matchAll(new RegExp(`(?<![\\w-])(?:${props})\\s*:\\s*([^;"'}<>]+)`, 'g'))].map((m) => m[1]),
+    ].map((v) => v.trim());
+    // Only theme variables, references and the neutral keywords are allowed.
+    const allowed = /^(none|currentColor|transparent|inherit|url\(#[^)]*\)|var\(--[\w-]+\))$/;
+    const bad = values.find((value) => !allowed.test(value));
     if (bad) {
       errors.push(`${rel(page.file)}: a diagram uses a fixed colour ("${bad}"). Use theme variables such as var(--sl-color-accent), so it works in dark and light mode.`);
     }

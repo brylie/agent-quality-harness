@@ -14,7 +14,7 @@ The examples use Rust. The ideas apply to C++ and other languages with different
 | Policy | Enforced by | Runs | Start |
 | --- | --- | --- | --- |
 | DSP core cannot allocate, lock or do I/O | `#![no_std]` without `alloc` where possible; otherwise bans plus runtime tests | Compile, tests | Yes |
-| Audio code avoids allocating and blocking APIs | `clippy.toml` `disallowed-methods`, `disallowed-types` and `disallowed-macros`, each with a reason | After each edit | Yes |
+| Audio code avoids allocating and blocking APIs | `clippy.toml` `disallowed-methods`, `disallowed-types` and `disallowed-macros`, each with a reason, and the three lints set to `deny` | After each edit | Yes |
 | No panics in audio code | Clippy `unwrap_used`, `expect_used`, `panic`, `indexing_slicing` | After each edit | Yes |
 | Floats are compared with a tolerance | Clippy `float_cmp`, the `approx` crate | After each edit | Yes |
 | No allocation in the process function | `assert_no_alloc` in tests | Tests | Yes |
@@ -32,8 +32,8 @@ The examples use Rust. The ideas apply to C++ and other languages with different
 
 The audio callback must never allocate, lock, block, do I/O or wait on the UI. Three layers enforce this, from strongest to weakest:
 
-1. **The compiler.** A crate marked `#![no_std]` without `alloc` cannot use `Vec`, `Box`, `String` or `Mutex` from the standard library. It is a strong restriction, not proof of real-time safety: check that its dependencies do not allocate or lock either. A WebAssembly build is weaker still. It catches threads, files and clocks that the target cannot provide, but WebAssembly supports allocation, so it proves nothing about allocating.
-2. **Static bans.** `clippy.toml` bans calls (`disallowed-methods`), types (`disallowed-types`) and macros (`disallowed-macros`), such as `Mutex::lock`, `Vec::push`, `println!` and `format!`. Each ban carries a reason and a fix, for example "allocates; use the preallocated pool."
+1. **The compiler.** A crate marked `#![no_std]` without `alloc` cannot use `Vec`, `Box`, `String` or `Mutex` from the standard library. It is a strong restriction, not proof of real-time safety: check that its dependencies do not allocate or lock either. A WebAssembly build is not a check at all. On `wasm32-unknown-unknown`, calls such as `std::fs::read` and `std::thread::spawn` compile, then fail or panic at runtime. And WebAssembly supports allocation. Use the bans and tests below for these calls.
+2. **Static bans.** `clippy.toml` bans calls (`disallowed-methods`), types (`disallowed-types`) and macros (`disallowed-macros`), such as `Mutex::lock`, `Vec::push`, `println!` and `format!`. Each ban carries a reason and a fix, for example "allocates; use the preallocated pool." These lints only warn by default, so a banned call still passes. Set `disallowed_methods`, `disallowed_types` and `disallowed_macros` to `deny` in `[lints.clippy]`, or run Clippy with `-D warnings`.
 3. **Runtime checks in tests.** `assert_no_alloc` makes any allocation in a marked region panic. RealtimeSanitizer also catches locks and system calls.
 
 Modules that need memory, such as delay lines, get it when the patch loads, outside the audio thread.

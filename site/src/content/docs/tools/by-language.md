@@ -15,7 +15,7 @@ Keep the tools a project already uses. Switch only when a tool cannot do a job y
 | Format | rustfmt |
 | Lint | Clippy, shared through `[workspace.lints]` |
 | Types | Compiler |
-| API bans with reasons | `clippy.toml` keys `disallowed-methods`, `disallowed-types`, `disallowed-macros` |
+| API bans with reasons | `clippy.toml` keys `disallowed-methods`, `disallowed-types`, `disallowed-macros`; set the matching lints to `deny`, because they only warn by default |
 | Complexity | Clippy `cognitive_complexity`, rust-code-analysis |
 | Layer boundaries | Separate workspace crates, plus a check on which crates may depend on which (cargo-deny or a dependency-graph policy) |
 | Dependencies | cargo-deny |

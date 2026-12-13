@@ -197,5 +197,32 @@ test('fails when two pages would bundle under the same name', () => {
   });
   const r = run(dir);
   assert.equal(r.status, 1);
-  assert.match(r.stderr, /both bundle as "a-one.md"/);
+  assert.match(r.stderr, /both bundle as "a-one.md" in demo/);
+});
+
+test('pages that produce no file, or go to different skills, do not collide', () => {
+  const untagged = repo({
+    'site/src/content/docs/a/one.md': page('One', '', 'x'),
+    'site/src/content/docs/a-one.md': page('Other', 'demo', 'y'),
+  });
+  assert.equal(run(untagged).status, 0);
+  const separate = repo({
+    'skills/other/SKILL.md': '---\nname: other\ndescription: Another skill.\n---\n',
+    'site/src/content/docs/a/one.md': page('One', 'other', 'x'),
+    'site/src/content/docs/a-one.md': page('Other', 'demo', 'y'),
+  });
+  assert.equal(run(separate).status, 0);
+});
+
+test('label text and fragment references are not colours, but CSS colour declarations are', () => {
+  const ok = repo({
+    'site/src/content/docs/a/one.md': page('One', '', svg('role="img" aria-label="x"', '<use href="#beef"/><text fill="currentColor">color: red, #fff</text>')),
+  });
+  assert.equal(run(ok).status, 0);
+  const bad = repo({
+    'site/src/content/docs/a/one.md': page('One', '', svg('role="img" aria-label="x"', '<rect style="stroke: rgb(0,0,0)"/>')),
+  });
+  const r = run(bad);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /fixed colour \("rgb\(0,0,0\)"\)/);
 });
