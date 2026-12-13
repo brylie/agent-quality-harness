@@ -9,7 +9,10 @@ import { readFileSync } from 'node:fs';
 // The bundling script reads it too. With a custom domain, the base is "/".
 const { homepage } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 const { origin, pathname } = new URL(homepage);
-const base = pathname.replace(/\/$/, '') || '/';
+// The dev server serves from the root, so local URLs are short
+// (localhost:4321/start/install/). Builds use the published base path.
+const isDev = process.argv.includes('dev');
+const base = isDev ? '/' : pathname.replace(/\/$/, '') || '/';
 
 // Docs write internal links from the site root (`/concepts/principles/`),
 // so the same Markdown works on the site and in the skill copies. This adds

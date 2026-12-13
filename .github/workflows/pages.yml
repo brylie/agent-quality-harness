@@ -24,6 +24,7 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: site/package-lock.json
+      - uses: actions/configure-pages@v5
       - run: npm --prefix site ci
       - run: npm run site:build
       - uses: actions/upload-pages-artifact@v3

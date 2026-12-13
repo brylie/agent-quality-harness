@@ -6,10 +6,10 @@ hero:
   tagline: Keep agent-written code simple, on spec and maintainable, with checks a machine runs the same way every time. Your coding agent fixes what fails, and you review what matters.
   actions:
     - text: Get started
-      link: /start/install/
+      link: start/install/
       icon: right-arrow
     - text: Why a harness
-      link: /start/why/
+      link: start/why/
       variant: minimal
 ---
 

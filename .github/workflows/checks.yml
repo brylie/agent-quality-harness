@@ -27,3 +27,12 @@ jobs:
         run: npm --prefix site ci
       - name: Build the site
         run: npm run site:build
+      - name: Every site link includes the base path
+        # The site is served under /agent-quality-harness/. A root link
+        # without that prefix works in local dev but 404s on GitHub Pages.
+        run: |
+          base=$(node -p "new URL(require('./package.json').homepage).pathname.replace(/\/$/, '')")
+          if [ -n "$base" ] && grep -rhoE 'href="/[^/"][^"]*"' site/dist --include=*.html | grep -v "href=\"$base/" ; then
+            echo "These links miss the base path $base. Write docs links from the site root and let the build add it." >&2
+            exit 1
+          fi
