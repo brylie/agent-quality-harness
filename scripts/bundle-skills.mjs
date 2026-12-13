@@ -130,15 +130,15 @@ for (const page of pages) {
     // Check only colour values: colour attributes and CSS declarations.
     // Label text ("color: red"), other attributes (aria-label) and fragment
     // references (href="#beef") set no colour. So the check reads each tag's
-    // attributes one by one, and CSS only from style attributes and <style>.
-    const body = svg.replace(/(<text\b[^>]*>)[\s\S]*?(<\/text>)/g, '$1$2');
+    // attributes one by one, including tags inside <text>, such as <tspan>,
+    // and reads CSS only from style attributes and <style> elements.
     const colourAttr = /^(fill|stroke|stop-color|flood-color|lighting-color|color)$/;
     const cssColour = /(?<![\w-])(?:fill|stroke|stop-color|flood-color|lighting-color|color|background(?:-color)?)\s*:\s*([^;}]+)/g;
     const tag = /<[a-zA-Z][\w:-]*((?:\s+[\w:-]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'>]+))?)*)\s*\/?>/g;
     const attr = /([\w:-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g;
     const values = [];
-    const css = [...body.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]);
-    for (const [, attrs] of body.matchAll(tag)) {
+    const css = [...svg.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]);
+    for (const [, attrs] of svg.matchAll(tag)) {
       for (const [, name, dq, sq, bare] of attrs.matchAll(attr)) {
         const value = dq ?? sq ?? bare ?? '';
         if (colourAttr.test(name)) values.push(value);
@@ -148,7 +148,8 @@ for (const page of pages) {
     for (const block of css) for (const m of block.matchAll(cssColour)) values.push(m[1]);
     // Only theme variables, references and the neutral keywords are allowed.
     const allowed = /^(none|currentColor|transparent|inherit|url\(#[^)]*\)|var\(--[\w-]+\))$/;
-    const bad = values.map((v) => v.trim()).find((value) => !allowed.test(value));
+    // CSS allows !important after a value; it does not change the colour.
+    const bad = values.map((v) => v.replace(/\s*!important\s*$/i, '').trim()).find((value) => !allowed.test(value));
     if (bad) {
       errors.push(`${rel(page.file)}: a diagram uses a fixed colour ("${bad}"). Use theme variables such as var(--sl-color-accent), so it works in dark and light mode.`);
     }

@@ -227,6 +227,23 @@ test('label text and fragment references are not colours, but CSS colour declara
   assert.match(r.stderr, /fixed colour \("rgb\(0,0,0\)"\)/);
 });
 
+test('checks tspan colours inside text, and reads past !important', () => {
+  const tspan = repo({
+    'site/src/content/docs/a/one.md': page('One', '', svg('role="img" aria-label="x"', '<text><tspan fill="#fff">Label</tspan></text>')),
+  });
+  assert.equal(run(tspan).status, 1);
+  const important = repo({
+    'site/src/content/docs/a/one.md': page('One', '', svg('role="img" aria-label="x"', '<rect style="fill: var(--sl-color-accent) !important"/>')),
+  });
+  assert.equal(run(important).status, 0);
+  const fixedImportant = repo({
+    'site/src/content/docs/a/one.md': page('One', '', svg('role="img" aria-label="x"', '<rect style="fill: red !important"/>')),
+  });
+  const r = run(fixedImportant);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /fixed colour \("red"\)/);
+});
+
 test('fails on a fixed colour in a style element', () => {
   const dir = repo({
     'site/src/content/docs/a/one.md': page('One', '', svg('role="img" aria-label="x"', '<style>.a { fill: #123456 }</style><rect class="a"/>')),

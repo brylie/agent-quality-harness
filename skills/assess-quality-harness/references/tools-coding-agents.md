@@ -40,7 +40,7 @@ Differences that matter:
 
 - **Keeping the agent working.** Claude Code, Codex and Antigravity document a way for the stop gate to send the agent back to work with the failures. Copilot's documentation describes `agentStop` but not a way to continue, so rely on the CI gate to catch what the full check finds.
 - **Where hooks run.** Copilot's cloud agent supports only some of the events its CLI supports. Check the hooks reference for the surface you use.
-- **Hooks are not a security boundary.** Codex's documentation calls tool hooks "a useful guardrail, not a complete enforcement boundary." The same is true for every agent. Code owners and CI on protected files are the backstop.
+- **Hooks are not a security boundary.** Codex's documentation calls tool hooks "a useful guardrail, not a complete enforcement boundary." The same is true for every agent. The backstop is CI on protected files, plus required code-owner approval. Code owners alone only request a review, so require their approval through branch protection or a ruleset, and protect the code owners file itself.
 
 ## One guard for every agent
 
@@ -50,7 +50,7 @@ Protected files are where agents differ most. Claude Code also has permission ru
 2. A small adapter per agent reads that agent's tool call from standard input, finds the target path, and asks the shared script. Agents describe tool calls differently: Claude Code sends the arguments as `tool_input`, Copilot as `toolArgs`. A shell call has no path field, only the command text. Check each agent's hooks reference for where it puts that text. The adapter denies a command that names a protected path, and lets other commands through, because it cannot tell what a script will touch.
 3. The adapter denies the call in that agent's own response format, with a message that says why and what to do instead.
 
-The list and the policy live in one place. Adding an agent means adding one small adapter and one hook file. Test each adapter with a real protected path, both as a direct edit and as a shell command that names it, because a format mismatch fails open: the edit goes through. A shell command can still change a protected file without naming it, for example by running a script. Code owners and CI on protected files catch those edits.
+The list and the policy live in one place. Adding an agent means adding one small adapter and one hook file. Test each adapter with a real protected path, both as a direct edit and as a shell command that names it, because a format mismatch fails open: the edit goes through. A shell command can still change a protected file without naming it, for example by running a script. CI and required code-owner approval on protected files catch those edits.
 
 ## Skills
 
