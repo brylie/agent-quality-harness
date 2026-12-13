@@ -11,5 +11,6 @@
     "test": "node --test scripts/*.test.mjs",
     "site:dev": "npm --prefix site run dev",
     "site:build": "npm --prefix site run build"
-  }
+  },
+  "homepage": "https://brylie.github.io/agent-quality-harness"
 }

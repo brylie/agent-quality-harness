@@ -88,4 +88,4 @@ Every project using this profile records these decisions, ideally as architectur
 | How the DSP core stays free of allocation, locks and I/O | `no_std` is the strongest check. If the core needs `std`, another layer must do the job. |
 | Which channel types cross the thread boundary | A fixed allowlist lets a rule reject anything else. |
 
-For a worked answer to all three, see the [LoomDSP example](/agent-quality-harness/examples/loomdsp/).
+For a worked answer to all three, see the [LoomDSP example](/examples/loomdsp/).

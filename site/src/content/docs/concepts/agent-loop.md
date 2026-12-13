@@ -33,7 +33,7 @@ Three things close these routes:
 2. **Protected files**: deny rules in the agent settings, plus code owners on the same files, so neither agents nor unreviewed changes can edit them.
 3. **An exit**: tell the agent plainly that stopping and explaining why a task cannot be done cleanly is an acceptable result. Agents that see no honest way out are more likely to cheat.
 
-Even with all three, an agent can quietly drop a requirement and update the comment to match. Checks that compare tests against the spec catch this. See [spec traceability](/agent-quality-harness/concepts/spec-traceability/).
+Even with all three, an agent can quietly drop a requirement and update the comment to match. Checks that compare tests against the spec catch this. See [spec traceability](/concepts/spec-traceability/).
 
 ## Instruction files
 

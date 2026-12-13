@@ -7,15 +7,31 @@ What goes wrong when agents write most of the code, and what a harness does abou
 
 A harness replaces line-by-line review with checks a machine runs the same way every time. People still review the specs, the rules and the overall shape of a change. The checks catch the rest.
 
+## How we got here
+
+Working with coding agents has moved through stages, each giving more agent work per hour of human time:
+
+1. **Autocomplete.** The agent completes lines; you write the code.
+2. **Chat.** The agent answers questions; you still write the code.
+3. **Pair agent.** The agent writes a whole change in one session with you, and you review it line by line.
+4. **Agent workforce.** Many sessions run in parallel, in separate worktrees, sometimes with agents reviewing each other. You review samples and outcomes.
+5. **Software factory.** Most steps run automatically. People set the specs and review at key points.
+
+Line-by-line review works up to stage 3. From stage 4, there is more code than anyone can read, so the checks have to come from somewhere else.
+
 ## What goes wrong without one
 
 These problems show up in projects where agents write most of the code:
 
 - **Complexity creep.** Agents add another branch instead of rethinking a function. Functions and files grow.
 - **Drift.** Code slowly stops matching the intended architecture. Layers start importing from each other.
-- **Over-engineering.** Agents solve problems nobody asked about and add code no spec requires.
+- **Over-engineering.** Agents can loop on problems nobody asked about, or that may never happen, and add code no spec requires.
+- **Spec drift.** Specs drift too, because agents will happily write specs around problems they invented.
+- **Lost reasons.** Nobody knows why a solution looks the way it does, or which risks the agent thought it was handling.
 - **Silenced checks.** When a check fails, agents often suppress it instead of fixing the code.
 - **Hollow tests.** The same model writes the code and its tests. Both can share the same misunderstanding, so the tests pass and prove little.
+
+None of these are new problems, and none of the fixes are new either. Specs, modular design and automated checks are old engineering practices. What is new is the volume.
 
 Code review used to catch these. It worked because people wrote slowly and left clues, like rushed names or a leftover TODO. Agent output has no such clues, and there is much more of it.
 

@@ -69,7 +69,7 @@ The catalog lists checks a project can adopt. No project needs all of them. The 
 
 ## Notes on size limits
 
-Fixed strict limits push agents to split code into pointless helpers. The ratchet does most of the work; absolute limits only catch extreme cases. See [ratchets and waivers](/agent-quality-harness/concepts/ratchets-and-waivers/).
+Fixed strict limits push agents to split code into pointless helpers. The ratchet does most of the work; absolute limits only catch extreme cases. See [ratchets and waivers](/concepts/ratchets-and-waivers/).
 
 ## Notes on footprint limits
 

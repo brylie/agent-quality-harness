@@ -14,7 +14,7 @@ const script = fileURLToPath(new URL('bundle-skills.mjs', import.meta.url));
 function repo(files) {
   const dir = mkdtempSync(join(tmpdir(), 'aqh-'));
   const all = {
-    'package.json': '{"version": "1.2.3"}',
+    'package.json': '{"version": "1.2.3", "homepage": "https://example.org/docs"}',
     'skills/demo/SKILL.md': '---\nname: demo\n---\n',
     ...files,
   };
@@ -45,18 +45,18 @@ test('bundles tagged pages and leaves others out', () => {
 
 test('rewrites links to bundled pages as local and others as full URLs', () => {
   const dir = repo({
-    'site/src/content/docs/a/one.md': page('One', 'demo', 'See [two](/agent-quality-harness/a/two/) and [three](/agent-quality-harness/b/three/#part).'),
+    'site/src/content/docs/a/one.md': page('One', 'demo', 'See [two](/a/two/) and [three](/b/three/#part).'),
     'site/src/content/docs/a/two.md': page('Two', 'demo', 'Two.'),
     'site/src/content/docs/b/three.md': page('Three', '', 'Three.'),
   });
   assert.equal(run(dir).status, 0);
   const out = readFileSync(join(dir, 'skills/demo/references/a-one.md'), 'utf8');
   assert.match(out, /\[two\]\(a-two\.md\)/);
-  assert.match(out, /\[three\]\(https:\/\/brylie\.github\.io\/agent-quality-harness\/b\/three\/#part\)/);
+  assert.match(out, /\[three\]\(https:\/\/example\.org\/docs\/b\/three\/#part\)/);
 });
 
 test('fails on a link to a page that does not exist', () => {
-  const dir = repo({ 'site/src/content/docs/a/one.md': page('One', 'demo', '[x](/agent-quality-harness/nope/)') });
+  const dir = repo({ 'site/src/content/docs/a/one.md': page('One', 'demo', '[x](/nope/)') });
   const r = run(dir);
   assert.equal(r.status, 1);
   assert.match(r.stderr, /matches no page/);

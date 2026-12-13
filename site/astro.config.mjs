@@ -2,12 +2,33 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightLlmsTxt from 'starlight-llms-txt';
+import { readFileSync } from 'node:fs';
 
-// Published on GitHub Pages as a project site, so every page lives under
-// the repository name.
+// The site address lives in one place: `homepage` in the root package.json.
+// The bundling script reads it too. With a custom domain, the base is "/".
+const { homepage } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+const { origin, pathname } = new URL(homepage);
+const base = pathname.replace(/\/$/, '') || '/';
+
+// Docs write internal links from the site root (`/concepts/principles/`),
+// so the same Markdown works on the site and in the skill copies. This adds
+// the base path to those links when the site is built.
+function prefixBase() {
+  const prefix = base === '/' ? '' : base;
+  const visit = (node) => {
+    const href = node.properties?.href;
+    if (node.tagName === 'a' && typeof href === 'string' && href.startsWith('/') && !href.startsWith('//') && !href.startsWith(`${prefix}/`)) {
+      node.properties.href = prefix + href;
+    }
+    node.children?.forEach(visit);
+  };
+  return (tree) => visit(tree);
+}
+
 export default defineConfig({
-  site: 'https://brylie.github.io',
-  base: '/agent-quality-harness',
+  site: origin,
+  base,
+  markdown: { rehypePlugins: [prefixBase] },
   integrations: [
     starlight({
       title: 'Agent Quality Harness',

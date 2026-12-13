@@ -29,7 +29,7 @@ At release, `scripts/bundle-skills.mjs` copies those pages into each skill's `re
 Rules for pages that skills bundle:
 
 - Use `.md`, not `.mdx`. Components render on the site but are noise to an agent.
-- Write internal links with the full site path, for example `/agent-quality-harness/concepts/principles/`. The bundler turns links to bundled pages into local links, and others into full URLs.
+- Write internal links from the site root, for example `/concepts/principles/`. The site build adds the base path. The bundler turns links to bundled pages into local links, and others into full URLs.
 - Edit the page, never the bundled copy. CI fails when the copies are out of date.
 
 Run `npm run bundle` in the repository root after editing a page that a skill uses.

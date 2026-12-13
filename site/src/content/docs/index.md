@@ -6,12 +6,58 @@ hero:
   tagline: Agents write code faster than people can read it. Let machines check what can be checked, so people can judge what cannot.
   actions:
     - text: Why a harness
-      link: /agent-quality-harness/start/why/
+      link: /start/why/
       icon: right-arrow
     - text: Start small
-      link: /agent-quality-harness/start/first-steps/
+      link: /start/first-steps/
       variant: minimal
 ---
+
+## The problem
+
+Coding agents started by completing single lines. Then we asked them questions. Then they began writing whole changes, which we reviewed and refined, one session at a time.
+
+Now teams run many agent sessions in parallel, sometimes with several agents reviewing each other. Some go further, towards a software factory where people step in only to set specs and review now and then. Each step gives more agent work per hour of human time.
+
+<svg viewBox="0 0 760 236" role="img" aria-label="Five stages of working with coding agents. As autonomy grows, line-by-line review stops scaling and a harness matters most." style="width:100%;height:auto;font-family:inherit">
+  <defs><marker id="aqh-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--sl-color-gray-3)"/></marker></defs>
+  <text x="610" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="var(--sl-color-accent-high)">Where a harness matters most</text>
+  <path d="M465 30 V230" stroke="var(--sl-color-accent)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <g font-size="12.5" fill="var(--sl-color-white)">
+    <rect x="10" y="40" width="140" height="96" rx="8" fill="none" stroke="var(--sl-color-gray-4)"/>
+    <text x="80" y="66" text-anchor="middle" font-size="14" font-weight="600">Autocomplete</text>
+    <text x="80" y="94" text-anchor="middle" fill="var(--sl-color-gray-2)">Completes lines</text>
+    <text x="80" y="114" text-anchor="middle" fill="var(--sl-color-gray-2)">You write the code</text>
+    <rect x="160" y="40" width="140" height="96" rx="8" fill="none" stroke="var(--sl-color-gray-4)"/>
+    <text x="230" y="66" text-anchor="middle" font-size="14" font-weight="600">Chat</text>
+    <text x="230" y="94" text-anchor="middle" fill="var(--sl-color-gray-2)">Answers questions</text>
+    <text x="230" y="114" text-anchor="middle" fill="var(--sl-color-gray-2)">You write the code</text>
+    <rect x="310" y="40" width="150" height="96" rx="8" fill="none" stroke="var(--sl-color-gray-4)"/>
+    <text x="385" y="66" text-anchor="middle" font-size="14" font-weight="600">Pair agent</text>
+    <text x="385" y="94" text-anchor="middle" fill="var(--sl-color-gray-2)">Writes a change</text>
+    <text x="385" y="114" text-anchor="middle" fill="var(--sl-color-gray-2)">You review each line</text>
+    <rect x="470" y="40" width="140" height="96" rx="8" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" stroke-width="1.5"/>
+    <text x="540" y="66" text-anchor="middle" font-size="14" font-weight="600">Agent workforce</text>
+    <text x="540" y="94" text-anchor="middle" fill="var(--sl-color-gray-2)">Parallel sessions</text>
+    <text x="540" y="114" text-anchor="middle" fill="var(--sl-color-gray-2)">You review samples</text>
+    <rect x="620" y="40" width="130" height="96" rx="8" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" stroke-width="1.5"/>
+    <text x="685" y="66" text-anchor="middle" font-size="14" font-weight="600">Software factory</text>
+    <text x="685" y="94" text-anchor="middle" fill="var(--sl-color-gray-2)">Runs most steps</text>
+    <text x="685" y="114" text-anchor="middle" fill="var(--sl-color-gray-2)">You set the specs</text>
+  </g>
+  <path d="M14 166 H740" stroke="var(--sl-color-gray-3)" stroke-width="1.5" marker-end="url(#aqh-arrow)"/>
+  <text x="14" y="158" font-size="12" fill="var(--sl-color-gray-2)">More autonomy, more agent work per hour of your time</text>
+  <text x="455" y="208" text-anchor="end" font-size="12" fill="var(--sl-color-gray-2)">Line-by-line review stops scaling here.</text>
+  <text x="455" y="226" text-anchor="end" font-size="12" fill="var(--sl-color-gray-2)">Drift, complexity and over-engineering grow.</text>
+</svg>
+
+Somewhere along this path, reading every line stops being possible. That is when problems grow unnoticed:
+
+- **Complexity and over-engineering.** Agents can loop on problems nobody asked about, or that may never happen, and leave convoluted solutions behind.
+- **Drift.** Architecture moves in strange directions. Even specs drift, because agents will happily specify around problems they invented.
+- **Lost reasons.** Nobody knows why a solution looks the way it does, or which risks the agent thought it was handling.
+
+None of the fixes are new. Specs, modular design, readable code and automated checks are old engineering practices. This project applies them to the new situation, and makes them checkable by machines, because people can no longer check everything by hand.
 
 ## What this is
 
@@ -27,6 +73,6 @@ There is no single official setup. Every project already has some checks, and ea
 
 ## How to use it
 
-1. Read [why a harness](/agent-quality-harness/start/why/) and the [principles](/agent-quality-harness/concepts/principles/).
+1. Read [why a harness](/start/why/) and the [principles](/concepts/principles/).
 2. Run the `assess` agent skill in your repository. It lists what your project already enforces and proposes the few gaps worth closing.
 3. Add one check at a time. Add more only after a real failure shows you need them.

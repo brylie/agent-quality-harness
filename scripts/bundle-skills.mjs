@@ -22,8 +22,13 @@ const docsDir = join(root, 'site', 'src', 'content', 'docs');
 const skillsDir = join(root, 'skills');
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
 
-const SITE_URL = 'https://brylie.github.io';
-const BASE = '/agent-quality-harness';
+// The published site address, from `homepage` in package.json. The site
+// build reads the same field, so they cannot disagree.
+const SITE = (pkg.homepage ?? '').replace(/\/$/, '');
+if (!SITE) {
+  console.error('error: set "homepage" in package.json to the published site address.');
+  process.exit(1);
+}
 
 // Every bundled page costs context when an agent reads it. The budget keeps
 // each skill's references small enough to read in full.
@@ -84,17 +89,17 @@ for (const page of pages) {
   }
 }
 
-// Links are written with the full site path. A link to a page bundled in the
-// same skill becomes a local file link; any other becomes a full URL, so an
-// agent never follows a dead relative link.
+// Links are written from the site root, such as `/concepts/principles/`. A
+// link to a page bundled in the same skill becomes a local file link; any
+// other becomes a full URL, so an agent never follows a dead relative link.
 function rewriteLinks(body, page, bundled) {
-  return body.replace(/\]\((\/agent-quality-harness\/[^)\s#]*)(#[^)\s]*)?\)/g, (all, path, hash = '') => {
-    const slug = path.slice(BASE.length + 1).replace(/\/$/, '') || 'index';
+  return body.replace(/\]\((\/(?!\/)[^)\s#]*)(#[^)\s]*)?\)/g, (all, path, hash = '') => {
+    const slug = path.slice(1).replace(/\/$/, '') || 'index';
     if (!known.has(slug)) {
       errors.push(`${rel(page.file)}: link to "${path}" matches no page.`);
       return all;
     }
-    return bundled.has(slug) ? `](${bundledName(slug)}${hash})` : `](${SITE_URL}${path}${hash})`;
+    return bundled.has(slug) ? `](${bundledName(slug)}${hash})` : `](${SITE}${path}${hash})`;
   });
 }
 
@@ -109,7 +114,7 @@ for (const skill of skills) {
   for (const page of mine) {
     const header =
       `<!-- Generated from ${rel(page.file)} at v${pkg.version} by scripts/bundle-skills.mjs.\n` +
-      `     Edit the site page, not this file. Latest: ${SITE_URL}${BASE}/${page.slug}/ -->\n\n`;
+      `     Edit the site page, not this file. Latest: ${SITE}/${page.slug}/ -->\n\n`;
     const intro = page.data.description ? `${page.data.description}\n\n` : '';
     const content = `${header}# ${page.data.title}\n\n${intro}${rewriteLinks(page.body.trim(), page, bundled)}\n`;
     expected.set(bundledName(page.slug), content);
