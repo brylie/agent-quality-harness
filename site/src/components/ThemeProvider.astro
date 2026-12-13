@@ -1,0 +1,23 @@
+---
+// Replaces Starlight's ThemeProvider so the site starts in dark mode.
+// Starlight follows the system setting until a visitor picks a theme.
+// Here, a first visit (nothing stored yet) is set to dark. The theme menu
+// still offers Light, Dark and Auto, and a choice there is kept as before:
+// Auto is stored as an empty string, which is different from "never chosen".
+---
+
+{/* Inline, so the page never flashes in the wrong theme. */}
+<script is:inline>
+	(() => {
+		const key = 'starlight-theme';
+		const canStore = typeof localStorage !== 'undefined';
+		let stored = canStore ? localStorage.getItem(key) : null;
+		if (stored === null) {
+			stored = 'dark';
+			if (canStore) localStorage.setItem(key, stored);
+		}
+		const theme =
+			stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script>

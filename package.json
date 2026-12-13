@@ -1,0 +1,17 @@
+{
+  "name": "agent-quality-harness",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Engineering quality, with agents in the loop: guidelines, a policy catalog and agent skills for checks that keep agent-written code simple, on spec and maintainable.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "bundle": "node scripts/bundle-skills.mjs",
+    "bundle:check": "node scripts/bundle-skills.mjs --check",
+    "test": "node --test scripts/*.test.mjs",
+    "screenshot": "node scripts/screenshot-page.mjs",
+    "site:dev": "npm --prefix site run dev",
+    "site:build": "npm --prefix site run build"
+  },
+  "homepage": "https://brylie.github.io/agent-quality-harness"
+}
