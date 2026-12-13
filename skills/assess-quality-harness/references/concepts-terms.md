@@ -12,7 +12,7 @@ Naming is hard, and several of these words have other meanings elsewhere. This p
 | **Coding agent** | A model working through a tool that lets it read, edit and run code, such as Claude Code, OpenAI Codex, GitHub Copilot or Google Antigravity. |
 | **Harness** | Everything around a model that turns it into an agent: tools, instructions, permissions and feedback. Coding agents ship with a base harness. |
 | **Quality harness** | The part of the harness that keeps code healthy: the checks, the gates they run at, and the policies, ratchets and waivers behind them. This site and its skills describe it. |
-| **Life cycle** | The loops that software moves through: the project, each change, and the agent's own turns. See [the life cycle](concepts-life-cycle.md). |
+| **Life cycle** | The loops that software moves through: the project, each change, and the agent's own turns. See [the life cycle](https://brylie.github.io/agent-quality-harness/concepts/life-cycle/). |
 | **Gate** | A checkpoint in the life cycle where checks run and must pass before work moves on. |
 | **Check** | One deterministic rule with a pass or fail result, such as a lint rule, a policy or a test. |
 

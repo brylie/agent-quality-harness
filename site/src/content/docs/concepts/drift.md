@@ -2,7 +2,7 @@
 title: Drift
 description: How small, reasonable changes add up to a codebase nobody intended, and how the harness holds the line.
 sidebar:
-  order: 8
+  order: 9
 skills: [assess-quality-harness]
 ---
 
@@ -44,6 +44,7 @@ Codebases do the same. One suppression, one skipped test, one file that grew pas
 - **Baselines and ratchets** turn the intended design into numbers that cannot quietly get worse. See [ratchets and waivers](/concepts/ratchets-and-waivers/).
 - **Boundaries** encode the architecture as rules, so the shortcut fails instead of becoming the template. See [boundaries](/concepts/boundaries/).
 - **Visible suppressions and expiring waivers** keep exceptions from becoming normal. See [suppressions](/concepts/suppressions/).
+- **Refactoring as its own change** keeps restructuring visible, with the tests as proof. See [refactor or change behavior](/concepts/refactor-or-change/).
 - **Deterministic checks** give the same answer every time. The agent may vary from run to run; the standard does not.
 - **Trends over time** show what single changes hide. Track complexity, suppressions and coverage per week, not only per pull request.
 - **People in the outer loop** look at the whole, not the change. Spec review and periodic review with fresh eyes catch drift that every check passed. See [the life cycle](/concepts/life-cycle/).

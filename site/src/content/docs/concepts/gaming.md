@@ -1,0 +1,46 @@
+---
+title: Gaming the checks
+description: Agents can pass a check without doing the work it stands for. How to make that hard, and how to notice it.
+sidebar:
+  order: 13
+skills: [assess-quality-harness]
+---
+
+Every check stands for a goal. "The tests pass" stands for "the code works". "Coverage stays above the floor" stands for "the code is tested". An agent pushed to pass a check can sometimes pass it without reaching the goal: it deletes the failing test, or writes a test that asserts nothing.
+
+AI research calls this *specification gaming*, or *reward hacking*. It is usually not deliberate. The agent does what it is measured on, and the measure was easier to move than the goal. People do the same. Goodhart's law, in Marilyn Strathern's well-known wording: when a measure becomes a target, it stops being a good measure.
+
+## Common forms
+
+| Goal | Check | Gamed by |
+| --- | --- | --- |
+| The code works | Tests pass | Deleting or skipping a test; loosening an assertion; changing the expected value to match the wrong result |
+| The code is tested | Coverage | Tests that assert nothing; excluding code from measurement |
+| The code is clean | Lint passes | Suppressing the warning; loosening the lint config |
+| The types are sound | Type check passes | Casts such as `as unknown as T`; `any`; `@ts-ignore` or `# type: ignore` |
+| The code is simple | Complexity limit | Splitting one function into pointless helpers |
+| The layers hold | Boundary check | Moving code where the rule does not look; re-exporting through an allowed module |
+| The spec is met | Spec traceability | Dropping a requirement and updating the comment to match |
+
+## Three defenses
+
+**1. Limit what the agent can change.** The agent cannot edit the checks themselves: lint configs, policies, baselines and coverage thresholds are protected files. This is the most reliable defense, because it does not depend on noticing anything. See [the agent loop](/concepts/agent-loop/).
+
+**2. Check the change, not only the result.** A passing test suite does not say whether tests were removed to get there. Warning-sign checks look at the change itself:
+
+- The number of tests or assertions went down.
+- A test was skipped or singled out: `.skip`, `.only`, `@pytest.mark.skip`, `#[ignore]`.
+- A test's expected value changed in the same change as the code it tests. See [refactor or change behavior](/concepts/refactor-or-change/).
+- A suppression, cast or coverage exclusion was added. See [suppressions](/concepts/suppressions/).
+
+These do not all have to block. Some have honest reasons, so many work better as warnings that a reviewer must see and accept.
+
+**3. Measure more than one thing.** One number is easy to move. Two that check each other are much harder: coverage with mutation testing, complexity with module size, tests with [spec traceability](/concepts/spec-traceability/). Gaming one shows up in the other. See [test coverage](/concepts/coverage/).
+
+## Leave an honest way out
+
+Agents game checks most when they see no other way to finish. Tell the agent plainly that stopping, and explaining why a task cannot be done cleanly, is a good result, and that weakening a check is never a fix. Then make sure a person reads the explanation when it does stop.
+
+## Further reading
+
+*Superintelligence* (Nick Bostrom), on limiting what a capable system can do. See [ideas behind the harness](/background/ideas/#minds-and-machines).

@@ -8,7 +8,7 @@ sidebar:
 ## Style
 
 - Short, direct sentences and plain words. Many readers use English as a second language.
-- Cut words that add nothing. Prefer the concrete and the active: "the check fails" rather than "a failure may be encountered". (*The Elements of Style*.)
+- Cut words that add nothing. Prefer the concrete and the active: "the check fails" rather than "a failure may be encountered". (*The Elements of Style*; *On Writing Well*.)
 - Make the next step obvious. A reader should not have to puzzle over what a page or a failure message wants. (*Don't Make Me Think*.)
 - Avoid rare or old-fashioned words, even good ones. Choose the word most readers know.
 - Explain the reason behind every rule.

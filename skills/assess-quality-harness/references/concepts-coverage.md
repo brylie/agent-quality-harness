@@ -5,7 +5,7 @@
 
 Use coverage as a floor, not a goal, and check that tests actually test something.
 
-Coverage shows which code the tests run. It does not show whether the tests check anything. A test that calls a function and asserts nothing raises coverage just as much as a good one. That makes coverage easy for an agent to game, often without meaning to.
+Coverage shows which code the tests run. It does not show whether the tests check anything. A test that calls a function and asserts nothing raises coverage just as much as a good one. That makes coverage easy for an agent to game, often without meaning to. See [gaming the checks](concepts-gaming.md).
 
 So treat coverage as a floor that catches untested code, and use other checks to judge test strength.
 

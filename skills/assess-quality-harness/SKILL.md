@@ -13,14 +13,16 @@ Why this order: most projects already have many checks. Adding a second tool for
 
 Read these as needed. They are copies of the project site, bundled with this skill.
 
-- `references/concepts-life-cycle.md` and `references/concepts-principles.md`: the reasons behind every rule, and where people stay in the loop. Read first.
+- `references/concepts-principles.md`: the reasons behind every rule, and where people stay in the loop. Read first.
 - `references/concepts-drift.md`: how small changes add up, and what holds the line.
 - `references/catalog-overview.md`: the checks to compare against.
-- `references/concepts-agent-loop.md`: hooks, protected files and reward hacking.
+- `references/concepts-agent-loop.md`: hooks and protected files.
 - `references/concepts-ratchets-and-waivers.md`: adopting rules in existing code.
 - `references/concepts-complexity.md` and `references/concepts-boundaries.md`: complexity metrics, and the boundaries worth enforcing.
 - `references/concepts-spec-traceability.md`: linking tests to specs.
 - `references/concepts-suppressions.md` and `references/concepts-coverage.md`: keeping suppressions visible, and coverage meaningful.
+- `references/concepts-gaming.md`: how agents pass checks without doing the work, and the checks that notice.
+- `references/concepts-refactor-or-change.md`: keeping refactors apart from behavior changes, and how to check it.
 - `references/profiles-overview.md` and the profile pages: extra rules by kind of system.
 - `references/tools-by-language.md` and `references/tools-runners-and-policies.md`: tool options.
 - `references/tools-coding-agents.md`: hook events and files for Claude Code, Codex, Copilot and Antigravity.

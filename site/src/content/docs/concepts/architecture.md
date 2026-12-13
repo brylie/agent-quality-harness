@@ -2,7 +2,7 @@
 title: Architecture
 description: Collectors gather facts, policies decide, and every runner calls the same tasks.
 sidebar:
-  order: 3
+  order: 4
 skills: [assess-quality-harness]
 ---
 
@@ -28,6 +28,10 @@ A policy reads facts and returns pass or fail, with a message. Policies can be:
 - **Rego policies** run by conftest, for anything that reads JSON, YAML, TOML or HCL. Footprint limits, ratchets and waivers fit well here. `opa test` lets you unit-test the policies themselves.
 
 Rego is optional. A short script is fine for a small project. Rego pays off when several projects share the same policies.
+
+## Many small checks
+
+Each check does one thing, decides it the same way every time, and explains its failure. None of them is clever. Together they catch what no single reviewer, human or agent, could hold in mind at once. Small checks are also easy to test, replace and delete when they stop earning their place.
 
 ## Runners and gates
 

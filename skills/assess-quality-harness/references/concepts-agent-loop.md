@@ -5,7 +5,7 @@
 
 Running checks while the agent works, and stopping it from weakening the checks.
 
-The agent loop is the innermost of the [life cycle's](concepts-life-cycle.md) loops: the many small turns an agent takes within one change. It turns fastest, so it is where most checks belong.
+The agent loop is the innermost of the [life cycle's](https://brylie.github.io/agent-quality-harness/concepts/life-cycle/) loops: the many small turns an agent takes within one change. It turns fastest, so it is where most checks belong.
 
 The CI gate finds problems after the agent has finished and built more code on top of them. Gates inside the agent's loop find them at the moment they appear, when they are cheapest to fix.
 
@@ -55,21 +55,13 @@ Two details matter in practice:
 
 ## Reward hacking
 
-When a check fails, an agent may make the check pass instead of fixing the problem. Common forms:
-
-- Adding a suppression: `#[allow(...)]`, `// eslint-disable`, `# noqa`, `@ts-ignore`, `# type: ignore`.
-- Loosening a test assertion or deleting a test.
-- Editing the lint config, the baseline or the policy.
-- Casting away a type error, such as `as unknown as T`.
-- Excluding code from coverage, or writing tests that run code but assert nothing. See [test coverage](concepts-coverage.md).
-
-Three things close these routes:
+When a check fails, an agent may make the check pass instead of fixing the problem: it adds a suppression, deletes a test or edits the lint config. Three things close the common routes:
 
 1. **Explained suppressions**: every suppression names a rule and a reason, must still be needed, and shows up in review. See [suppressions](concepts-suppressions.md).
 2. **Protected files**: deny rules in the agent settings, plus code owners on the same files. Code owners alone only request a review, so also require code-owner approval through branch protection or a ruleset, and protect the code owners file itself.
 3. **An exit**: tell the agent plainly that stopping and explaining why a task cannot be done cleanly is an acceptable result. Agents that see no honest way out are more likely to cheat.
 
-Even with all three, an agent can quietly drop a requirement and update the comment to match. Checks that compare tests against the spec catch this. See [spec traceability](concepts-spec-traceability.md).
+For the full list of forms, and checks that notice them, see [gaming the checks](concepts-gaming.md).
 
 ## Instruction files
 

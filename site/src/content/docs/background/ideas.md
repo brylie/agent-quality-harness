@@ -39,6 +39,8 @@ Many of these books came to us through [HackerBooks' list of the books most reco
 
 **[Clean Code](https://en.wikipedia.org/wiki/Robert_C._Martin)**, Robert C. Martin. Small, clearly named units are easier to read and change. The harness borrows the aim, not strict size rules: fixed small limits push agents into splitting code into pointless helpers.
 
+**[Refactoring](https://en.wikipedia.org/wiki/Code_refactoring)**, [Martin Fowler](https://en.wikipedia.org/wiki/Martin_Fowler_(software_engineer)). Improve the design of existing code in small steps that do not change what it does, with tests as the proof. Fowler, borrowing Kent Beck's image, says a programmer wears one of two hats at a time: adding behavior, or restructuring. Agents wear both at once by default. See [refactor or change behavior](/concepts/refactor-or-change/).
+
 **[Design Patterns](https://en.wikipedia.org/wiki/Design_Patterns)**, Gamma, Helm, Johnson and Vlissides. Named solutions to recurring design problems. The lasting gift is a shared vocabulary: "use a strategy here" says a lot in three words. Named patterns, like named boundaries, give people and agents a common language for design, in any paradigm.
 
 **[Structure and Interpretation of Computer Programs](https://en.wikipedia.org/wiki/Structure_and_Interpretation_of_Computer_Programs)**, Abelson and Sussman. Abstraction barriers let you use a part of a system without knowing how it works inside. The harness's [boundaries](/concepts/boundaries/) are abstraction barriers that a machine can enforce.
@@ -48,6 +50,14 @@ Many of these books came to us through [HackerBooks' list of the books most reco
 ***Building Evolutionary Architectures***, Neal Ford, Rebecca Parsons and Patrick Kua. Architecture changes over time, so protect the qualities that matter with automated *fitness functions*: checks that fail when the architecture drifts. Boundary checks and ratchets are fitness functions.
 
 **[The Architecture of Open Source Applications](https://aosabook.org/en/)**, edited by Amy Brown and Greg Wilson. Real systems, described by the people who built them. A good source of examples for where to draw boundaries, and why.
+
+## Feedback and control
+
+**[Cybernetics](https://en.wikipedia.org/wiki/Cybernetics:_Or_Control_and_Communication_in_the_Animal_and_the_Machine)**, [Norbert Wiener](https://en.wikipedia.org/wiki/Norbert_Wiener). The study of control through feedback, named after the Greek word for a ship's helmsman. Measure, compare with the goal, correct, repeat. The harness is a control loop of exactly this kind. See [feedback and control](/concepts/feedback-and-control/).
+
+***An Introduction to Cybernetics***, [W. Ross Ashby](https://en.wikipedia.org/wiki/W._Ross_Ashby). The [law of requisite variety](https://en.wikipedia.org/wiki/Variety_(cybernetics)): a controller can only handle as many kinds of problem as it can tell apart. A harness controls only what its checks can see, which is why people stay in the loop for the rest.
+
+***The Dream Machine***, M. Mitchell Waldrop. The story of [J. C. R. Licklider](https://en.wikipedia.org/wiki/J._C._R._Licklider), whose 1960 paper ["Man-Computer Symbiosis"](https://en.wikipedia.org/wiki/Man-Computer_Symbiosis) imagined people and computers as partners: people set goals and judge results, and machines do the routine work. That is the division of work in [the life cycle](/concepts/life-cycle/#where-people-stay-in-the-loop).
 
 ## Systems, flow and drift
 
@@ -59,9 +69,11 @@ Many of these books came to us through [HackerBooks' list of the books most reco
 
 ***Drift into Failure***, [Sidney Dekker](https://en.wikipedia.org/wiki/Sidney_Dekker), and ***The Challenger Launch Decision***, Diane Vaughan. Complex systems fail through many small steps that each seemed reasonable. Vaughan named this the [normalization of deviance](https://en.wikipedia.org/wiki/Normalization_of_deviance). It is exactly how codebases drift. See [drift](/concepts/drift/).
 
-## Chance and resilience
+## Chance, cause and resilience
 
 **[Fooled by Randomness](https://en.wikipedia.org/wiki/Fooled_by_Randomness)**, Nassim Nicholas Taleb. We mistake luck for skill and read patterns into noise. Agents are not deterministic: the same request can give different code. A passing run may be luck, so the harness judges every run by the same fixed checks, not by one good outcome.
+
+**[The Book of Why](https://en.wikipedia.org/wiki/The_Book_of_Why)**, Judea Pearl and Dana Mackenzie. How to tell a cause from a coincidence. When defects fall after a new check arrives, did the check do it? Pearl's tools help a team ask that honestly, instead of crediting whatever changed last. See [the life cycle](/concepts/life-cycle/#the-harness-learns-too).
 
 **[Antifragile](https://en.wikipedia.org/wiki/Antifragile_(book))**, Nassim Nicholas Taleb. Some systems get stronger from shocks. A harness can be one: each failure that slips through becomes a new check, so the system improves from its mistakes. See [the life cycle](/concepts/life-cycle/#the-harness-learns-too).
 
@@ -83,6 +95,8 @@ The harness is a set of habits at different scales. A hook anchors a check to so
 
 **[The Innovator's Dilemma](https://en.wikipedia.org/wiki/The_Innovator's_Dilemma)**, Clayton Christensen. Successful organizations often miss a new technology, because it starts out worse at what they already do well. Agentic development may be such a shift. The habits that made line-by-line review work will not carry over unchanged, and teams that adapt their practice, not just their tools, will do better.
 
+**The E-Myth**, [Michael E. Gerber](https://en.wikipedia.org/wiki/Michael_E._Gerber). Most small businesses struggle because their owners work *in* the business, doing the work, and never *on* it, building the system that does the work. Fixing the same agent mistake by hand each week is working in the system. Turning it into a check is working on it. See [principles](/concepts/principles/).
+
 ## Specs and correctness
 
 **[How to Design Programs](https://en.wikipedia.org/wiki/How_to_Design_Programs)**, Felleisen, Findler, Flatt and Krishnamurthi. A design recipe: state the purpose, write examples, then write the code, and let the examples become tests. This is spec-first development in miniature. See [spec traceability](/concepts/spec-traceability/).
@@ -97,14 +111,28 @@ The harness is a set of habits at different scales. A hook anchors a check to so
 
 Two ideas follow for the harness, by analogy. First, no set of checks can capture everything that quality means; people stay in the loop for the rest. Second, the harness is itself a loop: it judges the code, and what slips through changes the harness. See [the life cycle](/concepts/life-cycle/#the-harness-learns-too).
 
+## Minds and machines
+
+**[The Society of Mind](https://en.wikipedia.org/wiki/Society_of_Mind)**, [Marvin Minsky](https://en.wikipedia.org/wiki/Marvin_Minsky). Intelligence emerges from many simple parts, none of them intelligent alone. A harness works the same way: many small checks, each simple, together catch what no single reviewer could. See [architecture](/concepts/architecture/#many-small-checks).
+
+**[Mindstorms](https://en.wikipedia.org/wiki/Mindstorms_(book))**, [Seymour Papert](https://en.wikipedia.org/wiki/Seymour_Papert). People learn best by making things, and a bug is something to learn from, not a failure. This is [constructionism](https://en.wikipedia.org/wiki/Constructionism_(learning_theory)). A team that only reviews agent code slowly loses its understanding, so the harness leaves people real building to do. See [the life cycle](/concepts/life-cycle/#why-this-matters-intellectual-debt).
+
+**[Superintelligence](https://en.wikipedia.org/wiki/Superintelligence:_Paths,_Dangers,_Strategies)**, Nick Bostrom. How to keep control of systems that may become more capable than their makers. Two ideas apply to today's agents already: limit what a system can do, rather than only trusting what it intends; and expect it to satisfy the letter of a goal instead of its spirit, which AI research calls [specification gaming](https://en.wikipedia.org/wiki/Reward_hacking). See [gaming the checks](/concepts/gaming/).
+
 ## People and teams
 
 **[Peopleware](https://en.wikipedia.org/wiki/Peopleware:_Productive_Projects_and_Teams)**, Tom DeMarco and Timothy Lister. Most problems in software projects are human, not technical. Interruptions break the focus that good work needs. A noisy check is an interruption, so checks that cry wolf get fixed or removed, and fast checks keep feedback inside the flow of work.
 
 **[Accelerate](https://en.wikipedia.org/wiki/Accelerate_(book))**, Nicole Forsgren, Jez Humble and Gene Kim. Research on what makes software teams effective, measured by how fast and how safely they deliver. Speed and stability go together; they are not a trade-off. The harness aims at both.
 
+***The Manager's Path***, Camille Fournier. How engineers grow into technical leaders: from mentoring, to leading a team, to leading leaders. Directing agents asks for many of the same skills, earlier in a career: clear direction, good delegation and careful review.
+
+***Extreme Ownership***, Jocko Willink and Leif Babin. Leaders own everything in their world, including the failures. For the harness: whoever merges a change owns it, whatever wrote it.
+
 ## Clarity
 
 **[The Elements of Style](https://en.wikipedia.org/wiki/The_Elements_of_Style)**, William Strunk Jr. and E. B. White. Cut words that add nothing. Prefer the concrete, the definite and the active. This shapes how the site is written, and how every check's failure message reads. See [writing docs](/contributing/writing-docs/).
+
+**[On Writing Well](https://en.wikipedia.org/wiki/On_Writing_Well)**, William Zinsser. Clear writing comes from clear thinking, and most first drafts can lose half their words. Specs, docs, failure messages and code are all writing, and all are read far more often than they are written.
 
 **[Don't Make Me Think](https://en.wikipedia.org/wiki/Don%27t_Make_Me_Think)**, Steve Krug. Good design is self-evident: people should not have to puzzle over what to do next. A failure message should be the same: what is wrong, why, and what to do, with no puzzling.

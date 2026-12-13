@@ -3,7 +3,6 @@ title: The life cycle
 description: Quality comes from loops within loops, and people stay in the loops where judgment matters.
 sidebar:
   order: 1
-skills: [assess-quality-harness]
 ---
 
 Software is built in loops. An idea becomes a spec, the spec becomes code, the code is reviewed and released, and what we learn shapes the next idea. Inside that loop sit smaller ones: each change, and inside each change, the many small turns an agent takes.
@@ -54,6 +53,10 @@ People step in at four points. Each one suits different roles; in a small team, 
 | **Review** | Whether the outcome matches the intent | Engineering and quality assurance |
 | **Learning** | What slipped through, and what to change: a spec template, a check, a profile | Everyone |
 
+This division of work is old. In 1960, J. C. R. Licklider described a partnership he called man-computer symbiosis: people set the goals, ask the questions and judge the results, and machines do the routine work in between. The harness follows the same split.
+
+Two things follow for people. First, whoever merges a change owns it, whoever or whatever wrote it. An agent cannot be accountable, so a person always is. Second, directing agents is a lot like leading a team: set a clear direction, delegate, review and help the work improve. Engineers now need these tech-lead skills earlier in their careers.
+
 The spec is the cheapest point to catch a misunderstanding, and the place to stop over-engineering before it is written. With gates handling the mechanical checks, review can focus on behavior and design instead of formatting and typos.
 
 ## The bottleneck has moved
@@ -83,12 +86,16 @@ Agents can create intellectual debt quickly. They produce plausible code at a pa
 
 The harness works against this in two ways. Its checks keep code simple, bounded and on spec, so it stays possible to understand. And by taking the mechanical checking off people's hands, it leaves them attention for the parts only they can do: understanding, deciding and learning.
 
+Understanding also needs practice. Seymour Papert argued that people learn best by making things, and by treating each bug as something to learn from. A team that only reviews agent code slowly loses its grip on it. So keep some building in human hands: writing the spec, shaping the core design, making the first version of a new idea, and reading code closely enough to explain it.
+
 ## The harness learns too
 
-The outer loop includes the harness itself. When a problem slips through, the lesson becomes a new check, a tighter ratchet or a clearer spec. When a check only makes noise, it goes. The rules that judge the work are shaped by the work, in a loop of their own.
+The outer loop includes the harness itself. When a problem slips through, the lesson becomes a new check, a tighter ratchet or a clearer spec. When a check only makes noise, it goes. The rules that judge the work are shaped by the work, in a loop of their own. See [feedback and control](/concepts/feedback-and-control/).
+
+Judge each change to the harness with care. If defects fall after a new check arrives, the check may be the cause, or the team may have changed something else at the same time. Compare like with like, watch trends over several weeks, and remember that a number the agent is pushed to move may stop meaning what it did. See [gaming the checks](/concepts/gaming/).
 
 Working with agents also turns a mirror on how we work. Writing down what "good" means, clearly enough for a machine to check, makes a team agree on things it may never have said out loud.
 
 ## Further reading
 
-Plan, do, study, act (Deming); build, measure, learn (*The Lean Startup*); bottlenecks (*The Goal*); leverage points (*Thinking in Systems*); habits that compound (*Atomic Habits*); fast and slow thinking (*Thinking, Fast and Slow*); and systems that loop back on themselves (Hofstadter). See [ideas behind the harness](/background/ideas/).
+Plan, do, study, act (Deming); build, measure, learn (*The Lean Startup*); bottlenecks (*The Goal*); leverage points (*Thinking in Systems*); man-computer symbiosis (Licklider); learning by making (*Mindstorms*); cause and effect (*The Book of Why*); leading a team (*The Manager's Path*); habits that compound (*Atomic Habits*); fast and slow thinking (*Thinking, Fast and Slow*); and systems that loop back on themselves (Hofstadter). See [ideas behind the harness](/background/ideas/).

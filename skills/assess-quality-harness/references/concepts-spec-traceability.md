@@ -12,7 +12,7 @@ Traceability links the two. If every test names the acceptance criterion it cove
 1. **Does every criterion have a passing test?** A machine can check this fully.
 2. **Does the change add behavior that no criterion asked for?** A machine can only help here. Tags cannot see new behavior that has no test. Changed-line [coverage](concepts-coverage.md) flags new code with no test, and a test without a valid tag is flagged too. The rest falls to a reviewer comparing the change with the spec.
 
-The second question is the main defense against over-engineering, which is why spec review stays a human step in [the life cycle](concepts-life-cycle.md).
+The second question is the main defense against over-engineering, which is why spec review stays a human step in [the life cycle](https://brylie.github.io/agent-quality-harness/concepts/life-cycle/).
 
 ## Options, from loose to strict
 
