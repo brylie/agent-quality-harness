@@ -6,7 +6,7 @@ sidebar:
   order: 2
 ---
 
-Cybernetics is the study of control through feedback. Norbert Wiener named it in 1948, after the Greek word for the person who steers a ship. A helmsman does not plan every move of the rudder in advance. They watch where the ship is going, compare it with where it should go, and correct. Then they do it again.
+Cybernetics is the study of control through feedback. Norbert Wiener and his colleagues named it in the late 1940s, after the Greek word for the person who steers a ship, and his 1948 book made the name known.[^cybernetics] A helmsman does not plan every move of the rudder in advance. They watch where the ship is going, compare it with where it should go, and correct. Then they do it again.
 
 Control theory is the engineering side of the same idea. It asks how to drive a system toward a desired state quickly, without overshooting, without leaving a lasting gap, and without becoming unstable. That is the job of a quality harness, and of every team that builds software. The system is the code, the product and the people who use it. The desired state is what the team intends. This page borrows the ideas, not the mathematics.
 
@@ -156,3 +156,5 @@ Control runs in both directions. The harness steers the agent, and the team stee
 ## Further reading
 
 *Cybernetics* (Norbert Wiener), *An Introduction to Cybernetics* (W. Ross Ashby), *Feedback Systems* (Karl Johan Åström and Richard Murray), *Behavior: The Control of Perception* (William T. Powers), *Thinking in Systems* (Donella Meadows) and "Man-Computer Symbiosis" (J. C. R. Licklider). See [ideas behind the harness](/background/ideas/#feedback-and-control).
+
+[^cybernetics]: Wikipedia, [Cybernetics](https://en.wikipedia.org/wiki/Cybernetics), on the name and its origin; and [Cybernetics: Or Control and Communication in the Animal and the Machine](https://en.wikipedia.org/wiki/Cybernetics:_Or_Control_and_Communication_in_the_Animal_and_the_Machine), Norbert Wiener, 1948.

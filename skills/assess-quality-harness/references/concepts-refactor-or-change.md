@@ -7,7 +7,7 @@ Keep changes that restructure code apart from changes that alter what it does, s
 
 A change can do one of two things. It can change what the code does: a new feature or a fix. Or it can change how the code is built, without changing what it does: a refactor. Martin Fowler's *Refactoring* treats these as two separate kinds of work. Kent Beck's image for it is two hats: you wear one at a time, and you always know which one you have on.
 
-Keeping them apart matters more with agents, because agents mix them by default. Asked to fix a bug, an agent often tidies the code around it too.
+Keeping them apart matters more with agents, because they are prone to mixing the two. Asked to fix a bug, an agent may tidy the code around it too, unless it is told not to.
 
 ## Why it matters
 

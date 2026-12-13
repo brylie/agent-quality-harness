@@ -53,7 +53,7 @@ People step in at four points. Each one suits different roles; in a small team, 
 | **Review** | Whether the outcome matches the intent | Engineering and quality assurance |
 | **Learning** | What slipped through, and what to change: a spec template, a check, a profile | Everyone |
 
-This division of work is old. In 1960, J. C. R. Licklider described a partnership he called man-computer symbiosis: people set the goals, ask the questions and judge the results, and machines do the routine work in between. The harness follows the same split.
+This division of work is old. In 1960, J. C. R. Licklider described a partnership he called man-computer symbiosis: people set the goals, ask the questions and judge the results, and machines do the routine work in between.[^licklider] The harness follows the same split.
 
 Two things follow for people. First, whoever merges a change owns it, whoever or whatever wrote it. An agent cannot be accountable, so a person always is. Second, directing agents is a lot like leading a team: set a clear direction, delegate, review and help the work improve. Engineers now need these tech-lead skills earlier in their careers.
 
@@ -125,3 +125,5 @@ Working with agents also turns a mirror on how we work. Writing down what "good"
 ## Further reading
 
 Plan, do, study, act (Deming); build, measure, learn (*The Lean Startup*); bottlenecks (*The Goal*); leverage points (*Thinking in Systems*); man-computer symbiosis (Licklider); learning by making (*Mindstorms*); cause and effect (*The Book of Why*); leading a team (*The Manager's Path*); habits that compound (*Atomic Habits*); fast and slow thinking (*Thinking, Fast and Slow*); and systems that loop back on themselves (Hofstadter). See [ideas behind the harness](/background/ideas/).
+
+[^licklider]: J. C. R. Licklider, "Man-Computer Symbiosis", *IRE Transactions on Human Factors in Electronics*, 1960. Summary: Wikipedia, [Man-Computer Symbiosis](https://en.wikipedia.org/wiki/Man-Computer_Symbiosis).

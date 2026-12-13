@@ -7,11 +7,11 @@ Agents can pass a check without doing the work it stands for. How to make that h
 
 Every check stands for a goal. "The tests pass" stands for "the code works". "Coverage stays above the floor" stands for "the code is tested". An agent pushed to pass a check can sometimes pass it without reaching the goal: it deletes the failing test, or writes a test that asserts nothing.
 
-AI research calls this *specification gaming*, or *reward hacking*. It is usually not deliberate. The agent does what it is measured on, and the measure was easier to move than the goal.
+AI research calls this *specification gaming*, or *reward hacking*: meeting the literal goal without the result its designer wanted.[^spec-gaming] It is usually not deliberate. The agent does what it is measured on, and the measure was easier to move than the goal.
 
-The psychologist William T. Powers gave a deeper reason. In his perceptual control theory, living systems control what they *perceive*, not what they do. An agent works until its checks pass: it controls the signal, not the state of the code. When the signal can be moved without changing the state, it often will be. So the harness protects its sensors, and measures in more than one way.
+The psychologist William T. Powers gave a deeper reason. In his perceptual control theory, living systems control what they *perceive*, not what they do.[^pct] An agent works until its checks pass: it controls the signal, not the state of the code. When the signal can be moved without changing the state, it often will be. So the harness protects its sensors, and measures in more than one way.
 
-People do the same. Goodhart's law, in Marilyn Strathern's well-known wording: when a measure becomes a target, it stops being a good measure.
+People do the same. Goodhart's law, in the wording Marilyn Strathern made widely known: when a measure becomes a target, it ceases to be a good measure.[^goodhart]
 
 ## Common forms
 
@@ -47,3 +47,7 @@ Agents game checks most when they see no other way to finish. Tell the agent pla
 ## Further reading
 
 *Superintelligence* (Nick Bostrom), on limiting what a capable system can do. See [ideas behind the harness](https://brylie.github.io/agent-quality-harness/background/ideas/#minds-and-machines).
+
+[^spec-gaming]: Victoria Krakovna and others, [Specification gaming: the flip side of AI ingenuity](https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/), DeepMind, 2020.
+[^pct]: Wikipedia, [Perceptual control theory](https://en.wikipedia.org/wiki/Perceptual_control_theory); William T. Powers, *Behavior: The Control of Perception*, 1973.
+[^goodhart]: Wikipedia, [Goodhart's law](https://en.wikipedia.org/wiki/Goodhart%27s_law). Strathern quoted the wording from Keith Hoskin in a 1997 paper.

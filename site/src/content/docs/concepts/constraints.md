@@ -41,13 +41,13 @@ This page uses that idea to explain where agentic development gets stuck, and wh
   </g>
 </svg>
 
-Before agents, the constraint in most teams was writing code. Agents removed it. The constraint is now human attention, above all in review: people can read and judge only so much in a day. Adding more agents makes the pile in front of review taller. It does not make the team deliver more.
+Before agents, writing code was often the constraint. Agents largely removed it. In many teams that adopt agents, the constraint is now human attention, above all in review: people can read and judge only so much in a day. Your team's constraint may be elsewhere, such as slow CI, unclear specs or release approvals. Find it with the first step below before acting on it. Adding more agents makes the pile in front of review taller. It does not make the team deliver more.
 
 The constraint will move again. As checks take over more of the reading, line-by-line review shrinks. What stays with people is review of outcomes, security, and the rules themselves, along with deciding what to build. Those become the constraint, and the steps below apply to them in turn.
 
 ## The five focusing steps
 
-Goldratt's method for improving a system has five steps.
+Goldratt's method for improving a system has five steps.[^five-steps]
 
 1. **Find the constraint.** Look for where work waits. Today that is usually review.
 2. **Waste none of its time.** Every minute a reviewer spends on formatting, lint or a missing test is a minute lost to the whole system. Machines take all of that. Changes arrive small, with one purpose, linked to their spec, with any warning signs listed at the top. See [refactor or change behavior](/concepts/refactor-or-change/) and [gaming the checks](/concepts/gaming/).
@@ -59,7 +59,7 @@ The *inertia trap* is a rule made for the old constraint that stays after the co
 
 ## Throughput, inventory and operating expense
 
-Goldratt measured a system with three numbers. Each has a plain match in software.
+Goldratt measured a system with three numbers.[^ta] Each has a plain match in software.
 
 | Measure | Meaning | In software |
 | --- | --- | --- |
@@ -79,7 +79,7 @@ Quality, in this view, is a necessary condition, not the goal itself. That is a 
 
 ## Rules can be the constraint
 
-A constraint can be physical, such as the number of reviewers, or a policy, such as a rule that every change needs two approvals. Goldratt argued that most real constraints are policies.
+A constraint can be physical, such as the number of reviewers, or a policy, such as a rule that every change needs two approvals. The theory names policy as one kind of constraint.[^five-steps] Policies are easy to miss, because they look like rules rather than limits.
 
 The harness is made of policies, so it can become the constraint itself. A slow CI pipeline, a check that fails on noise, or ten gates where three would do can all hold the system back. This is why fast checks run early, why noisy checks get fixed or removed, and why rules that stop earning their place are deleted. See [principles](/concepts/principles/).
 
@@ -94,3 +94,6 @@ The harness is made of policies, so it can become the constraint itself. A slow 
 ## Further reading
 
 *The Goal* (Eliyahu Goldratt) and *Goldratt's Theory of Constraints* (H. William Dettmer). See [ideas behind the harness](/background/ideas/#systems-flow-and-drift).
+
+[^five-steps]: Wikipedia, [Theory of constraints](https://en.wikipedia.org/wiki/Theory_of_constraints), which lists the five focusing steps and the kinds of constraint, including policy.
+[^ta]: Wikipedia, [Throughput accounting](https://en.wikipedia.org/wiki/Throughput_accounting), which defines throughput, investment and operating expense.

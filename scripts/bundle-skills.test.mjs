@@ -273,3 +273,11 @@ test('fails on a footnote without a definition, an unused one, or one without a 
   assert.equal(unlinked.status, 1);
   assert.match(unlinked.stderr, /\[\^book\] needs a link/);
 });
+
+test('reads footnote definitions over several lines, and ignores tilde-fenced code', () => {
+  const dir = repo({
+    'site/src/content/docs/a/one.md': page('One', '', 'A claim.[^src]\n\n~~~\n[^example]\n~~~\n\n[^src]: Someone,\n    [Title](https://example.org/t).'),
+  });
+  const r = run(dir);
+  assert.equal(r.status, 0, r.stderr);
+});

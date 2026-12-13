@@ -163,9 +163,13 @@ for (const page of pages) {
 // definition links to its source, so a reader or agent can check the claim.
 // Code is ignored, because "[^x]" there is example text, not a footnote.
 for (const page of pages) {
-  const text = page.body.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '');
+  // Fenced code may use backticks or tildes (CommonMark).
+  const text = page.body
+    .replace(/^ {0,3}(`{3,}|~{3,})[^\n]*\n[\s\S]*?^ {0,3}\1[`~]*[ \t]*$/gm, '')
+    .replace(/`[^`\n]*`/g, '');
   const defs = new Map();
-  for (const [, id, source] of text.matchAll(/^\[\^([^\]\s]+)\]:[ \t]*(.*)$/gm)) {
+  // A definition may continue on indented lines, so read those too.
+  for (const [, id, source] of text.matchAll(/^\[\^([^\]\s]+)\]:[ \t]*(.*(?:\n(?: {2,}|\t).*)*)/gm)) {
     if (defs.has(id)) errors.push(`${rel(page.file)}: footnote [^${id}] is defined twice.`);
     defs.set(id, source);
   }
