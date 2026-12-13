@@ -5,7 +5,7 @@
 
 A minimal first version of the harness, and the order to add it in.
 
-Start with one project and one language. The goal is one full path working end to end, not wide coverage.
+Start with one project and one language. The goal is one full path working end to end, not wide coverage. For a complete example in Rust, see [a minimal Rust harness](examples-rust-starter.md).
 
 ## Before you add anything
 

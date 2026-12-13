@@ -33,6 +33,7 @@ Read these as needed. They are copies of the project site, bundled with this ski
 - `references/profiles-overview.md` and `references/profiles-realtime-audio.md`: extra rules by kind of system.
 - `references/tools-by-language.md` and `references/tools-runners-and-policies.md`: tool options.
 - `references/tools-coding-agents.md`: hook events and files for Claude Code, Codex, Copilot and Antigravity.
+- `references/examples-rust-starter.md`: a complete minimal harness for a Rust crate, every file shown. Use it when proposing concrete changes.
 - `references/examples-loomdsp.md`: a worked assessment. Use its tone; follow the report sections in step 5.
 
 ## Steps

@@ -6,7 +6,7 @@ sidebar:
 skills: [assess-quality-harness]
 ---
 
-Start with one project and one language. The goal is one full path working end to end, not wide coverage.
+Start with one project and one language. The goal is one full path working end to end, not wide coverage. For a complete example in Rust, see [a minimal Rust harness](/examples/rust-starter/).
 
 ## Before you add anything
 

@@ -94,7 +94,7 @@ test('--check fails when a stale extra file is left behind', () => {
 });
 
 test('fails when references exceed the size budget', () => {
-  const dir = repo({ 'site/src/content/docs/a/one.md': page('One', 'demo', 'x'.repeat(130_000)) });
+  const dir = repo({ 'site/src/content/docs/a/one.md': page('One', 'demo', 'x'.repeat(150_000)) });
   const r = run(dir);
   assert.equal(r.status, 1);
   assert.match(r.stderr, /over the budget/);
