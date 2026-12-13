@@ -158,6 +158,27 @@ for (const page of pages) {
   }
 }
 
+// Footnotes hold a page's sources (see /contributing/writing-docs/). Every
+// reference needs a definition, every definition is used, and every
+// definition links to its source, so a reader or agent can check the claim.
+// Code is ignored, because "[^x]" there is example text, not a footnote.
+for (const page of pages) {
+  const text = page.body.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '');
+  const defs = new Map();
+  for (const [, id, source] of text.matchAll(/^\[\^([^\]\s]+)\]:[ \t]*(.*)$/gm)) {
+    if (defs.has(id)) errors.push(`${rel(page.file)}: footnote [^${id}] is defined twice.`);
+    defs.set(id, source);
+  }
+  const used = new Set([...text.matchAll(/\[\^([^\]\s]+)\](?!:)/g)].map((m) => m[1]));
+  for (const id of used) {
+    if (!defs.has(id)) errors.push(`${rel(page.file)}: footnote [^${id}] has no definition. Add "[^${id}]: Author, [Title](https://...)".`);
+  }
+  for (const [id, source] of defs) {
+    if (!used.has(id)) errors.push(`${rel(page.file)}: footnote [^${id}] is defined but never used. Remove it or cite it.`);
+    if (!/https?:\/\//.test(source)) errors.push(`${rel(page.file)}: footnote [^${id}] needs a link to its source, so a reader can check it.`);
+  }
+}
+
 for (const page of pages) {
   for (const skill of page.data.skills ?? []) {
     if (!skills.includes(skill)) errors.push(`${rel(page.file)}: no skill named "${skill}" in skills/.`);

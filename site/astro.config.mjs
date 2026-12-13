@@ -32,7 +32,13 @@ function prefixBase() {
 export default defineConfig({
   site: origin,
   base,
-  markdown: { processor: unified({ rehypePlugins: [prefixBase] }) },
+  markdown: {
+    processor: unified({
+      rehypePlugins: [prefixBase],
+      // Footnotes hold each page's sources; see /contributing/writing-docs/.
+      remarkRehype: { footnoteLabel: 'Sources', footnoteBackLabel: (i) => `Back to reference ${i + 1}` },
+    }),
+  },
   integrations: [
     starlight({
       title: 'Agent Quality Harness',
@@ -49,6 +55,7 @@ export default defineConfig({
         baseUrl: 'https://github.com/brylie/agent-quality-harness/edit/main/site/',
       },
       lastUpdated: true,
+      customCss: ['./src/styles/custom.css'],
       // Dark by default; the theme menu still offers Light and Auto.
       components: {
         ThemeProvider: './src/components/ThemeProvider.astro',

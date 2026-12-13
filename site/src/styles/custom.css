@@ -1,0 +1,20 @@
+/* Footnotes hold a page's sources. remark-gfm hides their heading for
+   screen readers only (Starlight wraps it in a heading wrapper); show it, and set the list apart from the last
+   section so it does not read as part of it. */
+.sl-markdown-content .footnotes {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--sl-color-hairline);
+  font-size: var(--sl-text-sm);
+}
+
+.sl-markdown-content .footnotes #footnote-label {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0 0 0.5rem;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  font-size: var(--sl-text-h4);
+}

@@ -14,9 +14,30 @@ sidebar:
 - Explain the reason behind every rule.
 - Show, don't tell. When an idea has a shape, such as stages, layers or a flow, draw it. See [show, don't tell](/contributing/diagrams/).
 - Present options and trade-offs. This site describes choices; it does not prescribe one way.
-- Cite sources for numbers. Leave out numbers you cannot trace to an original source.
+- Ground claims in sources. Numbers, quotes and claims about how a tool behaves need a source; see [sources and footnotes](#sources-and-footnotes). Leave out numbers you cannot trace to an original source.
 - No em dashes.
 - Borrow ideas, never wording. Summarize books in your own words and name the source; do not quote them at length.
+
+## Sources and footnotes
+
+A claim that a reader cannot check is a claim they must take on trust. That matters more on this site than most, because agents read it too, and an unsourced claim can spread as fact. So each page shows its sources where the claim is made, with footnotes:
+
+```markdown
+Codex's documentation calls tool hooks "a useful guardrail, not a complete enforcement boundary."[^codex-hooks]
+
+[^codex-hooks]: OpenAI, [Hooks](https://developers.openai.com/codex/hooks), Codex documentation.
+```
+
+The site lists footnotes under a **Sources** heading at the end of the page. Bundled skill copies keep them as plain Markdown, which agents read well.
+
+- **Use a footnote** for numbers, quotes, research findings and claims about how a tool behaves.
+- **Use a normal link** for "see also" and "read more", where nothing depends on the source.
+- **Cite the original.** Link the study, the official documentation or the book, not an article about it. For a book, link its Wikipedia article or publisher page.
+- **Write the definition as** Author or organization, linked title, then where it appeared and the year when known: `Jane Doe, [Title](https://...), Journal, 2025.`
+- **Name footnotes by source**, such as `[^codex-hooks]`, not by number. The site numbers them; names survive reordering.
+- **Living documents change.** For docs that are updated often, say what you checked: "Codex documentation, checked December 2026."
+
+`npm run bundle` checks every page: each footnote must be used, defined once, and link to its source. It does not check that the link supports the claim. That stays with the writer and the reviewer.
 
 ## Pages and skills
 

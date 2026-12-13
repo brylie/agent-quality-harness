@@ -9,7 +9,7 @@ This repository holds a documentation site (`site/`) and agent skills (`skills/`
 3. **Write internal links from the site root** (`/concepts/principles/`). The site build adds the base path, and the bundler rewrites them for the skills; relative links break in the copies.
 4. **Present options, not one way.** Pages describe trade-offs. A recommendation says why.
 5. **Show, don't tell.** When an idea has a shape, draw it as inline SVG with `role="img"`, an `aria-label` that states its point, and theme colours only. Use the `docs-diagram` skill and see `site/src/content/docs/contributing/diagrams.md`.
-6. **No unsourced numbers.** Cite the original source, or leave the number out.
+6. **No unsourced numbers.** Cite the original source in a footnote, or leave the number out. Quotes and claims about how tools behave need sources too. See `site/src/content/docs/contributing/writing-docs.md`.
 7. **Never weaken a check to make it pass.** If something cannot be done cleanly, stop and explain.
 
 ## Writing style
@@ -18,6 +18,6 @@ Short, direct sentences and plain words; many readers use English as a second la
 
 ## Checks
 
-`npm test` and `npm run bundle:check` must pass, and the site must build (`npm run site:build`). `npm run bundle:check` also checks every diagram's text alternative and colours.
+`npm test` and `npm run bundle:check` must pass, and the site must build (`npm run site:build`). `npm run bundle:check` also checks every diagram's text alternative and colours, and that every footnote is used, defined and linked.
 
 To look at a page, run `node scripts/screenshot-page.mjs /path/of/page/`. It saves dark, light and phone screenshots to `site/screenshots/`.

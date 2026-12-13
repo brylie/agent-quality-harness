@@ -40,7 +40,7 @@ Differences that matter:
 
 - **Keeping the agent working.** Claude Code, Codex and Antigravity document a way for the stop gate to send the agent back to work with the failures. Copilot's documentation describes `agentStop` but not a way to continue, so rely on the CI gate to catch what the full check finds.
 - **Where hooks run.** Copilot's cloud agent supports only some of the events its CLI supports. Check the hooks reference for the surface you use.
-- **Hooks are not a security boundary.** Codex's documentation calls tool hooks "a useful guardrail, not a complete enforcement boundary." The same is true for every agent. The backstop is CI on protected files, plus required code-owner approval. Code owners alone only request a review, so require their approval through branch protection or a ruleset, and protect the code owners file itself.
+- **Hooks are not a security boundary.** Codex's documentation calls tool hooks "a useful guardrail, not a complete enforcement boundary."[^codex-hooks] The same is true for every agent. The backstop is CI on protected files, plus required code-owner approval. Code owners alone only request a review, so require their approval through branch protection or a ruleset, and protect the code owners file itself.
 
 ## One guard for every agent
 
@@ -55,3 +55,5 @@ The list and the policy live in one place. Adding an agent means adding one smal
 ## Skills
 
 Skills follow the open `SKILL.md` format, and several agents read the same folders. Copilot, for example, reads skills from `.github/skills`, `.claude/skills` and `.agents/skills`. Check each agent's documentation for the folders it reads before choosing where to put a project's skills.
+
+[^codex-hooks]: OpenAI, [Hooks](https://developers.openai.com/codex/hooks), Codex documentation.

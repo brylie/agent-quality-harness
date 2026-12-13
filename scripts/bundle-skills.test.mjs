@@ -252,3 +252,24 @@ test('fails on a fixed colour in a style element', () => {
   assert.equal(r.status, 1);
   assert.match(r.stderr, /fixed colour \("#123456"\)/);
 });
+
+test('accepts footnotes that are used, defined and linked, and ignores footnote syntax in code', () => {
+  const dir = repo({
+    'site/src/content/docs/a/one.md': page('One', 'demo', 'A claim.[^src]\n\n`[^example]` and\n\n```\n[^block]\n```\n\n[^src]: Someone, [Title](https://example.org/t).'),
+  });
+  assert.equal(run(dir).status, 0);
+  const out = readFileSync(join(dir, 'skills/demo/references/a-one.md'), 'utf8');
+  assert.match(out, /\[\^src\]: Someone, \[Title\]\(https:\/\/example\.org\/t\)/);
+});
+
+test('fails on a footnote without a definition, an unused one, or one without a link', () => {
+  const missing = run(repo({ 'site/src/content/docs/a/one.md': page('One', '', 'A claim.[^gone]') }));
+  assert.equal(missing.status, 1);
+  assert.match(missing.stderr, /\[\^gone\] has no definition/);
+  const unused = run(repo({ 'site/src/content/docs/a/one.md': page('One', '', 'Text.\n\n[^spare]: X, [Y](https://example.org).') }));
+  assert.equal(unused.status, 1);
+  assert.match(unused.stderr, /\[\^spare\] is defined but never used/);
+  const unlinked = run(repo({ 'site/src/content/docs/a/one.md': page('One', '', 'A claim.[^book]\n\n[^book]: Someone, A Book.') }));
+  assert.equal(unlinked.status, 1);
+  assert.match(unlinked.stderr, /\[\^book\] needs a link/);
+});
