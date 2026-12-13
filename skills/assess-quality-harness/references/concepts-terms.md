@@ -9,8 +9,8 @@ Naming is hard, and several of these words have other meanings elsewhere. This p
 
 | Term | Meaning here |
 | --- | --- |
-| **Coding agent** | A model working through a tool that lets it read, edit and run code, such as Claude Code, OpenAI Codex, GitHub Copilot or Google Antigravity. |
-| **Agent** | Anyone with agency to act on the project. Usually a coding agent on this site, but the checks treat people the same way. See [principles](concepts-principles.md). |
+| **Coding agent** | A model working through a tool that lets it read, edit and run code, such as Claude Code, OpenAI Codex, GitHub Copilot or Google Antigravity. On this site, "agent" alone means a coding agent. |
+| **Contributor** | Anyone who changes the project: a coding agent, an engineer, or a product owner who edits specs and docs. The checks treat every contributor the same way. See [principles](concepts-principles.md). |
 | **Harness** | Everything around a model that turns it into an agent: tools, instructions, permissions and feedback. Coding agents ship with a base harness. |
 | **Quality harness** | The part of the harness that keeps code healthy: the checks, the gates they run at, and the policies, ratchets and waivers behind them. This site and its skills describe it. |
 | **Life cycle** | The loops that software moves through: the project, each change, and the agent's own turns. See [the life cycle](https://brylie.github.io/agent-quality-harness/concepts/life-cycle/). |
