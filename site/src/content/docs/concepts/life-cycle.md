@@ -55,7 +55,7 @@ People step in at four points. Each one suits different roles; in a small team, 
 
 This division of work is old. In 1960, J. C. R. Licklider described a partnership he called man-computer symbiosis: people set the goals, ask the questions and judge the results, and machines do the routine work in between.[^licklider] The harness follows the same split.
 
-Two things follow for people. First, whoever merges a change owns it, whoever or whatever wrote it. An agent cannot be accountable, so a person always is. Second, directing agents is a lot like leading a team: set a clear direction, delegate, review and help the work improve. Engineers now need these tech-lead skills earlier in their careers.
+Two things follow for people. First, whoever merges a change owns it, whoever or whatever wrote it. An agent cannot be accountable, so a person always is. Being in the loop only helps if the review can really catch problems; see [oversight people can do](/concepts/oversight/). Second, directing agents is a lot like leading a team: set a clear direction, delegate, review and help the work improve. Engineers now need these tech-lead skills earlier in their careers.
 
 The spec is the cheapest point to catch a misunderstanding, and the place to stop over-engineering before it is written. With gates handling the mechanical checks, review can focus on behavior and design instead of formatting and typos.
 

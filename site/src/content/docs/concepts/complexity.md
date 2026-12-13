@@ -2,7 +2,7 @@
 title: Complexity
 description: What complexity metrics measure, how they differ, and how to use them without inviting agents to game them.
 sidebar:
-  order: 8
+  order: 11
 skills: [assess-quality-harness]
 ---
 

@@ -2,7 +2,7 @@
 title: Constraints and flow
 description: A system moves only as fast as its narrowest point. Find it, protect its time, and expect it to move.
 sidebar:
-  order: 3
+  order: 5
 ---
 
 Picture a chain. Pull on it, and it breaks at its weakest link. Making any other link stronger changes nothing. Eliyahu Goldratt built a way of managing on this idea, the *theory of constraints*. Every system has one constraint that limits what the whole system can deliver. Improve the constraint and the whole system improves. Improve anything else and you mostly create piles of waiting work.
@@ -51,7 +51,7 @@ Goldratt's method for improving a system has five steps.[^five-steps]
 
 1. **Find the constraint.** Look for where work waits. In the example on this page, that is the review queue.
 2. **Waste none of its time.** Every minute a reviewer spends on formatting, lint or a missing test is a minute lost to the whole system. Machines take all of that. Changes arrive small, with one purpose, linked to their spec, with any warning signs listed at the top. See [refactor or change behavior](/concepts/refactor-or-change/) and [gaming the checks](/concepts/gaming/).
-3. **Set everything else to its pace.** This is the step people find hardest. Agents should produce only as much as review can take in, even if that leaves agents idle. A part that is not the constraint gains nothing by running at full speed; it only builds the pile. In practice: a limit on open pull requests per reviewer. See [control](/concepts/control/#when-the-queue-is-full).
+3. **Set everything else to its pace.** This is the step people find hardest. Agents should produce only as much as review can take in, even if that leaves agents idle. A part that is not the constraint gains nothing by running at full speed; it only builds the pile. In practice: a limit on open pull requests per reviewer. See [control](/concepts/control/#when-the-queue-is-full) and [queues and batch size](/concepts/queues/).
 4. **Widen the constraint.** Only after the first three steps: train more reviewers, improve review tools, or let agents do a first review pass, with a person still owning the merge.
 5. **Start again, and watch for inertia.** Once review flows, the constraint moves, perhaps to writing specs or to learning what users need. Go back to step 1.
 

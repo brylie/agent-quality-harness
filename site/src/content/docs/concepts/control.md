@@ -3,12 +3,12 @@ title: "Control: steering toward the goal"
 description: Software development is a system of loops. Control theory names how such systems go wrong, and what keeps them on course.
 sidebar:
   label: Control
-  order: 2
+  order: 3
 ---
 
 Cybernetics is the study of control through feedback. Norbert Wiener and his colleagues named it in the late 1940s, after the Greek word for the person who steers a ship, and his 1948 book made the name known.[^cybernetics] A helmsman does not plan every move of the rudder in advance. They watch where the ship is going, compare it with where it should go, and correct. Then they do it again.
 
-Control theory is the engineering side of the same idea. It asks how to drive a system toward a desired state quickly, without overshooting, without leaving a lasting gap, and without becoming unstable. That is the job of a quality harness, and of every team that builds software. The system is the code, the product and the people who use it. The desired state is what the team intends. This page borrows the ideas, not the mathematics.
+Control theory is the engineering side of the same idea. It asks how to drive a system toward a desired state quickly, without overshooting, without leaving a lasting gap, and without becoming unstable. That is the job of a quality harness, and of every team that builds software. The system is the code, the product and the people who use it. The desired state is what the team intends. This page borrows the ideas, not the mathematics. The view has limits, described in [where the control view stops](/concepts/limits/).
 
 ## The control loop
 
@@ -143,11 +143,39 @@ Feedback corrects errors after they appear. *Feedforward* acts on a known distur
 
 Changing the target gradually is another old technique. Jumping straight to a strict new rule makes a system lurch; raising the bar step by step does not. A [ratchet](/concepts/ratchets-and-waivers/) is exactly this.
 
+## Four kinds of control
+
+Birgitta Böckeler sorts the controls around a coding agent along two lines.[^bockeler] *Guides* act before the agent does, and *sensors* check after. Each can be *computational*, meaning fast and deterministic, or *inferential*, meaning a model's judgment: slower, costlier and less predictable.
+
+| | Computational | Inferential |
+| --- | --- | --- |
+| **Guides (before)** | Templates, generated code, protected files | Instruction files, skills, specs |
+| **Sensors (after)** | Tests, linters, type checks, policies | AI review, a model acting as judge |
+
+This harness leans on the left column, because those controls give the same answer every time and cannot be talked around. A study of 2,853 repositories found that context files were the most common way to configure coding agents, and often the only one.[^galster] That is a guide with no sensor: a loop left open.
+
+## Finding what could go wrong
+
+Nancy Leveson's STPA is a method for finding hazards in systems built from controllers, before anything breaks.[^leveson] It treats accidents as control problems: a controller acts on a wrong picture of the system, or gets feedback too late. That fits agents well. An agent rarely fails mechanically; it acts sensibly on a wrong picture, such as a stale doc or a test log cut short.
+
+For each action a controller can take, STPA asks four questions. Applied to agentic work:
+
+| Question | Example | A check that helps |
+| --- | --- | --- |
+| Not done when needed? | The agent adds an endpoint without an access check | A rule that every endpoint declares its access policy |
+| Done when unsafe? | A person merges a change whose tests passed but missed a case | Review depth matched to risk; tests linked to the spec |
+| Wrong time or order? | The agent builds on a branch that was already broken | Run the checks before work starts, not only after |
+| Stopped too soon, or went on too long? | The agent declares the task done early, or retries until its context runs out | A clear list of what done means; limits on retries |
+
+The [assess skill](/start/install/) can use the same questions to look for gaps in a project's harness.
+
 ## Robust and adaptive
 
 A *robust* controller works even when the system is not quite what it expected. Agents are uncertain systems: the same request gives different code on different runs, and a new model version can change behavior overnight. Checks that give the same answer whatever model is running keep the harness robust to both.
 
 An *adaptive* controller tunes itself from experience. The harness adapts when the team adds checks after real failures and removes checks that only make noise.
+
+More control is not always better. One study ran the same models through different agent harnesses: the harness changed the cost a lot more than the success rate, and extra machinery often added cost without helping.[^harness-tax] Controls also age. A rule written to work around one model's habit may be dead weight after the next upgrade. Review the harness when models change, and remove what no longer earns its place.
 
 ## Steering both ways
 
@@ -160,3 +188,7 @@ Control runs in both directions. The harness steers the agent, and the team stee
 [^cybernetics]: Norbert Wiener, [Cybernetics: Or Control and Communication in the Animal and the Machine](https://www.penguinrandomhouse.com/books/663353/cybernetics-or-control-and-communication-in-the-animal-and-the-machine-reissue-of-the-1961-second-edition-by-norbert-wiener-foreword-by-doug-hill-and-sanjoy-mitter/), 1948; reissued by MIT Press. His introduction explains the name. Summary: Wikipedia, [Cybernetics](https://en.wikipedia.org/wiki/Cybernetics).
 
 [^review-mandate]: Hao He, Shyam Agarwal, Yegor Denisov-Blanch, Pavel Azaletskiy, Sanmi Koyejo and Bogdan Vasilescu, [AI Writes Faster Than Humans Can Review: A Longitudinal Study of an Enterprise 2x Mandate](https://arxiv.org/abs/2607.01904), 2026.
+[^bockeler]: Birgitta Böckeler, [Harness Engineering](https://martinfowler.com/articles/harness-engineering.html), martinfowler.com, 2026.
+[^galster]: Matthias Galster and others, [Harness Engineering for Agentic AI Coding Tools: An Exploratory Study](https://arxiv.org/abs/2602.14690), 2026.
+[^leveson]: Nancy G. Leveson, [Engineering a Safer World: Systems Thinking Applied to Safety](https://library.oapen.org/handle/20.500.12657/26043), MIT Press, 2011, open access.
+[^harness-tax]: Melissa Z. Pan and others, [HarnessTax: How Much Does the Harness Matter for Coding Agents?](https://arxiv.org/abs/2612.05657), 2026.

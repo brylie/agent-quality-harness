@@ -2,7 +2,7 @@
 title: Drift
 description: How small, reasonable changes add up to a codebase nobody intended, and how the harness holds the line.
 sidebar:
-  order: 10
+  order: 13
 skills: [assess-quality-harness]
 ---
 

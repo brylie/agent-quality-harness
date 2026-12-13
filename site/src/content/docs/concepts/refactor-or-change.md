@@ -2,7 +2,7 @@
 title: Refactor or change behavior, not both
 description: Keep changes that restructure code apart from changes that alter what it does, so the tests can prove each one.
 sidebar:
-  order: 11
+  order: 14
 skills: [assess-quality-harness]
 ---
 

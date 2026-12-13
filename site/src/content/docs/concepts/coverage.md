@@ -2,7 +2,7 @@
 title: Test coverage
 description: Use coverage as a floor, not a goal, and check that tests actually test something.
 sidebar:
-  order: 13
+  order: 16
 skills: [assess-quality-harness]
 ---
 

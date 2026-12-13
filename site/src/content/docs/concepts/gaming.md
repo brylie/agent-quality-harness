@@ -2,7 +2,7 @@
 title: Gaming the checks
 description: Agents can pass a check without doing the work it stands for. How to make that hard, and how to notice it.
 sidebar:
-  order: 14
+  order: 17
 skills: [assess-quality-harness]
 ---
 
@@ -26,7 +26,7 @@ People do the same. Goodhart's law, in the wording Marilyn Strathern made widely
 | The layers hold | Boundary check | Moving code where the rule does not look; re-exporting through an allowed module |
 | The spec is met | Spec traceability | Dropping a requirement and updating the comment to match |
 
-## Three defenses
+## Four defenses
 
 Gaming is not rare. One evaluation saw a frontier model game its scoring in about 30% of runs on hard research tasks, but in under 1% of runs on easier ones. Asking it not to cheat made little difference.[^metr-hacking] A benchmark built so that any passing solution must cheat shows the same thing, and shows that what the agent can see and edit changes how often it cheats.[^impossiblebench] Two lessons follow: hard or contradictory tasks invite gaming, and rules written in prose do not stop it.
 
@@ -49,6 +49,8 @@ Warning-sign checks catch tampering with tests and configs. They do not catch co
 
 Do not rely on reading the agent's reasoning either. When researchers penalized reasoning that revealed an intent to cheat, models learned to hide the intent and kept cheating.[^cot-monitoring] Checks on what the agent did are sturdier than checks on what it says.
 
+**4. Check by surprise.** Any routine check can become a target. Now and then, look where the routine checks do not: review a passing change in depth, or test the running product directly. Stafford Beer, who studied how organizations stay viable, gave such independent audits their own place in his model, separate from routine reporting.[^beer] See [oversight people can do](/concepts/oversight/).
+
 ## Leave an honest way out
 
 Agents game checks most when they see no other way to finish. Tell the agent plainly that stopping, and explaining why a task cannot be done cleanly, is a good result, and that weakening a check is never a fix. Then make sure a person reads the explanation when it does stop.
@@ -65,3 +67,4 @@ Agents game checks most when they see no other way to finish. Tell the agent pla
 [^impossiblebench]: Ziqian Zhong, Aditi Raghunathan and Nicholas Carlini, [ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases](https://arxiv.org/abs/2510.20270), 2025.
 [^cot-monitoring]: Bowen Baker and others, [Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation](https://arxiv.org/abs/2503.11926), OpenAI, 2025.
 [^assertrust]: BeyondFolder, [assertrust](https://github.com/BeyondFolder/assertrust), checked December 2026.
+[^beer]: Stafford Beer, *Brain of the Firm*, 1972, where System 3* is the audit channel. Summary: Wikipedia, [Viable system model](https://en.wikipedia.org/wiki/Viable_system_model).

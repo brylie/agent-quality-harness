@@ -1,0 +1,65 @@
+---
+title: Queues and batch size
+description: Work that waits is invisible, and it grows faster than you expect. Keep reviewers below full load, keep changes small, and review in order of value.
+sidebar:
+  order: 6
+---
+
+In a factory, unfinished work piles up where everyone can see it. In software, it hides: open pull requests, unreviewed changes, specs waiting for a decision. Donald Reinertsen applied the mathematics of queues to product development, and his central lesson is that these hidden queues, not slow work, cause most delay.[^reinertsen] Agents make this lesson urgent, because they fill queues faster than any team could before.
+
+This page builds on [constraints and flow](/concepts/constraints/), which explains why review is often the narrow point. Here is what happens in front of it.
+
+## Busy reviewers mean long waits
+
+<svg viewBox="0 0 760 300" role="img" aria-label="A curve of waiting time against how busy reviewers are. Waiting stays low until reviewers are about half busy, then rises fast: four times the time of one review at 80 percent busy, and nine times at 90 percent." style="width:100%;height:auto;font-family:inherit">
+  <path d="M60 250H700" fill="none" stroke="var(--sl-color-gray-4)" stroke-width="1.5"/>
+  <path d="M60 250V40" fill="none" stroke="var(--sl-color-gray-4)" stroke-width="1.5"/>
+  <path d="M572 60V250" fill="none" stroke="var(--sl-color-accent)" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <polyline points="60,250 188,247.5 316,243.3 380,240 444,235 508,226.7 572,210 604,193.3 636,160 652,126.7 668,60" fill="none" stroke="var(--sl-color-gray-2)" stroke-width="2.25"/>
+  <g fill="var(--sl-color-accent-high)">
+    <circle cx="380" cy="240" r="4"/><circle cx="572" cy="210" r="4"/><circle cx="636" cy="160" r="4"/>
+  </g>
+  <g font-size="12" fill="var(--sl-color-gray-2)">
+    <text x="380" y="226" text-anchor="middle" fill="var(--sl-color-white)">1×</text>
+    <text x="558" y="204" text-anchor="end" fill="var(--sl-color-white)">4×</text>
+    <text x="622" y="154" text-anchor="end" fill="var(--sl-color-white)">9×</text>
+    <text x="564" y="80" text-anchor="end" font-weight="600" fill="var(--sl-color-accent-high)">Past 80% busy, waiting grows fast</text>
+    <text x="70" y="44">Waiting time, in reviews</text>
+    <text x="60" y="270" text-anchor="middle">0%</text>
+    <text x="380" y="270" text-anchor="middle">50%</text>
+    <text x="700" y="270" text-anchor="middle">100%</text>
+    <text x="380" y="292" text-anchor="middle">How busy the reviewers are</text>
+  </g>
+</svg>
+
+In the simplest model of a queue, the average wait, measured in units of the work itself, is `busy / (1 − busy)`.[^mm1] At 50% busy, a change waits about as long as its review takes. At 80%, four times as long. At 90%, nine times. Real queues are messier, but the shape holds: the last few percent of utilization cost the most waiting.
+
+Waiting is not only slow. It is [feedback delay](/concepts/control/#three-ways-control-goes-wrong). While a change waits, the agent and the team build more on top of it. When review finally finds a problem, more work has to be redone. A reviewer kept fully busy is the most expensive way to run a team.
+
+## Small batches
+
+Every change has two costs. The *transaction cost* is the fixed effort of handling it at all: running the checks, opening the review, deploying. The *holding cost* is the damage done while it waits: stale context, merge conflicts, bugs found late. Large batches save transaction cost and pay a lot of holding cost. Small batches do the opposite. The best size is where the two balance.
+
+A harness changes that balance. When checks are automatic and fast, the transaction cost of a small change falls, so the best batch gets smaller. That is the economic case for small changes with one purpose, and for limiting diff size. See [refactor or change behavior](/concepts/refactor-or-change/).
+
+Agents push the other way. One request can produce a change that touches dozens of files. Large changes are harder to review well, wait longer, and drag more scope in with them.
+
+## What to measure, and what to limit
+
+- **Measure the queue.** Count open pull requests and how long each has waited. A queue that is not measured is not managed, and in software it is easy not to see.
+- **Limit work in progress.** Cap open agent pull requests per reviewer. When the cap is reached, agents stop starting new work, the [windup](/concepts/control/#when-the-queue-is-full) remedy.
+- **Limit change size.** A check on lines or files changed keeps batches small, with a waiver for the rare change that cannot be split.
+- **Leave slack.** Plan reviewers' time below full load. The spare capacity is what keeps waits short, and it gives room to learn and to handle surprises.
+
+## Review in order of value
+
+Not every change deserves the same review. Reinertsen asks one economic question of all queued work: how much value is lost for each week it waits? He calls this the *cost of delay*.[^reinertsen] Changes with a high cost of delay and a short review go first.
+
+Risk matters as much as value. A change to payment handling or access control deserves a careful person; a change to a test helper with full checks green may need only a glance. Matching the depth of review to the risk of the change spends scarce attention where it counts. See [oversight people can do](/concepts/oversight/).
+
+## Further reading
+
+*The Principles of Product Development Flow* (Donald Reinertsen). See [ideas behind the harness](/background/ideas/#systems-flow-and-drift).
+
+[^reinertsen]: Donald G. Reinertsen, *The Principles of Product Development Flow*, Celeritas Publishing, 2009. A short introduction to two of its ideas: Stefan Thomke and Donald Reinertsen, [Six Myths of Product Development](https://hbr.org/2012/05/six-myths-of-product-development), *Harvard Business Review*, 2012.
+[^mm1]: Wikipedia, [M/M/1 queue](https://en.wikipedia.org/wiki/M/M/1_queue). The average waiting time is ρ/(μ(1 − ρ)), where ρ is utilization and 1/μ is the time one item takes.

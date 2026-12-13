@@ -2,7 +2,7 @@
 title: Principles
 description: Eight rules that shape every other choice on this site, with the reason for each.
 sidebar:
-  order: 4
+  order: 2
 skills: [assess-quality-harness]
 ---
 

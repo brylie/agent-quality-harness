@@ -71,9 +71,15 @@ Many of these books came to us through [HackerBooks' list of the books most reco
 
 ***Goldratt's Theory of Constraints***, H. William Dettmer. A practical guide to the [theory of constraints](https://en.wikipedia.org/wiki/Theory_of_constraints). Its five focusing steps (find the constraint, waste none of its time, set everything else to its pace, widen it, then start again)[^toc] apply directly to review in agentic development. Its thinking tools, such as the evaporating cloud and the checklist for testing causal claims, help a team reason clearly about why things go wrong. See [constraints and flow](/concepts/constraints/) and [reasoning checks](/concepts/life-cycle/#reasoning-checks).
 
+***The Principles of Product Development Flow***, Donald Reinertsen. Queueing theory and economics applied to product work. Hidden queues, not slow work, cause most delay; waiting grows fast as people approach full load; small batches and limits on work in progress keep feedback fast. See [queues and batch size](/concepts/queues/).
+
 **The Phoenix Project**, Gene Kim, Kevin Behr and George Spafford. A novel about an IT department learning to work in flow, which helped start the [DevOps](https://en.wikipedia.org/wiki/DevOps) movement. Work is visible, feedback is fast, and teams learn from every failure. The same three habits run through the harness.
 
 ***Drift into Failure***, [Sidney Dekker](https://en.wikipedia.org/wiki/Sidney_Dekker), and ***The Challenger Launch Decision***, Diane Vaughan. Complex systems fail through many small steps that each seemed reasonable. Vaughan named this the [normalization of deviance](https://en.wikipedia.org/wiki/Normalization_of_deviance). It is exactly how codebases drift. See [drift](/concepts/drift/).
+
+***Engineering a Safer World***, [Nancy Leveson](https://en.wikipedia.org/wiki/Nancy_Leveson). Accidents in complex systems are control problems: a controller acts on a wrong picture of the system, or gets feedback too late. Her STPA method asks what could go wrong with each control action before anything breaks. See [control](/concepts/control/#finding-what-could-go-wrong).
+
+**Brain of the Firm**, [Stafford Beer](https://en.wikipedia.org/wiki/Stafford_Beer). The [viable system model](https://en.wikipedia.org/wiki/Viable_system_model) describes the functions any organization needs to survive, including an independent audit channel outside routine reporting. Its lesson for the harness: routine checks can be gamed, so spot checks by surprise belong in the design. See [gaming the checks](/concepts/gaming/).
 
 ## Chance, cause and resilience
 
@@ -127,6 +133,8 @@ Two ideas follow for the harness, by analogy. First, no set of checks can captur
 
 ## People and teams
 
+**"[Ironies of Automation](https://doi.org/10.1016/0005-1098(83)90046-8)"**, Lisanne Bainbridge. Automating the routine work leaves people watching, which they do poorly, and takes away the practice they need when the machine fails. Later work on automation bias and situation awareness, by Raja Parasuraman, Mica Endsley and others, explains why. See [oversight people can do](/concepts/oversight/).
+
 **[Peopleware](https://en.wikipedia.org/wiki/Peopleware:_Productive_Projects_and_Teams)**, Tom DeMarco and Timothy Lister. Most problems in software projects are human, not technical. Interruptions break the focus that good work needs. A noisy check is an interruption, so checks that cry wolf get fixed or removed, and fast checks keep feedback inside the flow of work.
 
 **[Accelerate](https://en.wikipedia.org/wiki/Accelerate_(book))**, Nicole Forsgren, Jez Humble and Gene Kim. Research on what makes software teams effective, measured by how fast and how safely they deliver. Speed and stability go together; they are not a trade-off. The harness aims at both.
@@ -134,6 +142,16 @@ Two ideas follow for the harness, by analogy. First, no set of checks can captur
 ***The Manager's Path***, Camille Fournier. How engineers grow into technical leaders: from mentoring, to leading a team, to leading leaders. Directing agents asks for many of the same skills, earlier in a career: clear direction, good delegation and careful review.
 
 ***Extreme Ownership***, Jocko Willink and Leif Babin. Leaders own everything in their world, including the failures. For the harness: whoever merges a change owns it, whatever wrote it.
+
+## Limits and judgment
+
+**"Dilemmas in a General Theory of Planning"**, Horst Rittel and Melvin Webber. Some problems are [wicked](https://en.wikipedia.org/wiki/Wicked_problem): they cannot be fully defined in advance, and have only better and worse answers. Deciding what software should do is often one. A control loop needs a target; finding it is other work. See [where the control view stops](/concepts/limits/).
+
+**"Programming as Theory Building"**, Peter Naur. The real product of programming is the programmers' understanding of how the program relates to the world, which code and documents cannot fully hold. A codebase nobody understands is in trouble, however well it is checked.
+
+**The [Cynefin framework](https://en.wikipedia.org/wiki/Cynefin_framework)**, Dave Snowden. In ordered situations, measure and correct. In complex ones, cause and effect are clear only looking back, and small experiments beat tight control.
+
+**Safety-II and resilience engineering**, Erik Hollnagel and David Woods. Things usually go right because people adapt, not only because they follow rules. Resilience needs slack, and efficiency quietly removes it.
 
 ## Clarity
 
