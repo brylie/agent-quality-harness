@@ -59,7 +59,7 @@ The spec is the cheapest point to catch a misunderstanding, and the place to sto
 
 ## The bottleneck has moved
 
-A system moves only as fast as its slowest step. Writing code used to be a common slow step. Now agents write code faster than people can review it, so review often becomes the bottleneck, though in many organizations the narrowest point is further down the line. Adding more agents only makes the queue longer. See [constraints and flow](/concepts/constraints/).
+A system moves only as fast as its slowest step. When agents write code faster than people can review it, review often becomes that step, and more agents only make the queue longer. [Constraints and flow](/concepts/constraints/) covers how to find the real constraint, which may lie elsewhere.
 
 The harness responds in two ways: machines take over the mechanical part of review, and human attention moves earlier, to the spec, where an hour of thought saves many hours of review.
 
@@ -80,7 +80,7 @@ When a problem keeps coming back, push higher. A tighter threshold rarely fixes 
 
 The life cycle is a set of control loops, not a process to follow step by step. The team steers with a few inputs: the intent, a prioritized backlog, specs, documentation and the harness's checks. It watches the results through tests, trends, review and what users do. See [control](/concepts/control/).
 
-This works with any method. Scrum, Kanban and their relatives are different choices of loop: how far ahead to plan, how often to look at results, and who corrects. None of them is required. What matters is that every loop is closed, so results come back and change what happens next, and that the loops are fast enough.
+This works with any method, as long as every loop is closed and fast enough. See [open and closed loops](/concepts/control/#open-and-closed-loops).
 
 The target also moves. A product's fit with its users is not a fixed point that a plan can reach. It shifts as users, markets and the product itself change. That is the strongest reason to keep the loops closed: a plan made once cannot follow a moving target.
 

@@ -59,7 +59,7 @@ An open-loop controller follows a plan and never looks at the result, like a toa
 
 A plan made up front and built without feedback is open-loop. So is asking an agent to generate a whole application in one prompt. Both can work when the system is simple and well understood. Software rarely is.
 
-Agile methods close the loop, and so does the harness. They differ in their choices: how far ahead to plan, how often to measure, and who corrects. Control engineers have a name for one common pattern, *model predictive control*: plan over a horizon, act on the first step only, measure, then plan again. A prioritized backlog works the same way. The harness does not prescribe a method. It asks that the loops exist, and that they are fast enough.
+Agile methods such as Scrum and Kanban close the loop, and so does the harness. None of them is required. They differ in their choices: how far ahead to plan, how often to measure, and who corrects. Control engineers have a name for one common pattern, *model predictive control*: plan over a horizon, act on the first step only, measure, then plan again. A prioritized backlog works the same way. The harness does not prescribe a method. It asks that the loops exist, and that they are fast enough.
 
 ## Four ways control goes wrong
 
@@ -136,7 +136,7 @@ Software has the same shape: the agent's loop turns in seconds, a change in hour
 
 Every input has a limit. When a controller keeps pushing against a limit, error builds up behind it and is released all at once later, as a large overshoot. Engineers call this *windup*.
 
-Review is often the limit in agentic development.[^review-mandate] When agents keep producing while review is full, unreviewed work piles up and lands at once, and it gets a hurried review. The remedy is the one engineers use: stop adding input while the limit is reached. In practice, that is a limit on work in progress, such as a cap on open pull requests per person. See [the life cycle](/concepts/life-cycle/#the-bottleneck-has-moved).
+Review is often the limit in agentic development.[^review-mandate] When agents keep producing while review is full, unreviewed work piles up and lands at once, and it gets a hurried review. The remedy is the one engineers use: stop adding input while the limit is reached. In practice, that is a limit on work in progress; see [queues](/concepts/queues/#what-to-measure-and-what-to-limit) for how to set one.
 
 ## Acting before the error
 
