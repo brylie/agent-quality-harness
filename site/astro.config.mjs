@@ -43,7 +43,7 @@ export default defineConfig({
     starlight({
       title: 'Agent Quality Harness',
       description:
-        'Deterministic checks for agent-written code, so people can review at the level of intent.',
+        'Engineering quality, with agents in the loop. Deterministic checks keep agent-written code simple, on spec and maintainable, so people can review at the level of intent.',
       social: [
         {
           icon: 'github',

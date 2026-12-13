@@ -2,7 +2,7 @@
   "name": "agent-quality-harness",
   "version": "0.1.0",
   "private": true,
-  "description": "Deterministic checks for agent-written code: guidelines, a policy catalog and agent skills.",
+  "description": "Engineering quality, with agents in the loop: guidelines, a policy catalog and agent skills for checks that keep agent-written code simple, on spec and maintainable.",
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
