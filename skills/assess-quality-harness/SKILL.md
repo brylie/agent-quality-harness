@@ -15,6 +15,7 @@ Read these as needed. They are copies of the project site, bundled with this ski
 
 - `references/concepts-principles.md`: the reasons behind every rule, and where people stay in the loop. Read first.
 - `references/concepts-drift.md`: how small changes add up, and what holds the line.
+- `references/concepts-hazards.md`: risky states before anything breaks, and four questions for finding gaps in each control action.
 - `references/catalog-overview.md`: the checks to compare against.
 - `references/concepts-agent-loop.md`: hooks and protected files.
 - `references/concepts-ratchets-and-waivers.md`: adopting rules in existing code.

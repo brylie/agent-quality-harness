@@ -154,36 +154,6 @@ Birgitta Böckeler sorts the controls around a coding agent along two lines.[^bo
 
 This harness leans on the left column, because those controls give the same answer every time and cannot be talked around. A study of 2,853 repositories found that context files were the most common way to configure coding agents, and often the only one.[^galster] That is a guide with no sensor: a loop left open.
 
-## Finding what could go wrong
-
-Nancy Leveson, a safety engineer at MIT, developed *System-Theoretic Process Analysis* (STPA), a method for finding hazards in systems built from controllers, before anything breaks.[^leveson] "System-theoretic" means it treats safety as a property of the whole system and how its parts control each other, not as a chain of broken parts. It treats accidents as control problems: a controller acts on a wrong picture of the system, or gets feedback too late. That fits agents well. An agent rarely fails mechanically; it acts sensibly on a wrong picture, such as a stale doc or a test log cut short.
-
-For each action a controller can take, STPA asks four questions. Applied to agentic work:
-
-| Question | Example | A check that helps |
-| --- | --- | --- |
-| Not done when needed? | The agent adds an endpoint without an access check | A rule that every endpoint declares its access policy |
-| Done when unsafe? | A person merges a change whose tests passed but missed a case | Review depth matched to risk; tests linked to the spec |
-| Wrong time or order? | The agent builds on a branch that was already broken | Run the checks before work starts, not only after |
-| Stopped too soon, or went on too long? | The agent declares the task done early, or retries until its context runs out | A clear list of what done means; limits on retries |
-
-The [assess skill](/start/install/) can use the same questions to look for gaps in a project's harness.
-
-## Hazards, not only accidents
-
-Safety engineering separates an *accident* from a *hazardous state*. A hazardous state is a condition of the system that turns into an accident when the environment turns bad. We control the system, not the environment. So safety means keeping the system out of hazardous states, and shortening the time it spends in them.[^kqr]
-
-Aviation shows the difference. In October 2025 a Ryanair flight from Pisa diverted to Manchester in a storm, after failed landing attempts, and landed with about six minutes of fuel left. Nobody was hurt. The UK's Air Accidents Investigation Branch still opened an investigation into it as a serious incident.[^fr3418] The storm was outside anyone's control. Flying with too little margin for a storm is the part that can be changed.
-
-Software teams often wait for the accident. A near miss with no harm gets no review. Agentic work has its own hazardous states, at every level of the system:
-
-- **Code:** a file that many changes touch at once, a complex file that keeps changing, a critical path with a history of severe bugs. See [hotspots](/concepts/drift/#hotspots).
-- **Harness:** a check that has been failing and skipped for weeks, a baseline nobody has tightened, a gate that runs too slowly to be used.
-- **Flow:** a review queue near full capacity, agents idle on questions nobody has seen, a build that is often red. See [queues](/concepts/queues/).
-- **Organization:** one person who alone can approve a kind of change, a known scaling limit with no owner. See [the organization](/concepts/organization/).
-
-Treat these signals as real, even when nothing has broken yet. When an engineer says a part needs replacing, that is a hazard report, not a complaint. The question to ask is not "did anything fail?" but "how long were we in a hazardous state, and what kept us there?"
-
 ## Robust and adaptive
 
 A *robust* controller works even when the system is not quite what it expected. Agents are uncertain systems: the same request gives different code on different runs, and a new model version can change behavior overnight. Checks that give the same answer whatever model is running keep the harness robust to both.
@@ -198,15 +168,12 @@ Control runs in both directions. The harness steers the agent, and the team stee
 
 ## Further reading
 
-*Cybernetics* (Norbert Wiener), *An Introduction to Cybernetics* (W. Ross Ashby), *Feedback Systems* (Karl Johan Åström and Richard Murray), *Behavior: The Control of Perception* (William T. Powers), *Thinking in Systems* (Donella Meadows) and "Man-Computer Symbiosis" (J. C. R. Licklider). See [ideas behind the harness](/background/ideas/#feedback-and-control).
+*Cybernetics* (Norbert Wiener), *An Introduction to Cybernetics* (W. Ross Ashby), *Feedback Systems* (Karl Johan Åström and Richard Murray), *Behavior: The Control of Perception* (William T. Powers), *Thinking in Systems* (Donella Meadows) and "Man-Computer Symbiosis" (J. C. R. Licklider). See [ideas behind the harness](/background/ideas/#feedback-and-control). For how safety engineering uses control to find what could go wrong, see [hazards](/concepts/hazards/).
 
 [^cybernetics]: Norbert Wiener, [Cybernetics: Or Control and Communication in the Animal and the Machine](https://www.penguinrandomhouse.com/books/663353/cybernetics-or-control-and-communication-in-the-animal-and-the-machine-reissue-of-the-1961-second-edition-by-norbert-wiener-foreword-by-doug-hill-and-sanjoy-mitter/), 1948; reissued by MIT Press. His introduction explains the name. Summary: Wikipedia, [Cybernetics](https://en.wikipedia.org/wiki/Cybernetics).
 
 [^review-mandate]: Hao He, Shyam Agarwal, Yegor Denisov-Blanch, Pavel Azaletskiy, Sanmi Koyejo and Bogdan Vasilescu, [AI Writes Faster Than Humans Can Review: A Longitudinal Study of an Enterprise 2x Mandate](https://arxiv.org/abs/2607.01904), 2026.
 [^bockeler]: Birgitta Böckeler, [Harness Engineering](https://martinfowler.com/articles/harness-engineering.html), martinfowler.com, 2026.
 [^galster]: Matthias Galster and others, [Harness Engineering for Agentic AI Coding Tools: An Exploratory Study](https://arxiv.org/abs/2602.14690), 2026.
-[^leveson]: Nancy G. Leveson, [Engineering a Safer World: Systems Thinking Applied to Safety](https://library.oapen.org/handle/20.500.12657/26043), MIT Press, 2011, open access.
 [^harness-tax]: Melissa Z. Pan and others, [HarnessTax: How Much Does the Harness Matter for Coding Agents?](https://arxiv.org/abs/2612.05657), 2026.
 [^ashby]: W. Ross Ashby, *An Introduction to Cybernetics*, Chapman and Hall, 1956. Summary: Wikipedia, [Variety (cybernetics)](https://en.wikipedia.org/wiki/Variety_(cybernetics)).
-[^kqr]: kqr, [Hazardous States and Accidents](https://entropicthoughts.com/hazardous-states-and-accidents), Entropic Thoughts, 2025. It builds on Nancy Leveson's systems approach to safety, and was discussed with the Ryanair case on Hacker News.
-[^fr3418]: AVweb, [Ryanair Flight Lands With Six Minutes of Fuel Remaining](https://avweb.com/?p=324430), October 2025. The fuel figure comes from flight logs reported in the press.

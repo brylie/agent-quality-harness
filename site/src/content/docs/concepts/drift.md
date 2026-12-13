@@ -59,7 +59,7 @@ Agentic work adds new kinds of hotspot:
 - **High churn.** A file rewritten again and again often has no clear owner or design. The agent keeps reshaping it to fit each new task.
 - **Critical paths with a bug history.** Code where past bugs were severe deserves more checks than code where a bug is cheap.
 
-A hotspot is a hazard, not a failure. Nothing is broken yet. That is why it fits a report, not a gate. Run it weekly or on demand, and use it to choose what to refactor, to split a shared file, or to add a stricter check where the risk is. An agent can produce the report from the history with a few commands, for example by counting how often each file changed (`git log --format= --name-only`) and ranking those counts against complexity. See [hazards, not only accidents](/concepts/control/#hazards-not-only-accidents).
+A hotspot is a hazard, not a failure. Nothing is broken yet. That is why it fits a report, not a gate. Run it weekly or on demand, and use it to choose what to refactor, to split a shared file, or to add a stricter check where the risk is. An agent can produce the report from the history with a few commands, for example by counting how often each file changed (`git log --format= --name-only`) and ranking those counts against complexity. See [hazards, not only accidents](/concepts/hazards/).
 
 ## Drift is not all bad
 

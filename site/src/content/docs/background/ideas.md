@@ -77,7 +77,7 @@ Many of these books came to us through [HackerBooks' list of the books most reco
 
 ***Drift into Failure***, [Sidney Dekker](https://en.wikipedia.org/wiki/Sidney_Dekker), and ***The Challenger Launch Decision***, Diane Vaughan. Complex systems fail through many small steps that each seemed reasonable. Vaughan named this the [normalization of deviance](https://en.wikipedia.org/wiki/Normalization_of_deviance). It is exactly how codebases drift. See [drift](/concepts/drift/).
 
-***Engineering a Safer World***, [Nancy Leveson](https://en.wikipedia.org/wiki/Nancy_Leveson). Accidents in complex systems are control problems: a controller acts on a wrong picture of the system, or gets feedback too late. Her STPA method (System-Theoretic Process Analysis) asks what could go wrong with each control action before anything breaks. See [control](/concepts/control/#finding-what-could-go-wrong).
+***Engineering a Safer World***, [Nancy Leveson](https://en.wikipedia.org/wiki/Nancy_Leveson). Accidents in complex systems are control problems: a controller acts on a wrong picture of the system, or gets feedback too late. Her STPA method (System-Theoretic Process Analysis) asks what could go wrong with each control action before anything breaks. See [hazards](/concepts/hazards/#finding-hazards-before-they-happen).
 
 **Brain of the Firm**, [Stafford Beer](https://en.wikipedia.org/wiki/Stafford_Beer). The [viable system model](https://en.wikipedia.org/wiki/Viable_system_model) describes the functions any organization needs to survive, including an independent audit channel outside routine reporting. Its lesson for the harness: routine checks can be gamed, so spot checks by surprise belong in the design. See [gaming the checks](/concepts/gaming/).
 
