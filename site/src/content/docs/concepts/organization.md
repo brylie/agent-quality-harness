@@ -65,6 +65,8 @@ A simple test: **if every action in a postmortem belongs to someone else, the po
 - What made it slower to fix once we knew?
 - What did we accept as normal that made it more likely?
 
+Review near misses too, not only failures. A release that almost went wrong, or a queue that almost overflowed, shows the same weak points at no cost. See [hazards, not only accidents](/concepts/control/#hazards-not-only-accidents).
+
 This is not about blaming people. The questions are about the system the team runs, including its own process. Usually some of the answers point back at waiting work that nobody could see.
 
 ## Making it visible

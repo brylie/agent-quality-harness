@@ -169,6 +169,21 @@ For each action a controller can take, STPA asks four questions. Applied to agen
 
 The [assess skill](/start/install/) can use the same questions to look for gaps in a project's harness.
 
+## Hazards, not only accidents
+
+Safety engineering separates an *accident* from a *hazardous state*. A hazardous state is a condition of the system that turns into an accident when the environment turns bad. We control the system, not the environment. So safety means keeping the system out of hazardous states, and shortening the time it spends in them.[^kqr]
+
+Aviation shows the difference. In October 2025 a Ryanair flight from Pisa diverted to Manchester in a storm, after failed landing attempts, and landed with about six minutes of fuel left. Nobody was hurt. The UK's Air Accidents Investigation Branch still opened an investigation into it as a serious incident.[^fr3418] The storm was outside anyone's control. Flying with too little margin for a storm is the part that can be changed.
+
+Software teams often wait for the accident. A near miss with no harm gets no review. Agentic work has its own hazardous states, at every level of the system:
+
+- **Code:** a file that many changes touch at once, a complex file that keeps changing, a critical path with a history of severe bugs. See [hotspots](/concepts/drift/#hotspots).
+- **Harness:** a check that has been failing and skipped for weeks, a baseline nobody has tightened, a gate that runs too slowly to be used.
+- **Flow:** a review queue near full capacity, agents idle on questions nobody has seen, a build that is often red. See [queues](/concepts/queues/).
+- **Organization:** one person who alone can approve a kind of change, a known scaling limit with no owner. See [the organization](/concepts/organization/).
+
+Treat these signals as real, even when nothing has broken yet. When an engineer says a part needs replacing, that is a hazard report, not a complaint. The question to ask is not "did anything fail?" but "how long were we in a hazardous state, and what kept us there?"
+
 ## Robust and adaptive
 
 A *robust* controller works even when the system is not quite what it expected. Agents are uncertain systems: the same request gives different code on different runs, and a new model version can change behavior overnight. Checks that give the same answer whatever model is running keep the harness robust to both.
@@ -193,3 +208,5 @@ Control runs in both directions. The harness steers the agent, and the team stee
 [^leveson]: Nancy G. Leveson, [Engineering a Safer World: Systems Thinking Applied to Safety](https://library.oapen.org/handle/20.500.12657/26043), MIT Press, 2011, open access.
 [^harness-tax]: Melissa Z. Pan and others, [HarnessTax: How Much Does the Harness Matter for Coding Agents?](https://arxiv.org/abs/2612.05657), 2026.
 [^ashby]: W. Ross Ashby, *An Introduction to Cybernetics*, Chapman and Hall, 1956. Summary: Wikipedia, [Variety (cybernetics)](https://en.wikipedia.org/wiki/Variety_(cybernetics)).
+[^kqr]: kqr, [Hazardous States and Accidents](https://entropicthoughts.com/hazardous-states-and-accidents), Entropic Thoughts, 2025. It builds on Nancy Leveson's systems approach to safety, and was discussed with the Ryanair case on Hacker News.
+[^fr3418]: AVweb, [Ryanair Flight Lands With Six Minutes of Fuel Remaining](https://avweb.com/?p=324430), October 2025. The fuel figure comes from flight logs reported in the press.

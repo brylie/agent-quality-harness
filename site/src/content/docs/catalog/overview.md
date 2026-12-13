@@ -34,6 +34,7 @@ The catalog lists checks a project can adopt. No project needs all of them. The 
 | --- | --- | --- | --- | --- |
 | Layer boundaries | Core code importing UI code | Separate packages or crates, dependency-cruiser, import-linter | Task end, CI | Yes |
 | No import cycles | Tangled modules | dependency-cruiser, import-linter | Task end, CI | Later |
+| Hotspot report | Complex files that change often, files that change together, files that keep causing merge conflicts | `git log` counts with a complexity tool, code-maat | Weekly or on demand, as a report | Later |
 
 ## Harness
 

@@ -34,6 +34,18 @@ Codebases do the same. One suppression, one skipped test, one file that grew pas
 - **Trends over time** show what single changes hide. Track complexity, suppressions and coverage per week, not only per pull request.
 - **People in the outer loop** look at the whole, not the change. Spec review and periodic review with fresh eyes catch drift that every check passed. See [the life cycle](https://brylie.github.io/agent-quality-harness/concepts/life-cycle/).
 
+## Hotspots
+
+Drift does not spread evenly. It gathers in a few places. Adam Tornhill calls them *hotspots*: code that is both complex and changed often. Version control already records where they are. He also looks for *logical coupling*, files that keep changing in the same commits even when neither imports the other.[^tornhill]
+
+Agentic work adds new kinds of hotspot:
+
+- **Merge-conflict zones.** A file that parallel agents in separate worktrees all edit, such as a central registry, a routes file or a shared config. Each conflict costs a resolution, and resolutions are where mistakes slip in.
+- **High churn.** A file rewritten again and again often has no clear owner or design. The agent keeps reshaping it to fit each new task.
+- **Critical paths with a bug history.** Code where past bugs were severe deserves more checks than code where a bug is cheap.
+
+A hotspot is a hazard, not a failure. Nothing is broken yet. That is why it fits a report, not a gate. Run it weekly or on demand, and use it to choose what to refactor, to split a shared file, or to add a stricter check where the risk is. An agent can produce the report from the history with a few commands, for example by counting how often each file changed (`git log --format= --name-only`) and ranking those counts against complexity. See [hazards, not only accidents](https://brylie.github.io/agent-quality-harness/concepts/control/#hazards-not-only-accidents).
+
 ## Drift is not all bad
 
 Some drift is learning: the code moves because the team found a better design. The goal is not to freeze the system. It is to make change deliberate. When the design should move, move it on purpose, update the boundaries and baselines, and record why.
@@ -43,3 +55,4 @@ Some drift is learning: the code moves because the team found a better design. T
 *Drift into Failure* (Sidney Dekker), *The Challenger Launch Decision* (Diane Vaughan) and *Fooled by Randomness* (Nassim Nicholas Taleb). See [ideas behind the harness](https://brylie.github.io/agent-quality-harness/background/ideas/#systems-flow-and-drift).
 
 [^vaughan]: Diane Vaughan, *The Challenger Launch Decision: Risky Technology, Culture, and Deviance at NASA*, University of Chicago Press, 1996. Summary: Wikipedia, [Normalization of deviance](https://en.wikipedia.org/wiki/Normalization_of_deviance).
+[^tornhill]: Adam Tornhill, [Code as a Crime Scene](https://accu.org/journals/overload/21/117/tornhill_1835), *Overload* 117, October 2013. Expanded in his book *Your Code as a Crime Scene*, Pragmatic Bookshelf.
