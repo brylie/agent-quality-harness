@@ -43,6 +43,7 @@ The catalog lists checks a project can adopt. No project needs all of them. The 
 | Check | Catches | Typical tools | Runs | Start |
 | --- | --- | --- | --- | --- |
 | Protected files | Agents editing rules, baselines or configs | Agent deny rules, code owners | Before each edit, CI | Yes |
+| Changes are checked together | Parallel branches that pass alone but clash once merged | A merge queue, or a rule that branches are up to date before merging | CI | Later |
 | Valid waivers | Silent, permanent exceptions | Waiver file and a policy | CI | Later |
 
 ## Spec

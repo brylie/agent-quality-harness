@@ -80,7 +80,7 @@ export default defineConfig({
         // out of these lists does not appear in the sidebar.
         { label: 'Foundations', items: ['concepts/terms', 'concepts/principles', 'concepts/life-cycle'] },
         { label: 'Building the harness', items: ['concepts/architecture', 'concepts/agent-loop', 'concepts/ratchets-and-waivers', 'concepts/spec-traceability'] },
-        { label: 'Keeping code healthy', items: ['concepts/complexity', 'concepts/tactical-and-strategic', 'concepts/boundaries', 'concepts/drift', 'concepts/hotspots', 'concepts/refactor-or-change', 'concepts/suppressions', 'concepts/coverage', 'concepts/gaming'] },
+        { label: 'Keeping code healthy', items: ['concepts/complexity', 'concepts/tactical-and-strategic', 'concepts/boundaries', 'concepts/drift', 'concepts/hotspots', 'concepts/parallel-agents', 'concepts/refactor-or-change', 'concepts/suppressions', 'concepts/coverage', 'concepts/gaming'] },
         // The systems view is the why behind the checks. Collapsed by default
         // so it does not push the practical pages down; it opens on its own
         // when the reader is on one of its pages.

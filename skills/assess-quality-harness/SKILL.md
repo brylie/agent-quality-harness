@@ -19,6 +19,7 @@ Read these as needed. They are copies of the project site, bundled with this ski
 - `references/start-first-steps.md`: the order to set things up in.
 - `references/concepts-drift.md`: how small changes add up, and what holds the line.
 - `references/concepts-hotspots.md`: finding risky files with git history, and what to do about them.
+- `references/concepts-parallel-agents.md`: clashes between parallel sessions that merge without a conflict, and how to check the combination.
 - `references/concepts-hazards.md`: risky states before anything breaks, and four questions for finding gaps in each control action.
 - `references/catalog-overview.md`: the checks to compare against.
 - `references/concepts-agent-loop.md`: hooks and protected files.
