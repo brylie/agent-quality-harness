@@ -27,4 +27,4 @@ Add the protected-file rule last. Earlier steps change those same files. If the 
 
 ## Then wait
 
-Run real tasks through the harness. Write down each problem it caught and each one it missed. The list of misses tells you which rule to add next. Rules added without a real failure behind them cost time and attention, and catch little.
+Run real tasks through the harness. Write down each problem it caught and each one it missed. The list of misses tells you which rule to add next. The [policy catalog](/catalog/overview/) lists the checks to choose from, with the tools for each language. Rules added without a real failure behind them cost time and attention, and catch little.
