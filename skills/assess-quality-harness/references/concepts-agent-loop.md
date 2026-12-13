@@ -7,7 +7,13 @@ Running checks while the agent works, and stopping it from weakening the checks.
 
 The CI gate finds problems after the agent has finished and built more code on top of them. Gates inside the agent's loop find them at the moment they appear, when they are cheapest to fix.
 
-## Hooks
+## What a hook is
+
+A hook is a command that the coding agent runs at a fixed point in its work, such as before a tool call or after a file edit. The agent passes the hook a description of the event as JSON. The hook's result decides what happens next: let the action go ahead, block it, or send a message back to the agent.
+
+Hooks are deterministic. The model cannot skip them or talk its way past them, which is why they suit quality checks better than instructions do.
+
+*Diagram: The agent loop. Every tool call passes the tool gate and every edit passes the edit gate, whose messages go back to the agent. The agent cannot finish until the stop gate passes; failures send it back to work.*
 
 Coding agents such as Claude Code, OpenAI Codex, GitHub Copilot and Google Antigravity can run commands at fixed points, called hooks. They give the quality harness three [gates](concepts-terms.md) inside the agent:
 
@@ -15,7 +21,28 @@ Coding agents such as Claude Code, OpenAI Codex, GitHub Copilot and Google Antig
 - **Edit gate**, after a file edit. Run the formatter and a fast lint on that file. Keep this under a second.
 - **Stop gate**, when the agent says it is done. Run the full check. If anything fails, the errors go back to the agent and it keeps working.
 
+The commit and CI gates run outside the agent, in git hooks and CI, so they catch work from people and agents alike.
+
 The event names differ between agents, but the checks stay the same; only the hook file differs. See [coding agents](tools-coding-agents.md) for each agent's events and files.
+
+## A hook, in practice
+
+In Claude Code, hooks live in `.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      { "matcher": "Edit|Write", "hooks": [{ "type": "command", "command": "scripts/hook-check fast" }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "scripts/hook-check full" }] }
+    ]
+  }
+}
+```
+
+The script runs the project's own task, such as `mise run check`. Each agent has its own way of saying "this failed, keep working": in Claude Code, a hook exits with code 2 and writes the errors to standard error. So the script translates: when the check fails, it prints the output and exits with 2. The checks stay in one place, and only this small adapter knows about the agent.
 
 ## Reward hacking
 

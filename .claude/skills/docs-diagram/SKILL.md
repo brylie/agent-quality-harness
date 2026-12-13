@@ -21,7 +21,7 @@ Write these down in your working notes, not in the page:
 - **The point**, as one sentence. This becomes the `aria-label`.
 - **The reader** and what they should understand afterwards.
 - **The shape**, and how layout will show it: what is grouped, what is aligned, what is emphasized, which way the flow runs.
-- **Colour meanings**, using only the site's set: accent for the focus, plain borders for context, a dashed accent line for a threshold, grey arrows for flow.
+- **Colour meanings**, using only the site's set: accent for the focus, plain borders for context, a dashed accent line for a threshold, grey arrows for flow, red with a label or cross for a violation.
 
 Then reread the brief as a sceptical reader. Would an expert in this topic draw it this way? Is there one emphasized thing or several? Fix the brief before drawing; a finished picture is harder to rethink.
 

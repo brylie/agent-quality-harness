@@ -52,7 +52,12 @@ let preview;
 if (!(await up())) {
   console.log('No server running; building the site and starting a preview.');
   if (spawnSync('npm', ['--prefix', 'site', 'run', 'build'], { stdio: 'inherit' }).status !== 0) process.exit(1);
-  preview = spawn('npx', ['astro', 'preview', '--port', new URL(server).port || '4321'], { cwd: join(root, 'site'), stdio: 'ignore' });
+  // Its own process group, so stopping it also stops the server npx starts.
+  preview = spawn('npx', ['astro', 'preview', '--port', new URL(server).port || '4321'], {
+    cwd: join(root, 'site'),
+    stdio: 'ignore',
+    detached: true,
+  });
   for (let i = 0; i < 40 && !(await up()); i++) await new Promise((r) => setTimeout(r, 250));
 }
 
@@ -89,5 +94,11 @@ try {
   }
 } finally {
   await browser.close();
-  preview?.kill();
+  if (preview) {
+    try {
+      process.kill(-preview.pid);
+    } catch {
+      preview.kill();
+    }
+  }
 }

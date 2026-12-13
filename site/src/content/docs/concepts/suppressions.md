@@ -2,7 +2,7 @@
 title: Suppressions
 description: Allow suppressions, but keep each one explained, needed, counted and visible.
 sidebar:
-  order: 5
+  order: 8
 skills: [assess-quality-harness]
 ---
 

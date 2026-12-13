@@ -7,6 +7,18 @@ Adopting rules in an existing codebase without a big cleanup first.
 
 Most codebases already break any rule you could add. Failing every build until the code is clean means the rule never gets added. A ratchet solves this.
 
+## Why a ratchet
+
+A ratchet wrench turns a bolt in one direction and will not slip back. You make progress in small turns, and every turn holds.
+
+Robert Pirsig's *Zen and the Art of Motorcycle Maintenance* (1974) is a book about quality, told partly through the work of keeping an old motorcycle running. One of its practical ideas is the "gumption trap": a setback that drains the enthusiasm you need to keep going. A big-bang cleanup is a classic gumption trap. It asks for weeks of work before anything improves, and it often stalls halfway.
+
+A ratchet avoids the trap. Nobody has to fix everything first. Each change only has to leave the code no worse, and every small improvement locks in. Quality then grows the way Pirsig describes good work: through steady attention to the job in front of you, not a single heroic effort.
+
+*Diagram: A ratchet only moves one way. Each measurement must be at or below the baseline; one that is worse fails. Each improvement lowers the baseline, which never goes back up.*
+
+The baseline is the line. A measurement on or below it passes. A measurement above it fails, and the check says which number got worse. When the code improves, the baseline drops to match, and it does not go back up without a [waiver](#waivers).
+
 ## Ratchets
 
 1. Measure today's numbers: complexity per function, lines per file, suppressions per file, and so on.

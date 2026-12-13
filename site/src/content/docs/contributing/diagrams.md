@@ -54,6 +54,7 @@ A reader will ask what each colour means, so give each one a meaning and keep it
 | Plain border, no fill | Context: everything else |
 | Dashed accent line | A threshold or boundary |
 | Grey arrow | Order, time or flow |
+| Red, with a label or a cross | A violation or a failing check |
 
 Never use colour alone. Pair it with position, a label or a line style, so the picture still works for colour-blind readers and in greyscale.
 
@@ -70,6 +71,8 @@ The site defaults to dark mode and offers light. Use the theme's CSS variables, 
 | Accent border, threshold line | `var(--sl-color-accent)` |
 | Accent fill | `var(--sl-color-accent-low)` |
 | Accent text | `var(--sl-color-accent-high)` |
+| Violation line or mark | `var(--sl-color-red)` |
+| Violation text | `var(--sl-color-red-high)` |
 
 Despite its name, `--sl-color-white` is dark in light mode. Hex values and `rgb()` fail the build.
 

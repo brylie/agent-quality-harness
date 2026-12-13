@@ -17,6 +17,7 @@ Read these as needed. They are copies of the project site, bundled with this ski
 - `references/catalog-overview.md`: the checks to compare against.
 - `references/concepts-agent-loop.md`: hooks, protected files and reward hacking.
 - `references/concepts-ratchets-and-waivers.md`: adopting rules in existing code.
+- `references/concepts-complexity.md` and `references/concepts-boundaries.md`: complexity metrics, and the boundaries worth enforcing.
 - `references/concepts-spec-traceability.md`: linking tests to specs.
 - `references/concepts-suppressions.md` and `references/concepts-coverage.md`: keeping suppressions visible, and coverage meaningful.
 - `references/profiles-overview.md` and the profile pages: extra rules by kind of system.
