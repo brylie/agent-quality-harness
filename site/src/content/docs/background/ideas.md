@@ -9,8 +9,6 @@ Little in this harness is new. Most of it comes from ideas that engineers, desig
 
 This page traces those ideas to their sources, for readers who want to go deeper. The summaries are our own words. Read the books for the authors' versions, which are richer than any summary. Each title links to its Wikipedia article, or to the author or idea where the book has no article of its own.
 
-Many of these books came to us through [HackerBooks' list of the books most recommended on Hacker News](https://hackerbooks.org/top), a good place to find what has made engineers curious.
-
 ## Quality and attention
 
 **[Zen and the Art of Motorcycle Maintenance](https://en.wikipedia.org/wiki/Zen_and_the_Art_of_Motorcycle_Maintenance)**, Robert Pirsig. Quality is easier to recognize than to define. The harness does not try to define it. It checks the parts that can be defined, so people have attention left for the parts that cannot.
