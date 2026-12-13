@@ -20,6 +20,7 @@ Read these as needed. They are copies of the project site, bundled with this ski
 - `references/concepts-spec-traceability.md`: linking tests to specs.
 - `references/profiles-overview.md` and the profile pages: extra rules by kind of system.
 - `references/tools-by-language.md` and `references/tools-runners-and-policies.md`: tool options.
+- `references/tools-coding-agents.md`: hook events and files for Claude Code, Codex, Copilot and Antigravity.
 - `references/examples-loomdsp.md`: a worked assessment. Match its report format.
 
 ## Steps
@@ -38,7 +39,7 @@ Look in these places. Record each check with the file that defines it.
 - **Linter and type settings**: `Cargo.toml` lints, `clippy.toml`, `ruff.toml` or `[tool.ruff]`, `oxlintrc.json`, `biome.json`, `eslint.config.*`, `tsconfig.json`.
 - **Boundaries**: workspace or package layout, `.dependency-cruiser.*`, import-linter contracts.
 - **Dependencies and secrets**: `deny.toml`, osv-scanner or audit steps, gitleaks.
-- **Agent settings**: `.claude/settings.json` (hooks and permission rules), other agents' equivalents.
+- **Agent settings**: `.claude/settings.json`, `.codex/hooks.json`, `.github/hooks/*.json`, `.agents/hooks.json`, and the instruction files `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`. Note which agents the team uses; a gap may exist for one agent and not another.
 - **Decisions and specs**: ADRs, design docs, acceptance criteria.
 - **Tests that enforce rules**: for example no-allocation tests, reference renders, property tests.
 

@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightLlmsTxt from 'starlight-llms-txt';
+import { unified } from '@astrojs/markdown-remark';
 import { readFileSync } from 'node:fs';
 
 // The site address lives in one place: `homepage` in the root package.json.
@@ -28,7 +29,7 @@ function prefixBase() {
 export default defineConfig({
   site: origin,
   base,
-  markdown: { rehypePlugins: [prefixBase] },
+  markdown: { processor: unified({ rehypePlugins: [prefixBase] }) },
   integrations: [
     starlight({
       title: 'Agent Quality Harness',

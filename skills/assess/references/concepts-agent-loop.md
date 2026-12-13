@@ -9,13 +9,13 @@ Checks in CI find problems after the agent has finished and built more code on t
 
 ## Hooks
 
-Most coding agents can run commands at fixed points. Claude Code, for example, has hooks for these moments:
+Coding agents such as Claude Code, OpenAI Codex, GitHub Copilot and Google Antigravity can run commands at fixed points. Most have hooks for these moments:
 
 - **Before a tool call.** Block an edit to a protected file, or a destructive git command.
 - **After a file edit.** Run the formatter and a fast lint on that file. Keep this under a second.
 - **When the agent stops.** Run the full check. If anything fails, the errors go back to the agent and it keeps working.
 
-Other agents have similar hooks with different names. The harness tasks stay the same; only the hook configuration differs.
+The event names differ between agents, but the checks stay the same; only the hook file differs. See [coding agents](tools-coding-agents.md) for each agent's events and files.
 
 ## Reward hacking
 
