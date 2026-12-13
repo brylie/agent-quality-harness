@@ -7,6 +7,8 @@ Collectors gather facts, policies decide, and every runner calls the same tasks.
 
 The harness has two halves. **Collectors** gather facts and write them as JSON. **Policies** read the facts and decide pass or fail. Separating the two keeps each part simple and lets teams mix languages.
 
+*Diagram: How the harness is built. Agent hooks, git hooks and CI all call the same shared tasks. Each task runs collectors, which turn the repository into JSON facts, and policies, which read the facts and return pass, or fail with a message that says what is wrong, why and how to fix it.*
+
 ## Collectors
 
 A collector turns something about the repository into structured data. Examples:

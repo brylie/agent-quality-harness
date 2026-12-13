@@ -7,6 +7,8 @@ A few files cause most of the trouble. Version control already records which one
 
 Problems in a codebase do not spread evenly. They gather in a few files. Adam Tornhill calls these *hotspots*: code that is both complex and changed often.[^tornhill] Complex code that nobody touches costs little. Simple code that changes every day costs little too. The cost is where the two meet, because every change there is slow and risky.
 
+*Diagram: Files plotted by how often they change and how complex they are. Most files sit low or to the left. The few in the top-right corner, complex and changed often, are the hotspots: every change there is slow and risky, so they repay attention first.*
+
 A hotspot is a [hazard](concepts-hazards.md), not a failure. Nothing is broken yet. The system is in a state where the next bad day, a rushed fix or a busy week, is more likely to turn into a bug.
 
 ## Kinds of hotspot

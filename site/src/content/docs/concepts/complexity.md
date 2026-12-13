@@ -72,10 +72,11 @@ Metrics cannot make an agent strategic, but they can stop tactical work from com
 | Rust | Clippy `cognitive_complexity` and `too_many_lines`; rust-code-analysis for cyclomatic, cognitive and Halstead |
 | TypeScript | Oxlint and ESLint `complexity`, `max-depth`, `max-lines-per-function`; Biome `noExcessiveCognitiveComplexity`; SonarJS cognitive complexity |
 | Python | Ruff `C901` (McCabe), `PLR0912` (branches), `PLR0915` (statements); complexipy for cognitive complexity |
-| Any language | Lizard, for cyclomatic complexity and length across many languages |
+| Any language | Lizard, for cyclomatic complexity and length across many languages; Arborist, a Rust library for cognitive and cyclomatic complexity in twelve languages, for building your own collector[^arborist] |
 
 ## Further reading
 
 *Code Complete* on managing complexity as the central technical job, *A Philosophy of Software Design* on tactical and strategic work, and *Clean Code* on small, clear units. See [ideas behind the harness](/background/ideas/#complexity-and-design).
 [^mccabe]: Thomas J. McCabe, [A Complexity Measure](https://doi.org/10.1109/TSE.1976.233837), *IEEE Transactions on Software Engineering*, 1976.
 [^campbell]: G. Ann Campbell, [Cognitive Complexity](https://www.sonarsource.com/resources/cognitive-complexity/), SonarSource white paper, 2017.
+[^arborist]: [arborist-metrics](https://docs.rs/arborist-metrics/latest/arborist/), docs.rs, version 0.1.3, checked December 2026. It is a library, not a command-line tool, and reports a threshold flag per function.

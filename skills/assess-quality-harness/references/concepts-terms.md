@@ -22,6 +22,8 @@ On this site, "the harness" alone means the quality harness.
 
 ## The gates
 
+*Diagram: Five gates along the path of a change. Three run inside the agent's session through agent hooks: tool, edit and stop. Then the commit gate runs as a git hook and the CI gate on every pull request. Fast checks run at the edit and commit gates, the full check at the stop and CI gates, and every gate calls the same shared tasks.*
+
 | Gate | When | Typical checks |
 | --- | --- | --- |
 | Tool gate | Before the agent runs a tool | Block edits to protected files and destructive commands |

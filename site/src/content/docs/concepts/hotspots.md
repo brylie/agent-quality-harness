@@ -6,6 +6,25 @@ skills: [assess-quality-harness]
 
 Problems in a codebase do not spread evenly. They gather in a few files. Adam Tornhill calls these *hotspots*: code that is both complex and changed often.[^tornhill] Complex code that nobody touches costs little. Simple code that changes every day costs little too. The cost is where the two meet, because every change there is slow and risky.
 
+<svg viewBox="0 0 760 320" role="img" aria-label="Files plotted by how often they change and how complex they are. Most files sit low or to the left. The few in the top-right corner, complex and changed often, are the hotspots: every change there is slow and risky, so they repay attention first." style="width:100%;height:auto;font-family:inherit">
+  <rect x="400" y="30" width="320" height="130" fill="var(--sl-color-accent-low)"/>
+  <path d="M400 30V280M80 160H720" fill="none" stroke="var(--sl-color-accent)" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <path d="M80 30V280H720" fill="none" stroke="var(--sl-color-gray-4)" stroke-width="1.5"/>
+  <g fill="var(--sl-color-gray-3)"><circle cx="130" cy="250" r="5"/><circle cx="170" cy="230" r="5"/><circle cx="210" cy="262" r="5"/><circle cx="260" cy="240" r="5"/><circle cx="300" cy="255" r="5"/><circle cx="350" cy="225" r="5"/><circle cx="150" cy="190" r="5"/><circle cx="230" cy="200" r="5"/><circle cx="120" cy="120" r="5"/><circle cx="190" cy="95" r="5"/><circle cx="280" cy="140" r="5"/><circle cx="470" cy="250" r="5"/><circle cx="540" cy="235" r="5"/><circle cx="610" cy="260" r="5"/><circle cx="660" cy="245" r="5"/><circle cx="500" cy="215" r="5"/><circle cx="580" cy="200" r="5"/></g>
+  <g fill="var(--sl-color-accent)"><circle cx="520" cy="128" r="6"/><circle cx="600" cy="102" r="6"/><circle cx="660" cy="140" r="6"/><circle cx="555" cy="112" r="6"/></g>
+  <g font-size="12" fill="var(--sl-color-gray-2)">
+    <text x="710" y="52" text-anchor="end" font-size="14" font-weight="600" fill="var(--sl-color-accent-high)">Hotspots</text>
+    <text x="710" y="70" text-anchor="end" fill="var(--sl-color-accent-high)">complex and changed often</text>
+    <text x="96" y="52" font-weight="600" fill="var(--sl-color-white)">Complex but stable</text>
+    <text x="96" y="70">costly only when touched</text>
+    <text x="710" y="296" text-anchor="end">Changed more often</text>
+    <text x="80" y="296">Changed rarely</text>
+    <text x="70" y="40" text-anchor="end">More</text>
+    <text x="70" y="56" text-anchor="end">complex</text>
+    <text x="70" y="270" text-anchor="end">Simpler</text>
+  </g>
+</svg>
+
 A hotspot is a [hazard](/concepts/hazards/), not a failure. Nothing is broken yet. The system is in a state where the next bad day, a rushed fix or a busy week, is more likely to turn into a bug.
 
 ## Kinds of hotspot
