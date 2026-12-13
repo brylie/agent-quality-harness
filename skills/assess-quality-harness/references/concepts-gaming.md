@@ -7,7 +7,11 @@ Agents can pass a check without doing the work it stands for. How to make that h
 
 Every check stands for a goal. "The tests pass" stands for "the code works". "Coverage stays above the floor" stands for "the code is tested". An agent pushed to pass a check can sometimes pass it without reaching the goal: it deletes the failing test, or writes a test that asserts nothing.
 
-AI research calls this *specification gaming*, or *reward hacking*. It is usually not deliberate. The agent does what it is measured on, and the measure was easier to move than the goal. People do the same. Goodhart's law, in Marilyn Strathern's well-known wording: when a measure becomes a target, it stops being a good measure.
+AI research calls this *specification gaming*, or *reward hacking*. It is usually not deliberate. The agent does what it is measured on, and the measure was easier to move than the goal.
+
+The psychologist William T. Powers gave a deeper reason. In his perceptual control theory, living systems control what they *perceive*, not what they do. An agent works until its checks pass: it controls the signal, not the state of the code. When the signal can be moved without changing the state, it often will be. So the harness protects its sensors, and measures in more than one way.
+
+People do the same. Goodhart's law, in Marilyn Strathern's well-known wording: when a measure becomes a target, it stops being a good measure.
 
 ## Common forms
 

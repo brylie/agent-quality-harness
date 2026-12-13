@@ -78,6 +78,14 @@ The harness works at several levels at once:
 
 When a problem keeps coming back, push higher. A tighter threshold rarely fixes what a clearer spec would.
 
+## Steering, not a fixed process
+
+The life cycle is a set of control loops, not a process to follow step by step. The team steers with a few inputs: the intent, a prioritized backlog, specs, documentation and the harness's checks. It watches the results through tests, trends, review and what users do. See [control](/concepts/control/).
+
+This works with any method. Scrum, Kanban and their relatives are different choices of loop: how far ahead to plan, how often to look at results, and who corrects. None of them is required. What matters is that every loop is closed, so results come back and change what happens next, and that the loops are fast enough.
+
+The target also moves. A product's fit with its users is not a fixed point that a plan can reach. It shifts as users, markets and the product itself change. That is the strongest reason to keep the loops closed: a plan made once cannot follow a moving target.
+
 ## Why this matters: intellectual debt
 
 Technical debt is code that is costly to change. Intellectual debt is code that works, but that nobody understands: nobody knows why it looks the way it does, or what it would do in a case nobody tested.
@@ -90,7 +98,7 @@ Understanding also needs practice. Seymour Papert argued that people learn best 
 
 ## The harness learns too
 
-The outer loop includes the harness itself. When a problem slips through, the lesson becomes a new check, a tighter ratchet or a clearer spec. When a check only makes noise, it goes. The rules that judge the work are shaped by the work, in a loop of their own. See [feedback and control](/concepts/feedback-and-control/).
+The outer loop includes the harness itself. When a problem slips through, the lesson becomes a new check, a tighter ratchet or a clearer spec. When a check only makes noise, it goes. The rules that judge the work are shaped by the work, in a loop of their own. See [control](/concepts/control/).
 
 Judge each change to the harness with care. If defects fall after a new check arrives, the check may be the cause, or the team may have changed something else at the same time. Compare like with like, watch trends over several weeks, and remember that a number the agent is pushed to move may stop meaning what it did. See [gaming the checks](/concepts/gaming/).
 

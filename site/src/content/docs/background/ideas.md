@@ -53,9 +53,13 @@ Many of these books came to us through [HackerBooks' list of the books most reco
 
 ## Feedback and control
 
-**[Cybernetics](https://en.wikipedia.org/wiki/Cybernetics:_Or_Control_and_Communication_in_the_Animal_and_the_Machine)**, [Norbert Wiener](https://en.wikipedia.org/wiki/Norbert_Wiener). The study of control through feedback, named after the Greek word for a ship's helmsman. Measure, compare with the goal, correct, repeat. The harness is a control loop of exactly this kind. See [feedback and control](/concepts/feedback-and-control/).
+**[Cybernetics](https://en.wikipedia.org/wiki/Cybernetics:_Or_Control_and_Communication_in_the_Animal_and_the_Machine)**, [Norbert Wiener](https://en.wikipedia.org/wiki/Norbert_Wiener). The study of control through feedback, named after the Greek word for a ship's helmsman. Measure, compare with the goal, correct, repeat. The harness is a control loop of exactly this kind. See [control](/concepts/control/).
 
 ***An Introduction to Cybernetics***, [W. Ross Ashby](https://en.wikipedia.org/wiki/W._Ross_Ashby). The [law of requisite variety](https://en.wikipedia.org/wiki/Variety_(cybernetics)): a controller can only handle as many kinds of problem as it can tell apart. A harness controls only what its checks can see, which is why people stay in the loop for the rest.
+
+**[Feedback Systems](https://en.wikipedia.org/wiki/Control_theory)**, [Karl Johan Åström](https://en.wikipedia.org/wiki/Karl_Johan_%C3%85str%C3%B6m) and Richard Murray. An introduction to control theory for scientists and engineers, free to read online. Control theory names the ways a steered system goes wrong: delay, overshoot, swinging and a gap that never closes. Each has a match in software, from slow review to over-engineering. See [control](/concepts/control/#three-ways-control-goes-wrong).
+
+***Behavior: The Control of Perception***, [William T. Powers](https://en.wikipedia.org/wiki/William_T._Powers). The root of [perceptual control theory](https://en.wikipedia.org/wiki/Perceptual_control_theory): living systems act to control what they perceive, not what they do. An agent works until the check passes, so the check had better mean what it says. See [gaming the checks](/concepts/gaming/).
 
 ***The Dream Machine***, M. Mitchell Waldrop. The story of [J. C. R. Licklider](https://en.wikipedia.org/wiki/J._C._R._Licklider), whose 1960 paper ["Man-Computer Symbiosis"](https://en.wikipedia.org/wiki/Man-Computer_Symbiosis) imagined people and computers as partners: people set goals and judge results, and machines do the routine work. That is the division of work in [the life cycle](/concepts/life-cycle/#where-people-stay-in-the-loop).
 
