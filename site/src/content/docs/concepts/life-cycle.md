@@ -45,18 +45,41 @@ The inner loops turn fast and often. That is where machines are strongest, so mo
 
 ## Where people stay in the loop
 
-People step in at four points:
+People step in at four points. Each one suits different roles; in a small team, one person may hold several.
 
-1. **Intent.** Deciding what is worth building and why.
-2. **Spec.** Agreeing what a change should do before an agent starts. This is the cheapest point to catch a misunderstanding, and the place to stop over-engineering before it is written.
-3. **Review.** Judging whether the outcome matches the intent. With gates handling the mechanical checks, review can focus on behavior and design instead of formatting and typos.
-4. **Learning.** Looking at what slipped through, and deciding what to change: a spec template, a check, a profile.
+| Point | What is decided | Who usually leads |
+| --- | --- | --- |
+| **Intent** | What is worth building, for whom, and why | Product |
+| **Spec** | What a change should do, and what it should leave out | Product, engineering and quality assurance together |
+| **Review** | Whether the outcome matches the intent | Engineering and quality assurance |
+| **Learning** | What slipped through, and what to change: a spec template, a check, a profile | Everyone |
+
+The spec is the cheapest point to catch a misunderstanding, and the place to stop over-engineering before it is written. With gates handling the mechanical checks, review can focus on behavior and design instead of formatting and typos.
+
+## The bottleneck has moved
+
+A system moves only as fast as its slowest step. Before agents, that was usually writing code. Now agents write code faster than people can review it, so review is the bottleneck. Adding more agents only makes the queue longer.
+
+The harness responds in two ways: machines take over the mechanical part of review, and human attention moves earlier, to the spec, where an hour of thought saves many hours of review.
+
+## Where to push
+
+Donella Meadows ranked the places to intervene in a system. Changing a number, such as a threshold, is weak. Changing the rules is stronger. Changing what information flows and what the system aims for is stronger still.
+
+The harness works at several levels at once:
+
+- **Numbers:** thresholds and baselines. Useful, but easy to argue over.
+- **Rules:** checks, boundaries and protected files.
+- **Information:** failure messages that explain, trends that show drift, suppressions that stay visible.
+- **Goals:** specs that say what the change is for, reviewed by people before work starts.
+
+When a problem keeps coming back, push higher. A tighter threshold rarely fixes what a clearer spec would.
 
 ## Why this matters: intellectual debt
 
 Technical debt is code that is costly to change. Intellectual debt is code that works, but that nobody understands: nobody knows why it looks the way it does, or what it would do in a case nobody tested.
 
-Agents can create intellectual debt quickly. They produce plausible code at a pace no one can follow, and their reasons are rarely recorded. Over time, a product can drift into something its own team cannot explain.
+Agents can create intellectual debt quickly. They produce plausible code at a pace no one can follow, and their reasons are rarely recorded. Their output is also agreeable: fluent, confident and quick to follow the direction it is given. A team can settle into a loop where nothing challenges its thinking. Over time, a product can [drift](/concepts/drift/) into something its own team cannot explain.
 
 The harness works against this in two ways. Its checks keep code simple, bounded and on spec, so it stays possible to understand. And by taking the mechanical checking off people's hands, it leaves them attention for the parts only they can do: understanding, deciding and learning.
 
@@ -68,4 +91,4 @@ Working with agents also turns a mirror on how we work. Writing down what "good"
 
 ## Further reading
 
-Build, measure, learn (*The Lean Startup*); habits that compound (*Atomic Habits*); fast and slow thinking (*Thinking, Fast and Slow*); and systems that loop back on themselves (Hofstadter). See [ideas behind the harness](/background/ideas/).
+Plan, do, study, act (Deming); build, measure, learn (*The Lean Startup*); bottlenecks (*The Goal*); leverage points (*Thinking in Systems*); habits that compound (*Atomic Habits*); fast and slow thinking (*Thinking, Fast and Slow*); and systems that loop back on themselves (Hofstadter). See [ideas behind the harness](/background/ideas/).

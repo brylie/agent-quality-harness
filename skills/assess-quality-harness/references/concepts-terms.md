@@ -26,6 +26,8 @@ Naming is hard, and several of these words have other meanings elsewhere. This p
 | Commit gate | On commit and push | The quick checks, for people and agents alike |
 | CI gate | On every pull request | Everything, including slow checks |
 
+Two gates borrow ideas from lean manufacturing. The tool gate is *mistake-proofing*: it makes the wrong action impossible. The stop gate is *stopping the line*: work does not move on while something is wrong.
+
 Not everything in the quality harness is a gate. Principles, profiles, waivers and spec traceability shape which checks exist and why. The gates are where those checks run.
 
 ## Why "harness"

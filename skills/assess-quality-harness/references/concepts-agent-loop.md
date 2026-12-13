@@ -21,9 +21,9 @@ A hook works like a habit anchored to something you already do: after every edit
 
 Coding agents such as Claude Code, OpenAI Codex, GitHub Copilot and Google Antigravity can run commands at fixed points, called hooks. They give the quality harness three [gates](concepts-terms.md) inside the agent:
 
-- **Tool gate**, before a tool call. Block an edit to a protected file, or a destructive git command.
+- **Tool gate**, before a tool call. Block an edit to a protected file, or a destructive git command. This is *mistake-proofing* (poka-yoke, from the Toyota Production System): the wrong action is simply not possible.
 - **Edit gate**, after a file edit. Run the formatter and a fast lint on that file. Keep this under a second.
-- **Stop gate**, when the agent says it is done. Run the full check. If anything fails, the errors go back to the agent and it keeps working.
+- **Stop gate**, when the agent says it is done. Run the full check. If anything fails, the errors go back to the agent and it keeps working. This is *stopping the line* (jidoka): work does not move on while something is wrong.
 
 The commit and CI gates run outside the agent, in git hooks and CI, so they catch work from people and agents alike.
 

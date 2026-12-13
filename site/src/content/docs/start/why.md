@@ -3,7 +3,6 @@ title: Why a harness
 description: What goes wrong when agents write most of the code, and what a harness does about it.
 sidebar:
   order: 1
-skills: [assess-quality-harness]
 ---
 
 A harness replaces line-by-line review with checks a machine runs the same way every time. People still review the specs, the rules and the overall shape of a change. The checks catch the rest.
@@ -41,6 +40,10 @@ Code review used to catch these. It worked because people wrote slowly and left 
 A natural first step is to write the rules in `AGENTS.md` or `CLAUDE.md`. That helps with intent and navigation. It does not enforce anything. Agents skip or misread instruction files, and long files can make results worse.
 
 So anything a machine can check belongs in a tool. The instruction file stays short and explains intent.
+
+## Build quality in
+
+W. Edwards Deming taught manufacturers that you cannot inspect quality into a product; it has to be built into the process that makes it. Reading every line of agent code is inspection, and it stops scaling. A harness builds quality into the process instead: checks at every step, so problems are caught where they start. See [ideas behind the harness](/background/ideas/#quality-built-in).
 
 ## Goals
 

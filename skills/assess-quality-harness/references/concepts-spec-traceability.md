@@ -59,4 +59,4 @@ Neither can catch a spec that is wrong. Only a person reviewing the spec can.
 
 ## Further reading
 
-The design recipe in *How to Design Programs*: purpose, examples, then code. See [ideas behind the harness](https://brylie.github.io/agent-quality-harness/background/ideas/#specs-and-correctness).
+The design recipe in *How to Design Programs*: purpose, examples, then code. And *Specification by Example*, on agreeing concrete examples that become tests. See [ideas behind the harness](https://brylie.github.io/agent-quality-harness/background/ideas/#specs-and-correctness).

@@ -56,6 +56,14 @@ Cognitive complexity sees what a reader sees: the second function makes you hold
 
 Exact scores vary a little between tools, because each tool counts some constructs differently. Compare a function with its own baseline in the same tool, not with a number from another tool.
 
+## Tactical and strategic work
+
+John Ousterhout distinguishes two ways of working. *Tactical* work makes each change work as quickly as possible. *Strategic* work also invests a little in the design each time, so the next change is easier.
+
+Agents are tactical by default. They are asked to finish a task, and they finish it: another branch, another parameter, another helper for a problem that may never happen. Each step is small, and complexity grows with every one.
+
+Metrics cannot make an agent strategic. They can stop tactical work from compounding: a ratchet refuses the extra branch, and a size limit asks for a better structure. The strategic decisions, such as what the design should be and what to leave out, belong in the spec, where people review them before any code exists.
+
 ## Using metrics well
 
 - **Ratchet, don't cap tightly.** A function may not get more complex than its baseline. A generous absolute limit catches only extreme new code. See [ratchets and waivers](/concepts/ratchets-and-waivers/).
@@ -74,4 +82,4 @@ Exact scores vary a little between tools, because each tool counts some construc
 
 ## Further reading
 
-*Code Complete* on managing complexity as the central technical job, and *Clean Code* on small, clear units. See [ideas behind the harness](/background/ideas/#complexity-and-integrity).
+*Code Complete* on managing complexity as the central technical job, *A Philosophy of Software Design* on tactical and strategic work, and *Clean Code* on small, clear units. See [ideas behind the harness](/background/ideas/#complexity-and-integrity).

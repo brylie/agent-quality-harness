@@ -5,9 +5,9 @@ sidebar:
   order: 1
 ---
 
-Little in this harness is new. Most of it comes from ideas that engineers have discussed for decades, applied to a new situation: code written faster than people can read it.
+Little in this harness is new. Most of it comes from ideas that engineers, designers and managers have discussed for decades, in the long pursuit of good outcomes: software that works, products people value, teams that do their best work. The harness applies those ideas to a new situation: code written faster than people can read it.
 
-This page traces those ideas to their sources, for readers who want to go deeper. The summaries are our own words. Read the books for the authors' versions, which are richer than any summary. Each title links to its Wikipedia article, as a stable place to start.
+This page traces those ideas to their sources, for readers who want to go deeper. The summaries are our own words. Read the books for the authors' versions, which are richer than any summary. Each title links to its Wikipedia article, or to the author or idea where the book has no article of its own.
 
 Many of these books came to us through [HackerBooks' list of the books most recommended on Hacker News](https://hackerbooks.org/top), a good place to find what has made engineers curious.
 
@@ -17,33 +17,77 @@ Many of these books came to us through [HackerBooks' list of the books most reco
 
 **[Thinking, Fast and Slow](https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow)**, Daniel Kahneman. We think in two modes: fast and intuitive, and slow and deliberate. Fast thinking trusts what looks familiar and fluent, and agent code always looks fluent. So the harness gives fast, mechanical checking to machines, and saves people's slow thinking for the spec and the review. See [the life cycle](/concepts/life-cycle/).
 
+**[Amusing Ourselves to Death](https://en.wikipedia.org/wiki/Amusing_Ourselves_to_Death)**, Neil Postman. A medium shapes what it can say. Television, Postman argued, turned public discussion into entertainment: easy to take in, hard to think with. Agent output has a similar pull. It is fluent, agreeable and endless, and a team can consume it without being challenged. The harness, and the people in its outer loop, are there to push back. See [drift](/concepts/drift/).
+
 **[Meditations](https://en.wikipedia.org/wiki/Meditations)**, Marcus Aurelius. Focus on what is in your control, and do the task in front of you well. A ratchet works the same way: no one has to fix the whole codebase, only leave their own change better. See [ratchets](/concepts/ratchets-and-waivers/).
 
-## Complexity and integrity
+## Quality built in
 
-**[Code Complete](https://en.wikipedia.org/wiki/Code_Complete)**, Steve McConnell. Managing complexity is the central technical job in software. Every other technique serves it. This is why complexity metrics sit near the start of the harness. See [complexity](/concepts/complexity/).
+**[Out of the Crisis](https://en.wikipedia.org/wiki/W._Edwards_Deming)**, W. Edwards Deming. You cannot inspect quality into a product. It has to be built into the process that makes it. Reading every line of agent code is inspection, and it stops scaling. The harness builds the checks into the process instead. Deming's [Plan-Do-Study-Act cycle](https://en.wikipedia.org/wiki/PDCA) is also the shape of [the life cycle's](/concepts/life-cycle/) outer loop.
 
-**[The Mythical Man-Month](https://en.wikipedia.org/wiki/The_Mythical_Man-Month)**, Frederick Brooks. Adding people to a late project makes it later, because communication costs grow faster than the team. And a system needs conceptual integrity: one coherent design, not many good ideas bolted together. Both apply to agents. More parallel agents do not make a project faster on their own, and without enforced [boundaries](/concepts/boundaries/), each agent's local choices erode the design.
+**[Toyota Production System](https://en.wikipedia.org/wiki/Toyota_Production_System)**, Taiichi Ohno. Two of its ideas appear directly in the harness. [Autonomation](https://en.wikipedia.org/wiki/Autonomation), or *jidoka*, is automation with a human touch: a machine stops the line itself when something is wrong, so a person can look. That is the stop gate. [Poka-yoke](https://en.wikipedia.org/wiki/Poka-yoke), or mistake-proofing, designs a process so the wrong action is impossible. That is the tool gate and protected files. See [the agent loop](/concepts/agent-loop/).
+
+**[The Checklist Manifesto](https://en.wikipedia.org/wiki/The_Checklist_Manifesto)**, Atul Gawande. In complex expert work, a short checklist catches what skill alone misses. The [assess skill](/start/install/) is a checklist for a codebase.
+
+## Complexity and design
+
+**[Code Complete](https://en.wikipedia.org/wiki/Code_Complete)**, Steve McConnell. Managing complexity is the central technical job in software. Every other technique serves it. See [complexity](/concepts/complexity/).
+
+**[A Philosophy of Software Design](https://en.wikipedia.org/wiki/John_Ousterhout)**, John Ousterhout. Complexity comes from dependencies and obscurity. A *tactical* programmer makes each change work as fast as possible; a *strategic* programmer invests a little in the design each time. Agents are tactical by default, which explains much of their over-engineering and drift. See [complexity](/concepts/complexity/#tactical-and-strategic-work).
+
+**[The Mythical Man-Month](https://en.wikipedia.org/wiki/The_Mythical_Man-Month)**, Frederick Brooks. Adding people to a late project makes it later, because communication costs grow faster than the team. And a system needs conceptual integrity: one coherent design, not many good ideas bolted together. More parallel agents do not make a project faster on their own, and without enforced [boundaries](/concepts/boundaries/), each agent's local choices erode the design.
 
 **[Clean Code](https://en.wikipedia.org/wiki/Robert_C._Martin)**, Robert C. Martin. Small, clearly named units are easier to read and change. The harness borrows the aim, not strict size rules: fixed small limits push agents into splitting code into pointless helpers.
 
+**[Design Patterns](https://en.wikipedia.org/wiki/Design_Patterns)**, Gamma, Helm, Johnson and Vlissides. Named solutions to recurring design problems. The lasting gift is a shared vocabulary: "use a strategy here" says a lot in three words. Named patterns, like named boundaries, give people and agents a common language for design, in any paradigm.
+
 **[Structure and Interpretation of Computer Programs](https://en.wikipedia.org/wiki/Structure_and_Interpretation_of_Computer_Programs)**, Abelson and Sussman. Abstraction barriers let you use a part of a system without knowing how it works inside. The harness's [boundaries](/concepts/boundaries/) are abstraction barriers that a machine can enforce.
+
+**[Domain-Driven Design](https://en.wikipedia.org/wiki/Domain-driven_design)**, Eric Evans. Bounded contexts give each part of a system its own model and language, and a ubiquitous language keeps code and conversation in step. Both appear here, in [boundaries](/concepts/boundaries/) and in the [terms](/concepts/terms/) page.
+
+***Building Evolutionary Architectures***, Neal Ford, Rebecca Parsons and Patrick Kua. Architecture changes over time, so protect the qualities that matter with automated *fitness functions*: checks that fail when the architecture drifts. Boundary checks and ratchets are fitness functions.
 
 **[The Architecture of Open Source Applications](https://aosabook.org/en/)**, edited by Amy Brown and Greg Wilson. Real systems, described by the people who built them. A good source of examples for where to draw boundaries, and why.
 
-## Small steps and habits
+## Systems, flow and drift
 
-**[The Pragmatic Programmer](https://en.wikipedia.org/wiki/The_Pragmatic_Programmer)**, Andy Hunt and Dave Thomas. One broken window left unrepaired invites more, until neglect becomes normal. A silenced check or a stale suppression is a broken window. This is why [suppressions](/concepts/suppressions/) stay visible and ratchets never move back.
+**[Thinking in Systems](https://en.wikipedia.org/wiki/Thinking_In_Systems:_A_Primer)**, Donella Meadows. Systems are made of stocks, flows and feedback loops, and their behavior comes from their structure. Meadows ranked the [places to intervene](https://en.wikipedia.org/wiki/Twelve_leverage_points) in a system: changing a number is weak; changing rules, information flows and goals is stronger. Checks are rules. Spec review and shared goals sit higher. See [the life cycle](/concepts/life-cycle/#where-to-push).
+
+**[The Goal](https://en.wikipedia.org/wiki/The_Goal_(novel))**, Eliyahu Goldratt. A system moves only as fast as its bottleneck, and speeding up anything else just builds a queue. With agents, code is no longer the bottleneck; human review is. The harness relieves that bottleneck by moving checking to machines and moving human attention to the spec.
+
+**The Phoenix Project**, Gene Kim, Kevin Behr and George Spafford. A novel about an IT department learning to work in flow, which helped start the [DevOps](https://en.wikipedia.org/wiki/DevOps) movement. Work is visible, feedback is fast, and teams learn from every failure. The same three habits run through the harness.
+
+***Drift into Failure***, [Sidney Dekker](https://en.wikipedia.org/wiki/Sidney_Dekker), and ***The Challenger Launch Decision***, Diane Vaughan. Complex systems fail through many small steps that each seemed reasonable. Vaughan named this the [normalization of deviance](https://en.wikipedia.org/wiki/Normalization_of_deviance). It is exactly how codebases drift. See [drift](/concepts/drift/).
+
+## Chance and resilience
+
+**[Fooled by Randomness](https://en.wikipedia.org/wiki/Fooled_by_Randomness)**, Nassim Nicholas Taleb. We mistake luck for skill and read patterns into noise. Agents are not deterministic: the same request can give different code. A passing run may be luck, so the harness judges every run by the same fixed checks, not by one good outcome.
+
+**[Antifragile](https://en.wikipedia.org/wiki/Antifragile_(book))**, Nassim Nicholas Taleb. Some systems get stronger from shocks. A harness can be one: each failure that slips through becomes a new check, so the system improves from its mistakes. See [the life cycle](/concepts/life-cycle/#the-harness-learns-too).
+
+## Small steps and habits
 
 **[Atomic Habits](https://en.wikipedia.org/wiki/Atomic_Habits)**, James Clear. Lasting change comes from small habits that compound, not from big efforts. A new habit sticks best when it is anchored to something you already do: "after I do this, I will do that." Good habits should be easy to start, and bad ones hard.
 
-The harness is a set of habits at different scales. A hook anchors a check to something the agent already does: after each edit, run the fast checks. A ratchet is a small improvement that compounds. Fast checks make the good path easy, and protected files make the bad path hard. See [the life cycle](/concepts/life-cycle/).
+The harness is a set of habits at different scales. A hook anchors a check to something the agent already does: after each edit, run the fast checks. A ratchet is a small improvement that compounds. Fast checks make the good path easy, and protected files make the bad path hard.
+
+**[The Pragmatic Programmer](https://en.wikipedia.org/wiki/The_Pragmatic_Programmer)**, Andy Hunt and Dave Thomas. One broken window left unrepaired invites more, until neglect becomes normal. A silenced check or a stale suppression is a broken window. This is why [suppressions](/concepts/suppressions/) stay visible and ratchets never move back.
 
 **[The Lean Startup](https://en.wikipedia.org/wiki/The_Lean_Startup)**, Eric Ries. Build, measure, learn, in small batches. Learn from evidence, not assumptions. The harness grows the same way: add a check after a real failure, measure whether it helps, and remove it if it does not. See [principles](/concepts/principles/).
 
+## Starting and changing
+
+**[Zero to One](https://en.wikipedia.org/wiki/Zero_to_One)**, Peter Thiel. Doing something new (going from zero to one) is different from copying what works (going from one to many). Every change starts at zero: a greenfield project, a new feature, a fix. The harness keeps each one aimed at its intent from the first step, at the scale of the line, the change and the product.
+
+**[Founders at Work](https://en.wikipedia.org/wiki/Founders_at_Work)**, Jessica Livingston. Interviews with founders about their earliest days. Early on, speed and learning matter most, and quality practice has to be light enough not to slow them. That is why the harness starts with a few checks and grows from real failures.
+
+**[The Innovator's Dilemma](https://en.wikipedia.org/wiki/The_Innovator's_Dilemma)**, Clayton Christensen. Successful organizations often miss a new technology, because it starts out worse at what they already do well. Agentic development may be such a shift. The habits that made line-by-line review work will not carry over unchanged, and teams that adapt their practice, not just their tools, will do better.
+
 ## Specs and correctness
 
-**[How to Design Programs](https://en.wikipedia.org/wiki/How_to_Design_Programs)**, Felleisen, Findler, Flatt and Krishnamurthi. A design recipe: state the purpose, write examples, then write the code, and let the examples become tests. This is spec-first development in miniature, and the root of [spec traceability](/concepts/spec-traceability/).
+**[How to Design Programs](https://en.wikipedia.org/wiki/How_to_Design_Programs)**, Felleisen, Findler, Flatt and Krishnamurthi. A design recipe: state the purpose, write examples, then write the code, and let the examples become tests. This is spec-first development in miniature. See [spec traceability](/concepts/spec-traceability/).
+
+***Specification by Example***, [Gojko Adzic](https://en.wikipedia.org/wiki/Gojko_Adzic). Teams agree on concrete examples of behavior, and those examples become automated tests: [specification by example](https://en.wikipedia.org/wiki/Specification_by_example). It is the practical root of behavior-driven specs.
 
 **[The Art of Computer Programming](https://en.wikipedia.org/wiki/The_Art_of_Computer_Programming)**, Donald Knuth. Careful, precise reasoning about what code does. Knuth also once warned that a proof of correctness does not replace running the code. Proofs, contracts and tests check different things, and the strongest assurance uses more than one.
 
@@ -56,6 +100,8 @@ Two ideas follow for the harness, by analogy. First, no set of checks can captur
 ## People and teams
 
 **[Peopleware](https://en.wikipedia.org/wiki/Peopleware:_Productive_Projects_and_Teams)**, Tom DeMarco and Timothy Lister. Most problems in software projects are human, not technical. Interruptions break the focus that good work needs. A noisy check is an interruption, so checks that cry wolf get fixed or removed, and fast checks keep feedback inside the flow of work.
+
+**[Accelerate](https://en.wikipedia.org/wiki/Accelerate_(book))**, Nicole Forsgren, Jez Humble and Gene Kim. Research on what makes software teams effective, measured by how fast and how safely they deliver. Speed and stability go together; they are not a trade-off. The harness aims at both.
 
 ## Clarity
 
