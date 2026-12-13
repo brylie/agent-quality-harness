@@ -13,7 +13,7 @@ Why this order: most projects already have many checks. Adding a second tool for
 
 Read these as needed. They are copies of the project site, bundled with this skill.
 
-- `references/start-why.md` and `references/concepts-principles.md`: the reasons behind every rule. Read first.
+- `references/start-why.md`, `references/concepts-life-cycle.md` and `references/concepts-principles.md`: the reasons behind every rule, and where people stay in the loop. Read first.
 - `references/catalog-overview.md`: the checks to compare against.
 - `references/concepts-agent-loop.md`: hooks, protected files and reward hacking.
 - `references/concepts-ratchets-and-waivers.md`: adopting rules in existing code.

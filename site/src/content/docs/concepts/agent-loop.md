@@ -2,9 +2,11 @@
 title: The agent loop
 description: Running checks while the agent works, and stopping it from weakening the checks.
 sidebar:
-  order: 3
+  order: 4
 skills: [assess-quality-harness]
 ---
+
+The agent loop is the innermost of the [life cycle's](/concepts/life-cycle/) loops: the many small turns an agent takes within one change. It turns fastest, so it is where most checks belong.
 
 The CI gate finds problems after the agent has finished and built more code on top of them. Gates inside the agent's loop find them at the moment they appear, when they are cheapest to fix.
 

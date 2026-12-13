@@ -11,9 +11,9 @@ Most codebases already break any rule you could add. Failing every build until t
 
 A ratchet wrench turns a bolt in one direction and will not slip back. You make progress in small turns, and every turn holds.
 
-Robert Pirsig's *Zen and the Art of Motorcycle Maintenance* (1974) is a book about quality, told partly through the work of keeping an old motorcycle running. One of its practical ideas is the "gumption trap": a setback that drains the enthusiasm you need to keep going. A big-bang cleanup is a classic gumption trap. It asks for weeks of work before anything improves, and it often stalls halfway.
+A big cleanup works the other way. It asks for weeks of work before anything improves, it competes with real work for time, and it often stops halfway. Each delay makes it harder to start again.
 
-A ratchet avoids the trap. Nobody has to fix everything first. Each change only has to leave the code no worse, and every small improvement locks in. Quality then grows the way Pirsig describes good work: through steady attention to the job in front of you, not a single heroic effort.
+A ratchet asks for much less. Nobody has to fix everything first. Each change only has to leave the code no worse than before, and every small improvement locks in. Quality grows through steady attention to the work in front of you, not through one large effort.
 
 *Diagram: A ratchet only moves one way. Each measurement must be at or below the baseline; one that is worse fails. Each improvement lowers the baseline, which never goes back up.*
 

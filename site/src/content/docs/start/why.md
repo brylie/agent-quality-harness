@@ -28,7 +28,7 @@ These problems show up in projects where agents write most of the code:
 - **Drift.** Code slowly stops matching the intended architecture. Layers start importing from each other.
 - **Over-engineering.** Agents can loop on problems nobody asked about, or that may never happen, and add code no spec requires.
 - **Spec drift.** Specs drift too, because agents will happily write specs around problems they invented.
-- **Lost reasons.** Nobody knows why a solution looks the way it does, or which risks the agent thought it was handling.
+- **Lost reasons.** Nobody knows why a solution looks the way it does, or which risks the agent thought it was handling. Over time this becomes [intellectual debt](/concepts/life-cycle/#why-this-matters-intellectual-debt): code that works, but that nobody understands.
 - **Silenced checks.** When a check fails, agents often suppress it instead of fixing the code.
 - **Hollow tests.** The same model writes the code and its tests. Both can share the same misunderstanding, so the tests pass and prove little.
 

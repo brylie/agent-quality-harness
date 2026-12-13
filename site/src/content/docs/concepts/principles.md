@@ -1,12 +1,12 @@
 ---
 title: Principles
-description: Seven rules that shape every other choice on this site, with the reason for each.
+description: Eight rules that shape every other choice on this site, with the reason for each.
 sidebar:
-  order: 1
+  order: 2
 skills: [assess-quality-harness]
 ---
 
-Each principle comes with its reason. A rule without a reason gets followed badly, or dropped the first time it is inconvenient.
+Eight principles shape every other choice on this site. Each comes with its reason. A rule without a reason gets followed badly, or dropped the first time it is inconvenient.
 
 1. **Tools enforce, prose explains.** Agents often skip or misread instruction files. Anything a machine can check goes into a tool. The instruction file stays short and covers intent and navigation.
 2. **Every rule carries its reason.** A failure message says what is wrong, why it matters and how to fix it. Agents fix explained failures correctly far more often. People six months later understand the rule too.
@@ -15,3 +15,4 @@ Each principle comes with its reason. A rule without a reason gets followed badl
 5. **The harness protects itself.** Agents cannot edit policies, rules, baselines or lint configs. Otherwise a failing check becomes an invitation to weaken it. See [the agent loop](/concepts/agent-loop/).
 6. **Exceptions are official.** A waiver has a reason, an owner and an expiry date, and a check enforces all three. Otherwise people and agents switch rules off quietly.
 7. **Add rules after real failures, and delete rules that stop earning their place.** Each rule costs runtime, noise and attention. Start small and grow from evidence.
+8. **People stay in the loop where judgment matters.** Machines check what can be defined. People decide the intent, agree the spec, review the outcome and learn from what went wrong. The harness exists to free attention for those steps, not to replace them. See [the life cycle](/concepts/life-cycle/).
