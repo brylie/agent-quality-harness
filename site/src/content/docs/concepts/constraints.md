@@ -41,7 +41,7 @@ This page uses that idea to explain where agentic development gets stuck, and wh
   </g>
 </svg>
 
-Before agents, writing code was often the constraint. Agents largely removed it. In many teams that adopt agents, the constraint is now human attention, above all in review: people can read and judge only so much in a day. Your team's constraint may be elsewhere, such as slow CI, unclear specs or release approvals. Find it with the first step below before acting on it. Adding more agents makes the pile in front of review taller. It does not make the team deliver more.
+This page uses review as its example, because it is where the constraint is likely to move when agents make writing code cheap: people can read and judge only so much in a day. It is an example, not a measured fact about every team. Your constraint may be elsewhere, such as slow CI, unclear specs or release approvals, so find it with the first step below before acting on it. Where review is the constraint, adding more agents makes the pile in front of it taller. It does not make the team deliver more.
 
 The constraint will move again. As checks take over more of the reading, line-by-line review shrinks. What stays with people is review of outcomes, security, and the rules themselves, along with deciding what to build. Those become the constraint, and the steps below apply to them in turn.
 
@@ -49,7 +49,7 @@ The constraint will move again. As checks take over more of the reading, line-by
 
 Goldratt's method for improving a system has five steps.[^five-steps]
 
-1. **Find the constraint.** Look for where work waits. Today that is usually review.
+1. **Find the constraint.** Look for where work waits. In the example on this page, that is the review queue.
 2. **Waste none of its time.** Every minute a reviewer spends on formatting, lint or a missing test is a minute lost to the whole system. Machines take all of that. Changes arrive small, with one purpose, linked to their spec, with any warning signs listed at the top. See [refactor or change behavior](/concepts/refactor-or-change/) and [gaming the checks](/concepts/gaming/).
 3. **Set everything else to its pace.** This is the step people find hardest. Agents should produce only as much as review can take in, even if that leaves agents idle. A part that is not the constraint gains nothing by running at full speed; it only builds the pile. In practice: a limit on open pull requests per reviewer. See [control](/concepts/control/#when-the-queue-is-full).
 4. **Widen the constraint.** Only after the first three steps: train more reviewers, improve review tools, or let agents do a first review pass, with a person still owning the merge.
@@ -95,5 +95,5 @@ The harness is made of policies, so it can become the constraint itself. A slow 
 
 *The Goal* (Eliyahu Goldratt) and *Goldratt's Theory of Constraints* (H. William Dettmer). See [ideas behind the harness](/background/ideas/#systems-flow-and-drift).
 
-[^five-steps]: Wikipedia, [Theory of constraints](https://en.wikipedia.org/wiki/Theory_of_constraints), which lists the five focusing steps and the kinds of constraint, including policy.
+[^five-steps]: H. William Dettmer, [Goldratt's Theory of Constraints: A Systems Approach to Continuous Improvement](https://www.econbiz.de/Record/goldratt-s-theory-of-constraints-a-systems-approach-to-continuous-improvement-dettmer-william/10004321945), ASQ Quality Press, 1997. Summary: Wikipedia, [Theory of constraints](https://en.wikipedia.org/wiki/Theory_of_constraints), which lists the five focusing steps and the kinds of constraint, including policy.
 [^ta]: Wikipedia, [Throughput accounting](https://en.wikipedia.org/wiki/Throughput_accounting), which defines throughput, investment and operating expense.

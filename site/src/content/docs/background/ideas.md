@@ -143,4 +143,4 @@ Two ideas follow for the harness, by analogy. First, no set of checks can captur
 
 **[Don't Make Me Think](https://en.wikipedia.org/wiki/Don%27t_Make_Me_Think)**, Steve Krug. Good design is self-evident: people should not have to puzzle over what to do next. A failure message should be the same: what is wrong, why, and what to do, with no puzzling.
 
-[^toc]: Wikipedia, [Theory of constraints](https://en.wikipedia.org/wiki/Theory_of_constraints), which lists the five focusing steps.
+[^toc]: H. William Dettmer, [Goldratt's Theory of Constraints: A Systems Approach to Continuous Improvement](https://www.econbiz.de/Record/goldratt-s-theory-of-constraints-a-systems-approach-to-continuous-improvement-dettmer-william/10004321945), ASQ Quality Press, 1997. Summary: Wikipedia, [Theory of constraints](https://en.wikipedia.org/wiki/Theory_of_constraints).
