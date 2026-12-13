@@ -1,0 +1,29 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Bundle, tests and site build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Tests for the bundling script
+        run: npm test
+      - name: Skill references match the site
+        run: npm run bundle:check
+      - name: Install site dependencies
+        run: npm --prefix site ci
+      - name: Build the site
+        run: npm run site:build

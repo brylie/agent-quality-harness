@@ -1,0 +1,35 @@
+---
+title: Writing docs
+description: How pages are written, and how they become references inside agent skills.
+sidebar:
+  order: 1
+---
+
+## Style
+
+- Short, direct sentences and plain words. Many readers use English as a second language.
+- Explain the reason behind every rule.
+- Present options and trade-offs. This site describes choices; it does not prescribe one way.
+- Cite sources for numbers. Leave out numbers you cannot trace to an original source.
+- No em dashes.
+
+## Pages and skills
+
+Every page is Markdown under `site/src/content/docs`. A page that an agent skill needs lists the skill in its frontmatter:
+
+```yaml
+---
+title: Principles
+skills: [assess]
+---
+```
+
+At release, `scripts/bundle-skills.mjs` copies those pages into each skill's `references` folder. Skills never fetch the site, because many agents run without network access, and a pinned copy behaves the same until someone upgrades it.
+
+Rules for pages that skills bundle:
+
+- Use `.md`, not `.mdx`. Components render on the site but are noise to an agent.
+- Write internal links with the full site path, for example `/agent-quality-harness/concepts/principles/`. The bundler turns links to bundled pages into local links, and others into full URLs.
+- Edit the page, never the bundled copy. CI fails when the copies are out of date.
+
+Run `npm run bundle` in the repository root after editing a page that a skill uses.

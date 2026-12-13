@@ -1,0 +1,16 @@
+<!-- Generated from site/src/content/docs/concepts/principles.md at v0.1.0 by scripts/bundle-skills.mjs.
+     Edit the site page, not this file. Latest: https://brylie.github.io/agent-quality-harness/concepts/principles/ -->
+
+# Principles
+
+Seven rules that shape every other choice on this site, with the reason for each.
+
+Each principle comes with its reason. A rule without a reason gets followed badly, or dropped the first time it is inconvenient.
+
+1. **Tools enforce, prose explains.** Agents often skip or misread instruction files. Anything a machine can check goes into a tool. The instruction file stays short and covers intent and navigation.
+2. **Every rule carries its reason.** A failure message says what is wrong, why it matters and how to fix it. Agents fix explained failures correctly far more often. People six months later understand the rule too.
+3. **Ratchet, don't reset.** Record today's numbers as a baseline. New or changed code may not make them worse. This lets the harness work in an old project without a big cleanup first. See [ratchets and waivers](concepts-ratchets-and-waivers.md).
+4. **Fast checks early, slow checks late.** Checks that take under a second run after every edit. Slower checks run when the agent finishes a task, and in CI. A slow check after every edit wastes the agent's time and tempts people to switch it off.
+5. **The harness protects itself.** Agents cannot edit policies, rules, baselines or lint configs. Otherwise a failing check becomes an invitation to weaken it. See [the agent loop](concepts-agent-loop.md).
+6. **Exceptions are official.** A waiver has a reason, an owner and an expiry date, and a check enforces all three. Otherwise people and agents switch rules off quietly.
+7. **Add rules after real failures, and delete rules that stop earning their place.** Each rule costs runtime, noise and attention. Start small and grow from evidence.

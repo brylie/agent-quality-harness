@@ -1,0 +1,29 @@
+<!-- Generated from site/src/content/docs/start/first-steps.md at v0.1.0 by scripts/bundle-skills.mjs.
+     Edit the site page, not this file. Latest: https://brylie.github.io/agent-quality-harness/start/first-steps/ -->
+
+# First steps
+
+A minimal first version of the harness, and the order to add it in.
+
+Start with one project and one language. The goal is one full path working end to end, not wide coverage.
+
+## Before you add anything
+
+Take stock of what the project already has. Most projects already run a formatter, a linter and tests, and some run much more. The `assess` skill does this inventory for you. Adding a second tool for a job an existing tool already does makes the harness slower and harder to trust.
+
+## A minimal first version
+
+1. **Your existing linters, with complexity limits turned on.** Most linters have cognitive complexity or function length rules that are off by default.
+2. **A suppression guard.** A rule that fails when new code adds `#[allow(...)]`, `// eslint-disable`, `# noqa`, `@ts-ignore` or similar. Without it, every other rule can be switched off quietly.
+3. **One boundary check** for the most important layer rule in the project.
+4. **A ratchet** for file size and complexity, so existing code is not blocked but new code cannot make it worse.
+5. **Agent hooks**: a fast check after each edit, and the full check when the agent says it is done.
+6. **Protected files**: agents cannot edit the rules, policies, baselines or lint configs.
+
+## Order matters
+
+Add the protected-file rule last. Earlier steps change those same files. If the rule comes first, the agent doing the setup locks itself out.
+
+## Then wait
+
+Run real tasks through the harness. Write down each problem it caught and each one it missed. The list of misses tells you which rule to add next. Rules added without a real failure behind them cost time and attention, and catch little.

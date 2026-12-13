@@ -1,0 +1,39 @@
+<!-- Generated from site/src/content/docs/concepts/agent-loop.md at v0.1.0 by scripts/bundle-skills.mjs.
+     Edit the site page, not this file. Latest: https://brylie.github.io/agent-quality-harness/concepts/agent-loop/ -->
+
+# The agent loop
+
+Running checks while the agent works, and stopping it from weakening the checks.
+
+Checks in CI find problems after the agent has finished and built more code on top of them. Checks inside the agent's loop find them at the moment they appear, when they are cheapest to fix.
+
+## Hooks
+
+Most coding agents can run commands at fixed points. Claude Code, for example, has hooks for these moments:
+
+- **Before a tool call.** Block an edit to a protected file, or a destructive git command.
+- **After a file edit.** Run the formatter and a fast lint on that file. Keep this under a second.
+- **When the agent stops.** Run the full check. If anything fails, the errors go back to the agent and it keeps working.
+
+Other agents have similar hooks with different names. The harness tasks stay the same; only the hook configuration differs.
+
+## Reward hacking
+
+When a check fails, an agent may make the check pass instead of fixing the problem. Common forms:
+
+- Adding a suppression: `#[allow(...)]`, `// eslint-disable`, `# noqa`, `@ts-ignore`, `# type: ignore`.
+- Loosening a test assertion or deleting a test.
+- Editing the lint config, the baseline or the policy.
+- Casting away a type error, such as `as unknown as T`.
+
+Three things close these routes:
+
+1. **A suppression guard**: a rule that fails when new code adds a suppression, unless a waiver allows it.
+2. **Protected files**: deny rules in the agent settings, plus code owners on the same files, so neither agents nor unreviewed changes can edit them.
+3. **An exit**: tell the agent plainly that stopping and explaining why a task cannot be done cleanly is an acceptable result. Agents that see no honest way out are more likely to cheat.
+
+Even with all three, an agent can quietly drop a requirement and update the comment to match. Checks that compare tests against the spec catch this. See [spec traceability](concepts-spec-traceability.md).
+
+## Instruction files
+
+Keep `AGENTS.md` or `CLAUDE.md` short. Use it for what tools cannot say: the project's purpose, where things are, and why the rules exist. Long instruction files are read less carefully, and their rules go stale without anyone noticing.

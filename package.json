@@ -1,0 +1,15 @@
+{
+  "name": "agent-quality-harness",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deterministic checks for agent-written code: guidelines, a policy catalog and agent skills.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "bundle": "node scripts/bundle-skills.mjs",
+    "bundle:check": "node scripts/bundle-skills.mjs --check",
+    "test": "node --test scripts/*.test.mjs",
+    "site:dev": "npm --prefix site run dev",
+    "site:build": "npm --prefix site run build"
+  }
+}
