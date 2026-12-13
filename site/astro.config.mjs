@@ -64,20 +64,30 @@ export default defineConfig({
       plugins: [starlightLlmsTxt()],
       sidebar: [
         { label: 'Start here', items: [{ autogenerate: { directory: 'start' } }] },
+        // Reference comes right after Start here, so the practical answers
+        // (which checks, which tools) are one click from the top.
+        {
+          label: 'Reference',
+          items: [
+            'catalog/overview',
+            { label: 'Profiles', items: [{ autogenerate: { directory: 'profiles' } }] },
+            { label: 'Tools', items: [{ autogenerate: { directory: 'tools' } }] },
+            { label: 'Examples', items: [{ autogenerate: { directory: 'examples' } }] },
+          ],
+        },
         // Concept pages are grouped by theme. The files stay in concepts/ so
         // URLs and the skill's reference names do not change; a page left
         // out of these lists does not appear in the sidebar.
         { label: 'Foundations', items: ['concepts/terms', 'concepts/principles', 'concepts/life-cycle'] },
         { label: 'Building the harness', items: ['concepts/architecture', 'concepts/agent-loop', 'concepts/ratchets-and-waivers', 'concepts/spec-traceability'] },
         { label: 'Keeping code healthy', items: ['concepts/complexity', 'concepts/tactical-and-strategic', 'concepts/boundaries', 'concepts/drift', 'concepts/hotspots', 'concepts/refactor-or-change', 'concepts/suppressions', 'concepts/coverage', 'concepts/gaming'] },
-        { label: 'Systems and flow', items: ['concepts/control', 'concepts/hazards', 'concepts/constraints', 'concepts/queues', 'concepts/organization'] },
-        { label: 'People and judgment', items: ['concepts/oversight', 'concepts/limits'] },
-        { label: 'Policy catalog', items: [{ autogenerate: { directory: 'catalog' } }] },
-        { label: 'Profiles', items: [{ autogenerate: { directory: 'profiles' } }] },
-        { label: 'Tools', items: [{ autogenerate: { directory: 'tools' } }] },
-        { label: 'Examples', items: [{ autogenerate: { directory: 'examples' } }] },
-        { label: 'Background', items: [{ autogenerate: { directory: 'background' } }] },
-        { label: 'Contributing', items: [{ autogenerate: { directory: 'contributing' } }] },
+        // The systems view is the why behind the checks. Collapsed by default
+        // so it does not push the practical pages down; it opens on its own
+        // when the reader is on one of its pages.
+        { label: 'Systems and flow', collapsed: true, items: ['concepts/control', 'concepts/hazards', 'concepts/constraints', 'concepts/queues', 'concepts/organization'] },
+        { label: 'People and judgment', collapsed: true, items: ['concepts/oversight', 'concepts/limits'] },
+        { label: 'Background', collapsed: true, items: [{ autogenerate: { directory: 'background' } }] },
+        { label: 'Contributing', collapsed: true, items: [{ autogenerate: { directory: 'contributing' } }] },
       ],
     }),
   ],
