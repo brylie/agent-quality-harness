@@ -1,8 +1,6 @@
 ---
 title: Tactical and strategic work
 description: Agents finish the task in front of them. Hooks, plans, reviews and notes can bring design thinking into the work without letting it grow the scope.
-sidebar:
-  order: 12.5
 skills: [assess-quality-harness]
 ---
 
@@ -19,7 +17,7 @@ Checks can stop tactical work from compounding. A [ratchet](/concepts/ratchets-a
 Each of these is an option, not a requirement. They work at different points in the [life cycle](/concepts/life-cycle/).
 
 - **Before the work: plan first.** For any change bigger than a small fix, ask for a short plan or spec before code. Review the design there, where changing it costs nothing. An architecture skill or the project's decision records give the agent the design it should fit into.
-- **At the end of a task: a reflection prompt.** A stop hook can ask one question before the agent finishes: "Did this change make the next change in this area easier or harder? If you saw a design improvement, note it." Unlike a check, this is a prompt, not a gate. Ask it once per task: in Claude Code, a stop hook can see that it already continued the agent once (`stop_hook_active`) and let it stop. See [the agent loop](/concepts/agent-loop/).
+- **At the end of a task: a reflection prompt.** A stop hook can ask one question before the agent finishes: "Did this change make the next change in this area easier or harder? If you saw a design improvement, note it." Unlike a check, this is a prompt, not a gate. Ask it once per task: in Claude Code, a stop hook can see that it already continued the agent once (`stop_hook_active`) and let it stop.[^claude-hooks] See [the agent loop](/concepts/agent-loop/).
 - **At commit: a design note.** A git hook can add a line to the commit message template, such as "Design note:", for anything the author noticed but did not change. It runs for people and agents alike, as [principle 9](/concepts/principles/) asks.
 - **In review: a second pass for design.** A separate reviewer, a person or an agent with fresh context, reads the change for structure only: duplication, a missing abstraction, a module that is doing two jobs. The author's context is full of the task; a fresh reader sees the shape.
 - **Over time: a design review.** On a schedule, an agent reads the [hotspot report](/concepts/hotspots/) and proposes a few improvements where change is frequent. It proposes; people choose.
@@ -29,8 +27,9 @@ Each of these is an option, not a requirement. They work at different points in 
 - **Notice, then decide.** An agent that sees an improvement should note it, not do it in the middle of a task. Acting on every idea grows the scope, which is its own failure. Small improvements inside the code being changed are fine; anything larger is a proposal.
 - **Keep design changes separate.** A strategic improvement is usually a refactor. Make it its own change, with the tests as proof. See [refactor or change behavior](/concepts/refactor-or-change/).
 - **Invest where change happens.** Code that changes often repays design work; code that never changes does not. Hotspots show where to invest.
-- **Simpler, not more flexible.** Strategic work makes today's design clearer. Adding options for problems that may never happen is over-engineering, the tactical habit in strategic clothes. Ask whether the change removes complexity or adds it.
+- **Simpler, not more flexible.** Strategic work makes today's design clearer. Adding options for problems that may never happen is over-engineering. It looks strategic, but it is the same habit of building more than the task needs. Ask whether the change removes complexity or adds it.
 - **Keep the list small and alive.** Noted improvements go in one place, reviewed when planning. Delete ideas nobody picks up. An endless backlog of good intentions is another queue nobody can see. See [queues](/concepts/queues/).
 - **Give it a steady share.** Strategic work done in a rare big cleanup tends not to happen. A small, regular share of each week's work keeps the design improving without stopping delivery.
 
 [^ousterhout]: John Ousterhout, *A Philosophy of Software Design*, Yaknyam Press, 2018. About the author: Wikipedia, [John Ousterhout](https://en.wikipedia.org/wiki/John_Ousterhout).
+[^claude-hooks]: Anthropic, [Hooks reference](https://code.claude.com/docs/en/hooks), Claude Code documentation, checked December 2026.

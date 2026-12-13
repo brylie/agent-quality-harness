@@ -17,6 +17,8 @@ Naming is hard, and several of these words have other meanings elsewhere. This p
 | **Gate** | A checkpoint in the life cycle where checks run and must pass before work moves on. |
 | **Check** | One deterministic rule with a pass or fail result, such as a lint rule, a policy or a test. |
 
+On this site, "the harness" alone means the quality harness.
+
 ## The gates
 
 | Gate | When | Typical checks |

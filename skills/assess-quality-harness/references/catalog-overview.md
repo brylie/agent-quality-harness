@@ -16,6 +16,8 @@ The catalog lists checks a project can adopt. No project needs all of them. The 
 | Suppressions are explained and needed | Checks silenced without a reason, and stale suppressions | Built-in lint rules (`#[expect]` with reasons, `ban-ts-comment`, Ruff `PGH004` and `RUF100`), ast-grep | After each edit | Yes |
 | Suppressions do not grow | Checks switched off bit by bit | A suppression report against a baseline | Task end, CI | Later |
 | Lint config is not loosened | Rules switched off in the config | Conftest on the config, or on `eslint --print-config` output | CI | Later |
+| Types check | Wrong types, missing fields, calls that do not match | The compiler, tsc or tsgo, ty, Pyrefly, mypy or basedpyright | Task end, CI | Yes |
+| Security patterns | Injection, unsafe APIs, risky configuration | Semgrep or Opengrep rules, language security lints | CI | Later |
 | Project-specific bans | Banned APIs, such as `unwrap` in library code | ast-grep, Clippy `disallowed_methods`, Ruff banned imports | After each edit | Yes |
 
 ## Size
@@ -55,7 +57,7 @@ Code models sometimes name packages that do not exist. In one study, at least 5%
 | Check | Catches | Typical tools | Runs | Start |
 | --- | --- | --- | --- | --- |
 | New dependencies are real and allowed | Packages a model made up, which an attacker can register under that name | An allowlist or review of new dependencies, a lockfile check, registry age checks | Commit, CI | Yes |
-| Licences and advisories | Risky or vulnerable packages | cargo-deny, osv-scanner | CI | Later |
+| Licenses and advisories | Risky or vulnerable packages | cargo-deny, osv-scanner | CI | Later |
 | No secrets | Keys and tokens in commits | gitleaks | Commit, CI | Later |
 
 ## Waste
@@ -73,6 +75,8 @@ Code models sometimes name packages that do not exist. In one study, at least 5%
 | Coverage does not drop | Untested code added over time | Coverage tool with a ratchet | CI | Later |
 | Every test asserts something | Tests that only run code | Jest and Vitest `expect-expect` | After each edit | Later |
 | Coverage exclusions are explained and counted | Code quietly removed from measurement | Treated as suppressions | CI | Later |
+| Tests are not weakened | Removed assertions, skipped or singled-out tests, loosened checks | assertrust, or a collector that counts tests, skips and assertions before and after | Task end, CI | Later |
+| Refactors leave tests alone | Behavior changes hidden in a refactor | A check that a `refactor:` change does not edit tests | Commit, CI | Later |
 | Tests catch mutations | Tests that run code without checking it | cargo-mutants, Stryker, mutmut | CI, nightly | Later |
 
 See [suppressions](concepts-suppressions.md) and [test coverage](concepts-coverage.md) for why these checks look the way they do.

@@ -1,8 +1,6 @@
 ---
 title: Boundaries
 description: Lines that code, dependencies or agents may not cross, and how to make each one a check.
-sidebar:
-  order: 13
 skills: [assess-quality-harness]
 ---
 
@@ -51,7 +49,7 @@ Each layer may depend on the layers below it, never above. Core knows nothing ab
 | Cycles | Modules that import each other, directly or through others | dependency-cruiser `no-circular`; import-linter contracts; Rust crates cannot depend on each other in a cycle |
 | Public surface | Imports of a module's internals instead of its public entry point | `index` exports and private folders; Go `internal/`; Rust `pub(crate)` |
 | Threads and runtimes | Blocking or allocating code reaching a real-time thread; server code in a browser bundle | Crate splits and bans; see the [real-time audio profile](/profiles/realtime-audio/) |
-| Dependencies | Unapproved packages, licences or versions | cargo-deny; osv-scanner; a policy on lockfile changes |
+| Dependencies | Unapproved packages, licenses or versions | cargo-deny; osv-scanner; a policy on lockfile changes |
 | The harness | Agents editing the rules that judge their work: lint configs, policies, baselines, waivers | The tool gate in each agent's hooks; code owners; CI |
 
 ## The harness is a boundary too
@@ -63,9 +61,9 @@ Protected files are a boundary between the agent and the rules that judge it. Wi
 - **Let the compiler enforce it where it can.** A separate package or crate per layer means code cannot import what its package does not depend on. But a dependency is one line in a manifest, which anyone can add. So pair the split with a check on which packages may depend on which, or make the manifests protected files.
 - **Otherwise, declare the rule.** Tools like dependency-cruiser and import-linter read a short list of allowed and forbidden directions.
 - **Fail when a rule matches nothing.** A rule about `src/payment/` passes forever once an agent renames the folder to `src/payments/`. Check that every boundary rule still matches some files, or use a tool that fails on empty matches.
-- **Explain every failure.** Say which import broke which rule, and where the code should go instead, for example "core must not import ui; move shared types to core/types." Agents fix explained failures correctly far more often.
+- **Explain every failure.** Say which import broke which rule, and where the code should go instead, for example "core must not import ui; move shared types to core/types."
 - **Start with one boundary.** The most important layer rule in the project is enough. Add more after a real violation slips through.
 
 ## Further reading
 
-Conceptual integrity (*The Mythical Man-Month*) and abstraction barriers (*Structure and Interpretation of Computer Programs*). See [ideas behind the harness](/background/ideas/#complexity-and-integrity).
+Conceptual integrity (*The Mythical Man-Month*) and abstraction barriers (*Structure and Interpretation of Computer Programs*). See [ideas behind the harness](/background/ideas/#complexity-and-design).

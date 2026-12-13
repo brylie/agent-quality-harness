@@ -37,11 +37,11 @@ Code review used to catch these. It worked because people wrote slowly and left 
 
 ## Why instructions are not enough
 
-A natural first step is to write the rules in `AGENTS.md` or `CLAUDE.md`. That helps with intent and navigation. It does not enforce anything.
+A natural first step is to write the rules in `AGENTS.md` or `CLAUDE.md`. That helps with intent. It does not enforce anything.
 
-Agents do follow clear instructions in these files. But one study found that context files did not generally make agents more successful, and added over 20% to the cost on average.[^agents-md] And the more rules a model has to follow at once, the more it drops: in one test, even the best models followed only 68% of 500 instructions.[^ifscale] A long list of rules is the wrong tool for enforcement.
+Agents do follow clear instructions in these files. But one study found that context files did not generally make agents more successful, and added over 20% to the cost on average. Repository overviews in particular did not help; the files were most useful for coding practices the agent could not infer from the code.[^agents-md] And the more rules a model has to follow at once, the more it drops: in one test, even the best models followed only 68% of 500 instructions. That test used simple writing instructions, not coding rules, but the trend is the same.[^ifscale] A long list of rules is the wrong tool for enforcement.
 
-So anything a machine can check belongs in a tool. The instruction file stays short and explains intent.
+So anything a machine can check belongs in a tool. The instruction file stays short: intent, and the practices an agent cannot learn from the code.
 
 ## Feeling fast is not being fast
 
@@ -104,13 +104,13 @@ W. Edwards Deming taught manufacturers that you cannot inspect quality into a pr
 1. Work across languages. The examples cover Rust, TypeScript and Python.
 2. Every check is deterministic. The same input gives the same result.
 3. Every failure explains itself, so an agent or a person can fix it without asking.
-4. The same checks run in three places: while the agent works, at commit time and in CI.
+4. The same checks run in three places (agent hooks, git hooks and CI), across the five [gates](/concepts/terms/#the-gates).
 5. Teams can adapt it without forking it.
 6. Small enough to start in an afternoon.
 
 ## Quality
 
-The word is deliberate. In *Zen and the Art of Motorcycle Maintenance*, Robert Pirsig argues that quality is easier to recognise than to define.[^pirsig] A harness does not define quality. It checks the parts that can be defined, so people have more attention left for the parts that cannot.
+The word is deliberate. In *Zen and the Art of Motorcycle Maintenance*, Robert Pirsig argues that quality is easier to recognize than to define.[^pirsig] A harness does not define quality. It checks the parts that can be defined, so people have more attention left for the parts that cannot.
 
 [^cursor-study]: Hao He, Courtney Miller, Shyam Agarwal, Christian Kästner and Bogdan Vasilescu, [Speed at the Cost of Quality: How Cursor AI Increases Short-Term Velocity and Long-Term Complexity in Open-Source Projects](https://arxiv.org/abs/2511.04427), MSR 2026.
 [^metr-hacking]: Sydney Von Arx, Lawrence Chan and Beth Barnes, [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/), METR, 2025.
@@ -118,5 +118,5 @@ The word is deliberate. In *Zen and the Art of Motorcycle Maintenance*, Robert P
 [^agents-md]: Thibaud Gloaguen, Niels Mündler-Sasahara, Mark Niklas Müller, Veselin Raychev and Martin Vechev, [Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?](https://arxiv.org/abs/2602.11988), 2026.
 [^ifscale]: Daniel Jaroslawicz, Brendan Whiting, Parth Shah and Karime Maamari, [How Many Instructions Can LLMs Follow at Once?](https://arxiv.org/abs/2507.11538), 2025.
 [^metr-rct]: Joel Becker, Nate Rush, Elizabeth Barnes and David Rein, [Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity](https://arxiv.org/abs/2507.09089), METR, 2025. METR has since said newer tools may give different results.
-[^deming]: W. Edwards Deming, *Out of the Crisis*, MIT Press, 1982. Summary: Wikipedia, [W. Edwards Deming](https://en.wikipedia.org/wiki/W._Edwards_Deming).
+[^deming]: W. Edwards Deming, *Out of the Crisis*, MIT Center for Advanced Engineering Study, 1986; reissued by MIT Press. Summary: Wikipedia, [W. Edwards Deming](https://en.wikipedia.org/wiki/W._Edwards_Deming).
 [^pirsig]: Robert M. Pirsig, *Zen and the Art of Motorcycle Maintenance*, William Morrow, 1974. Summary: Wikipedia, [Zen and the Art of Motorcycle Maintenance](https://en.wikipedia.org/wiki/Zen_and_the_Art_of_Motorcycle_Maintenance).

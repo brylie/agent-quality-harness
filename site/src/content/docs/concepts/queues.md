@@ -1,8 +1,6 @@
 ---
 title: Queues and batch size
 description: Work that waits is invisible, and it grows faster than you expect. Keep reviewers below full load, keep changes small, and review in order of value.
-sidebar:
-  order: 6
 ---
 
 In a factory, unfinished work piles up where everyone can see it. In software, it hides: open pull requests, unreviewed changes, specs waiting for a decision. Donald Reinertsen applied the mathematics of queues to product development, and his central lesson is that these hidden queues, not slow work, cause most delay.[^reinertsen] Agents make this lesson urgent, because they fill queues faster than any team could before.
@@ -32,9 +30,9 @@ This page builds on [constraints and flow](/concepts/constraints/), which explai
   </g>
 </svg>
 
-In the simplest model of a queue, the average wait, measured in units of the work itself, is `busy / (1 − busy)`.[^mm1] At 50% busy, a change waits about as long as its review takes. At 80%, four times as long. At 90%, nine times. Real queues are messier, but the shape holds: the last few percent of utilization cost the most waiting.
+In the simplest model of a queue, the average wait, measured in units of the work itself, is `busy / (1 − busy)`.[^mm1] At 50% busy, a change waits about as long as its review takes. At 80%, four times as long. At 90%, nine times. Real queues are messier, but the shape holds: the last few percent of utilization cost the most waiting. A team where any of several reviewers can take any change waits less at the same load, because the work is pooled.[^mmc] Code owners and specialist reviewers split that pool back into single-reviewer queues, each with the steep curve.
 
-Waiting is not only slow. It is [feedback delay](/concepts/control/#three-ways-control-goes-wrong). While a change waits, the agent and the team build more on top of it. When review finally finds a problem, more work has to be redone. A reviewer kept fully busy is the most expensive way to run a team.
+Waiting is not only slow. It is [feedback delay](/concepts/control/#four-ways-control-goes-wrong). While a change waits, the agent and the team build more on top of it. When review finally finds a problem, more work has to be redone. A reviewer kept fully busy is the most expensive way to run a team.
 
 ## Hidden overload
 
@@ -56,7 +54,7 @@ This is one of the main reasons agentic development disappoints. The agents are 
 
 It sounds backwards, and it is one of the oldest lessons in the field: to get more done, start less. Aesop's tortoise beat the hare by keeping a steady pace.[^tortoise] The theory of constraints says the same in modern terms: set every step to the pace of the narrowest one, even if that leaves other steps idle. See [constraints and flow](/concepts/constraints/#the-five-focusing-steps).
 
-Road traffic shows why, in plain physics. A road carries the most cars per hour at a moderate density. Push more cars onto it and the flow does not rise; it falls, and the traffic jams.[^traffic] Jams can even form with no bottleneck at all. In a well-known experiment, drivers circling a track at steady speed soon formed a jam out of small variations alone, and the jam travelled backwards like a wave.[^sugiyama] Too much pressure on a system creates its own blockage. The same wave explains why a jam is often still there after its cause is gone: the broken-down car has been towed, but the wave keeps moving backwards through the cars behind it.[^traffic-wave]
+Road traffic shows why, in plain physics. A road carries the most cars per hour at a moderate density. Push more cars onto it and the flow does not rise; it falls, and the traffic jams.[^traffic] Jams can even form with no bottleneck at all. In a well-known experiment, drivers circling a track at steady speed soon formed a jam out of small variations alone, and the jam traveled backwards like a wave.[^sugiyama] Too much pressure on a system creates its own blockage. The same wave explains why a jam is often still there after its cause is gone: the broken-down car has been towed, but the wave keeps moving backwards through the cars behind it.[^traffic-wave]
 
 Queues of work behave the same way. A backlog that builds up during a release freeze or an incident does not vanish when the cause is fixed. It drains only while work arrives more slowly than it is finished, which takes spare capacity. A team with no slack never clears it.
 
@@ -97,3 +95,4 @@ Risk matters as much as value. A change to payment handling or access control de
 [^sugiyama]: Yuki Sugiyama and others, [Traffic jams without bottlenecks: experimental evidence for the physical mechanism of the formation of a jam](https://doi.org/10.1088/1367-2630/10/3/033001), *New Journal of Physics*, 2008.
 [^little]: Wikipedia, [Little's law](https://en.wikipedia.org/wiki/Little%27s_law). L = λW: items in the system equal the arrival rate times the time each item spends there.
 [^traffic-wave]: Wikipedia, [Traffic wave](https://en.wikipedia.org/wiki/Traffic_wave).
+[^mmc]: Wikipedia, [M/M/c queue](https://en.wikipedia.org/wiki/M/M/c_queue).

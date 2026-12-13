@@ -49,6 +49,6 @@ Conftest is a good fit for footprint limits, ratchets, waivers and configuration
 Collectors can be Python or TypeScript. Both can be single files with pinned dependencies:
 
 - **Python with uv**: a script declares its Python version and dependencies in an inline header. `uv` downloads what it needs.
-- **TypeScript with Bun or Deno**: similar single-file scripts. Bun can also compile a standalone binary, at 50 MB or more per platform.
+- **TypeScript with Bun or Deno**: similar single-file scripts. Bun can also compile a standalone binary, though it is large because it includes the runtime.
 
 Pick the language the team reads most easily. A harness people can maintain beats a slightly better runtime.

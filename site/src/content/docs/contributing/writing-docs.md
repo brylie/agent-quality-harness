@@ -16,6 +16,7 @@ sidebar:
 - Present options and trade-offs. This site describes choices; it does not prescribe one way.
 - Ground claims in sources. Numbers, quotes and claims about how a tool behaves need a source; see [sources and footnotes](#sources-and-footnotes). Leave out numbers you cannot trace to an original source.
 - No em dashes.
+- Use US spelling (color, behavior, organization), so the site reads as one voice.
 - Borrow ideas, never wording. Summarize books in your own words and name the source; do not quote them at length.
 
 ## Sources and footnotes

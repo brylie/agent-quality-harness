@@ -1,8 +1,6 @@
 ---
 title: Hotspots
 description: A few files cause most of the trouble. Version control already records which ones. How to find hotspots with git, what agents add to them, and what to do about them.
-sidebar:
-  order: 14.5
 skills: [assess-quality-harness]
 ---
 

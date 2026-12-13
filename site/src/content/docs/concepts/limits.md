@@ -1,8 +1,6 @@
 ---
 title: Where the control view stops
 description: Control loops are good at building the thing right. They cannot tell you whether it is the right thing, and quality does not live only in the code.
-sidebar:
-  order: 4
 ---
 
 Much of this site treats software development as a set of control loops: set a goal, measure, compare, correct. That view is useful, and it has limits. Being clear about them makes the rest of the site more trustworthy, and tells you when to step outside the harness.

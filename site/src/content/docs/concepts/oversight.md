@@ -1,11 +1,9 @@
 ---
 title: Oversight people can do
 description: A person watching a mostly reliable machine is a weak safeguard. Design review so people stay engaged, skilled and able to catch what matters.
-sidebar:
-  order: 8
 ---
 
-This site keeps people in the outer loop, to catch what the checks miss. But a person watching a mostly reliable machine is not automatically a safeguard. Research on automation in aviation and industry, now confirmed with coding agents, shows how that kind of oversight fails, and what helps.
+This site keeps people in the outer loop, to catch what the checks miss. But a person watching a mostly reliable machine is not automatically a safeguard. Research on automation in aviation and industry, and an early study with coding agents, shows how that kind of oversight fails, and what helps.
 
 ## The irony of automation
 

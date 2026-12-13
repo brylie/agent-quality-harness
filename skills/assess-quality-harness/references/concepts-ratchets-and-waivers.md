@@ -26,6 +26,8 @@ The baseline is the line. A measurement on or below it passes. A measurement abo
 3. Fail when new or changed code makes a number worse than its baseline.
 4. When code gets better, lower the baseline. It never goes back up without a waiver.
 
+**Who lowers the baseline?** Agents may not edit baseline files (see [the agent loop](concepts-agent-loop.md)), so the lowering needs its own path. Give the project one command that measures the code and rewrites the baseline, but refuses any number that goes up. Because it can only tighten, it is safe to run automatically: in CI after a merge to the main branch, opening a small pull request, or by a person on a schedule. Raising a number stays a waiver, reviewed by a person.
+
 Ratchets need numbers that are stable from run to run. Line counts and complexity scores are. Timing benchmarks usually are not; use instruction counts or skip it.
 
 ## Absolute limits

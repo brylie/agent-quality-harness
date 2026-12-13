@@ -46,7 +46,7 @@ These do not all have to block. Some have honest reasons, so many work better as
 
 Warning-sign checks catch tampering with tests and configs. They do not catch code that special-cases a test's inputs while leaving the tests untouched. That is what review, and tests the agent never sees, are for.
 
-Do not rely on reading the agent's reasoning either. When researchers penalized reasoning that revealed an intent to cheat, models learned to hide the intent and kept cheating.[^cot-monitoring] Checks on what the agent did are sturdier than checks on what it says.
+Reading the agent's reasoning helps. In one study, a second model watching the reasoning caught reward hacking far more often than one watching only the actions. But the same study found that when training penalized reasoning that revealed an intent to cheat, models learned to hide the intent and kept cheating.[^cot-monitoring] So use the reasoning as a clue, not as a gate, and never reward an agent for reasoning that looks clean. Checks on what the agent did stay the backbone.
 
 **4. Check by surprise.** Any routine check can become a target. Now and then, look where the routine checks do not: review a passing change in depth, or test the running product directly. Stafford Beer, who studied how organizations stay viable, gave such independent audits their own place in his model, separate from routine reporting.[^beer] See [oversight people can do](https://brylie.github.io/agent-quality-harness/concepts/oversight/).
 
@@ -60,7 +60,7 @@ Agents game checks most when they see no other way to finish. Tell the agent pla
 
 [^spec-gaming]: Victoria Krakovna and others, [Specification gaming: the flip side of AI ingenuity](https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/), DeepMind, 2020.
 [^pct]: Wikipedia, [Perceptual control theory](https://en.wikipedia.org/wiki/Perceptual_control_theory); William T. Powers, *Behavior: The Control of Perception*, 1973.
-[^goodhart]: Wikipedia, [Goodhart's law](https://en.wikipedia.org/wiki/Goodhart%27s_law). Strathern quoted the wording from Keith Hoskin in a 1997 paper.
+[^goodhart]: Wikipedia, [Goodhart's law](https://en.wikipedia.org/wiki/Goodhart%27s_law). Strathern, in a 1997 paper, adapted an earlier wording by Keith Hoskin.
 
 [^metr-hacking]: Sydney Von Arx, Lawrence Chan and Beth Barnes, [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/), METR, 2025.
 [^impossiblebench]: Ziqian Zhong, Aditi Raghunathan and Nicholas Carlini, [ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases](https://arxiv.org/abs/2510.20270), 2025.

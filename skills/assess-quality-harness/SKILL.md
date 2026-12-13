@@ -14,6 +14,9 @@ Why this order: most projects already have many checks. Adding a second tool for
 Read these as needed. They are copies of the project site, bundled with this skill.
 
 - `references/concepts-principles.md`: the reasons behind every rule, and where people stay in the loop. Read first.
+- `references/concepts-terms.md`: the words the docs use, and the five gates.
+- `references/concepts-architecture.md`: collectors, policies and the shared tasks every gate calls.
+- `references/start-first-steps.md`: the order to set things up in.
 - `references/concepts-drift.md`: how small changes add up, and what holds the line.
 - `references/concepts-hotspots.md`: finding risky files with git history, and what to do about them.
 - `references/concepts-hazards.md`: risky states before anything breaks, and four questions for finding gaps in each control action.
@@ -29,7 +32,7 @@ Read these as needed. They are copies of the project site, bundled with this ski
 - `references/profiles-overview.md` and the profile pages: extra rules by kind of system.
 - `references/tools-by-language.md` and `references/tools-runners-and-policies.md`: tool options.
 - `references/tools-coding-agents.md`: hook events and files for Claude Code, Codex, Copilot and Antigravity.
-- `references/examples-loomdsp.md`: a worked assessment. Match its report format.
+- `references/examples-loomdsp.md`: a worked assessment. Use its tone; follow the report sections in step 5.
 
 ## Steps
 
@@ -70,7 +73,7 @@ Propose at most five first steps. Put protected-file rules last, because earlier
 
 ### 5. Report
 
-Write the report in the format of the worked example:
+Write the report with these sections. The worked example shows the tone of the first three; add the file paths, a fix per gap and the checklist even where the example does not:
 
 - One paragraph summary.
 - **Already in place**: a table of harness idea and what the project has, with file paths.

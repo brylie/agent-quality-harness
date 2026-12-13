@@ -2,7 +2,7 @@
 title: First steps
 description: A minimal first version of the harness, and the order to add it in.
 sidebar:
-  order: 2
+  order: 3
 skills: [assess-quality-harness]
 ---
 

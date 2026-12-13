@@ -1,8 +1,6 @@
 ---
 title: The life cycle
 description: Quality comes from loops within loops, and people stay in the loops where judgment matters.
-sidebar:
-  order: 1
 ---
 
 Software is built in loops. An idea becomes a spec, the spec becomes code, the code is reviewed and released, and what we learn shapes the next idea. Inside that loop sit smaller ones: each change, and inside each change, the many small turns an agent takes.
@@ -61,7 +59,7 @@ The spec is the cheapest point to catch a misunderstanding, and the place to sto
 
 ## The bottleneck has moved
 
-A system moves only as fast as its slowest step. Before agents, that was usually writing code. Now agents write code faster than people can review it, so review is the bottleneck. Adding more agents only makes the queue longer. See [constraints and flow](/concepts/constraints/).
+A system moves only as fast as its slowest step. Writing code used to be a common slow step. Now agents write code faster than people can review it, so review often becomes the bottleneck, though in many organizations the narrowest point is further down the line. Adding more agents only makes the queue longer. See [constraints and flow](/concepts/constraints/).
 
 The harness responds in two ways: machines take over the mechanical part of review, and human attention moves earlier, to the spec, where an hour of thought saves many hours of review.
 
@@ -88,13 +86,13 @@ The target also moves. A product's fit with its users is not a fixed point that 
 
 ## Why this matters: intellectual debt
 
-Technical debt is code that is costly to change. Intellectual debt is code that works, but that nobody understands: nobody knows why it looks the way it does, or what it would do in a case nobody tested.
+Technical debt is code that is costly to change. Intellectual debt, a term from Jonathan Zittrain, is knowing that something works without knowing why.[^zittrain] In code, it is code that works but that nobody understands: nobody knows why it looks the way it does, or what it would do in a case nobody tested.
 
 Agents can create intellectual debt quickly. They produce plausible code at a pace no one can follow, and their reasons are rarely recorded. Their output is also agreeable: fluent, confident and quick to follow the direction it is given. A team can settle into a loop where nothing challenges its thinking. Over time, a product can [drift](/concepts/drift/) into something its own team cannot explain.
 
 The harness works against this in two ways. Its checks keep code simple, bounded and on spec, so it stays possible to understand. And by taking the mechanical checking off people's hands, it leaves them attention for the parts only they can do: understanding, deciding and learning.
 
-Understanding also needs practice. Seymour Papert argued that people learn best by making things, and by treating each bug as something to learn from.[^mindstorms] A 2026 experiment points the same way: developers learning a new library with AI help understood it less well, and were worse at reading and debugging its code, without finishing significantly faster. Those who used AI to ask questions and explain, rather than to write everything, kept more of their learning.[^skill-formation] A team that only reviews agent code slowly loses its grip on it. So keep some building in human hands: writing the spec, shaping the core design, making the first version of a new idea, and reading code closely enough to explain it.
+Understanding also needs practice. Seymour Papert argued that people learn best by making things, and by treating each bug as something to learn from.[^mindstorms] Experiments point the same way: people who let AI write everything while learning understand the result less well (see [oversight people can do](/concepts/oversight/)). A team that only reviews agent code slowly loses its grip on it. So keep some building in human hands: writing the spec, shaping the core design, making the first version of a new idea, and reading code closely enough to explain it.
 
 ## Reasoning checks
 
@@ -128,7 +126,7 @@ Plan, do, study, act (Deming); build, measure, learn (*The Lean Startup*); bottl
 
 [^licklider]: J. C. R. Licklider, "Man-Computer Symbiosis", *IRE Transactions on Human Factors in Electronics*, 1960. Summary: Wikipedia, [Man-Computer Symbiosis](https://en.wikipedia.org/wiki/Man-Computer_Symbiosis).
 
-[^skill-formation]: Judy Hanwen Shen and Alex Tamkin, [How AI Impacts Skill Formation](https://arxiv.org/abs/2601.20245), 2026.
 [^leverage]: Donella Meadows, *Thinking in Systems: A Primer*, Chelsea Green, 2008. Summary: Wikipedia, [Twelve leverage points](https://en.wikipedia.org/wiki/Twelve_leverage_points).
 [^mindstorms]: Seymour Papert, *Mindstorms: Children, Computers, and Powerful Ideas*, Basic Books, 1980. Summary: Wikipedia, [Mindstorms](https://en.wikipedia.org/wiki/Mindstorms_(book)).
 [^dettmer]: H. William Dettmer, [Goldratt's Theory of Constraints: A Systems Approach to Continuous Improvement](https://www.econbiz.de/Record/goldratt-s-theory-of-constraints-a-systems-approach-to-continuous-improvement-dettmer-william/10004321945), ASQ Quality Press, 1997.
+[^zittrain]: Jonathan Zittrain, [Intellectual Debt: With Great Power Comes Great Ignorance](https://medium.com/berkman-klein-center/from-technical-debt-to-intellectual-debt-in-ai-e05ac56a502c), Berkman Klein Center, 2019.

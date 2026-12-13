@@ -3,7 +3,6 @@ title: Hazards
 description: Safety engineering looks for risky states before anything breaks. The same view finds hotspots in code, queues and teams, and asks what keeps a system in them.
 sidebar:
   label: Hazards
-  order: 3.5
 skills: [assess-quality-harness]
 ---
 
@@ -13,9 +12,11 @@ Both build on [control](/concepts/control/): a hazard is often a control loop th
 
 ## Hazardous states, not only accidents
 
-Safety engineering separates an *accident* from a *hazardous state*. A hazardous state is a condition of the system that turns into an accident when the environment turns bad. We control the system, not the environment. So safety means keeping the system out of hazardous states, and shortening the time it spends in them.[^kqr]
+Safety engineering separates an *accident* from a *hazardous state*. A hazardous state is a condition of the system that turns into an accident when the environment turns bad.[^leveson] We control the system, not the environment. So safety means keeping the system out of hazardous states, and shortening the time it spends in them.[^kqr]
 
-Aviation shows the difference. In October 2025 a Ryanair flight from Pisa diverted to Manchester in a storm, after failed landing attempts, and landed with about six minutes of fuel left. Nobody was hurt. The UK's Air Accidents Investigation Branch still opened an investigation into it as a serious incident.[^fr3418] The storm was outside anyone's control. Flying with too little margin for a storm is the part that can be changed.
+Aviation shows the difference. In October 2025 a Ryanair flight from Pisa to Prestwick met a storm. After two go-arounds in windshear, the crew asked to divert to Manchester. They were told Manchester could not accept them. They went to Edinburgh, went around again, declared a fuel emergency and finally landed at Manchester with 363 kg of fuel, well below the required final reserve. Nobody was hurt. The UK's Air Accidents Investigation Branch still investigated it as a serious incident. It found that Manchester's first refusal went against the airport's own policy, most likely because of a communication breakdown inside the airport.[^fr3418]
+
+The storm was outside anyone's control. The hazardous state was not: it came from a refused diversion, a delayed fuel emergency call and thin margins, each a control action that went wrong somewhere in the system. That is exactly the kind of failure the method below looks for.
 
 Software teams often wait for the accident. A near miss with no harm gets no review. Agentic work has its own hazardous states, at every level of the system:
 
@@ -47,6 +48,6 @@ The [assess skill](/start/install/) can use the same questions to look for gaps 
 - [The organization is a loop too](/concepts/organization/#when-the-root-cause-is-somewhere-else): root causes that point elsewhere, and reviewing near misses.
 - [Queues](/concepts/queues/): why a review queue near full capacity is a hazardous state.
 
-[^kqr]: kqr, [Hazardous States and Accidents](https://entropicthoughts.com/hazardous-states-and-accidents), Entropic Thoughts, 2025. It builds on Nancy Leveson's systems approach to safety, and was discussed with the Ryanair case on Hacker News.
-[^fr3418]: AVweb, [Ryanair Flight Lands With Six Minutes of Fuel Remaining](https://avweb.com/?p=324430), October 2025. The fuel figure comes from flight logs reported in the press.
+[^kqr]: kqr, [Hazardous States and Accidents](https://entropicthoughts.com/hazardous-states-and-accidents), Entropic Thoughts, 2025. A short introduction to the idea, written for software engineers.
+[^fr3418]: Air Accidents Investigation Branch, [AAIB Bulletin: Boeing 737-800, 9H-QBD](https://assets.publishing.service.gov.uk/media/6adb71382263175ac2aca3c9/Boeing_737-800_9H-QBD_10-26.pdf), serious incident report, 2026.
 [^leveson]: Nancy G. Leveson, [Engineering a Safer World: Systems Thinking Applied to Safety](https://library.oapen.org/handle/20.500.12657/26043), MIT Press, 2011, open access.

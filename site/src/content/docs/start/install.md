@@ -2,7 +2,7 @@
 title: Install the skills
 description: Install the agent skills with the skills CLI, for one project or for all of them.
 sidebar:
-  order: 3
+  order: 2
 ---
 
 The skills install with the [skills CLI](https://skills.sh). It copies them into the right folder for your coding agent, and supports Claude Code, Codex, GitHub Copilot, Antigravity and many others.
@@ -40,6 +40,10 @@ Each skill carries its own copy of the pages it needs, so it works without netwo
 ## Without the CLI
 
 Copy a folder from [`skills/`](https://github.com/brylie/agent-quality-harness/tree/main/skills) into your agent's skills folder, for example `.claude/skills/` for Claude Code or `.agents/skills/` for agents that read that folder. See [coding agents](/tools/coding-agents/) for where each agent looks.
+
+## Next
+
+[First steps](/start/first-steps/) shows the order to add checks in, whether the skill proposes them or you build them by hand.
 
 ## Telemetry
 

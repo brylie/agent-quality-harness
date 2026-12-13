@@ -1,8 +1,6 @@
 ---
 title: Spec traceability
 description: Linking tests to specs, so people can review intent and machines can check coverage.
-sidebar:
-  order: 19
 skills: [assess-quality-harness]
 ---
 
@@ -19,7 +17,7 @@ The second question is the main defense against over-engineering, which is why s
 
 | Approach | What is checked | Effort |
 | --- | --- | --- |
-| Free-form specs with numbered criteria | Tests carry a tag such as `3.2-AC4`; a script checks every tag exists in a spec | Low |
+| Free-form specs with numbered criteria | Tests carry a tag such as `3.2-AC4` (acceptance criterion 4 of spec section 3.2); a script checks every tag exists in a spec | Low |
 | BDD scenarios (Gherkin: Given, When, Then) | Each scenario runs as a test; a runner reports scenarios with no steps | Medium |
 | Contracts on functions | Pre- and post-conditions checked at runtime or by a verifier | Medium to high |
 | Formal verification | A prover shows the code meets its spec for all inputs | High |

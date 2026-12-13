@@ -44,23 +44,23 @@ People read layout before they read labels. These principles, from Gestalt psych
 - **Continuity.** The eye follows lines and arrows. Use them for order and flow, and keep them off labels.
 - **Contrast.** One emphasized element stands out; five do not. Highlight only what the point is about.
 
-## Colour carries meaning
+## Color carries meaning
 
-A reader will ask what each colour means, so give each one a meaning and keep it across the site:
+A reader will ask what each color means, so give each one a meaning and keep it across the site:
 
 | Style | Meaning |
 | --- | --- |
 | Accent fill and border | Where the harness acts, or the focus of the point |
 | Plain border, no fill | Context: everything else |
 | Dashed accent line | A threshold or boundary |
-| Grey arrow | Order, time or flow |
+| Gray arrow | Order, time or flow |
 | Red, with a label or a cross | A violation or a failing check |
 
-Never use colour alone. Pair it with position, a label or a line style, so the picture still works for colour-blind readers and in greyscale.
+Never use color alone. Pair it with position, a label or a line style, so the picture still works for color-blind readers and in grayscale.
 
 ## Dark and light mode
 
-The site defaults to dark mode and offers light. Use the theme's CSS variables, never fixed colours, so a diagram works in both:
+The site defaults to dark mode and offers light. Use the theme's CSS variables, never fixed colors, so a diagram works in both:
 
 | Use | Variable |
 | --- | --- |

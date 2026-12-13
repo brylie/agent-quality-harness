@@ -42,7 +42,7 @@ Differences that matter:
 - **Where hooks run.** Copilot's cloud agent supports only some of the events its CLI supports. Check the hooks reference for the surface you use.
 - **Shared formats.** Copilot also accepts hooks in Claude Code's format, with PascalCase event names such as `PreToolUse`, and reads the repository's `.claude/settings.json`.[^copilot-hooks] One hook file can then serve both agents. Test it with each.
 - **What happens when a hook fails.** In Copilot, a `preToolUse` command hook that crashes or exits with an error denies the call, but one that times out lets the call through.[^copilot-hooks] Other agents differ. Keep guards fast, and do not rely on a hook alone for anything that must not happen.
-- **Hooks are not a security boundary.** Codex's documentation calls tool hooks "a useful guardrail, not a complete enforcement boundary."[^codex-hooks] The same is true for every agent. The backstop is CI on protected files, plus required code-owner approval. Code owners alone only request a review, so require their approval through branch protection or a ruleset, and protect the code owners file itself.[^codeowners]
+- **Hooks are not a security boundary.** Codex's documentation calls tool hooks "a useful guardrail, not a complete enforcement boundary."[^codex-hooks] The same is true for every agent. The backstop is CI on protected files, plus required code-owner approval; see [protected files](concepts-agent-loop.md#reward-hacking) for how to set that up.
 
 ## One guard for every agent
 
@@ -59,5 +59,4 @@ The list and the policy live in one place. Adding an agent means adding one smal
 Skills follow the open `SKILL.md` format, and several agents read the same folders. Copilot, for example, reads skills from `.github/skills`, `.claude/skills` and `.agents/skills`. Check each agent's documentation for the folders it reads before choosing where to put a project's skills.
 
 [^codex-hooks]: OpenAI, [Hooks](https://developers.openai.com/codex/hooks), Codex documentation.
-[^codeowners]: GitHub, [About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners), GitHub documentation, checked December 2026.
 [^copilot-hooks]: GitHub, [Hooks reference](https://docs.github.com/en/copilot/reference/hooks-reference), GitHub Copilot documentation, checked December 2026.

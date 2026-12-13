@@ -3,7 +3,6 @@ title: "Control: steering toward the goal"
 description: Software development is a system of loops. Control theory names how such systems go wrong, and what keeps them on course.
 sidebar:
   label: Control
-  order: 3
 ---
 
 Cybernetics is the study of control through feedback. Norbert Wiener and his colleagues named it in the late 1940s, after the Greek word for the person who steers a ship, and his 1948 book made the name known.[^cybernetics] A helmsman does not plan every move of the rudder in advance. They watch where the ship is going, compare it with where it should go, and correct. Then they do it again.
@@ -62,7 +61,7 @@ A plan made up front and built without feedback is open-loop. So is asking an ag
 
 Agile methods close the loop, and so does the harness. They differ in their choices: how far ahead to plan, how often to measure, and who corrects. Control engineers have a name for one common pattern, *model predictive control*: plan over a horizon, act on the first step only, measure, then plan again. A prioritized backlog works the same way. The harness does not prescribe a method. It asks that the loops exist, and that they are fast enough.
 
-## Three ways control goes wrong
+## Four ways control goes wrong
 
 <svg viewBox="0 0 760 300" role="img" aria-label="A step response. After the target changes, the result first does not move (delay), then rises past the target (overshoot), swings back and forth, and settles below the target, leaving a gap that never closes (steady-state error)." style="width:100%;height:auto;font-family:inherit">
   <defs><marker id="aqh-sr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--sl-color-red)"/></marker></defs>
@@ -100,11 +99,13 @@ Clear feedback matters as much as fast feedback. "Failed" tells the agent it is 
 
 ## Present, past and trend
 
-The most common controller in industry reacts to three things. In plain words:
+The most common controller in industry, the PID controller, reacts to three things.[^pid] In plain words:
 
 - **The present: how wrong is it now?** A failing check sends the agent back to work. This does most of the steering, but alone it leaves a lasting gap.
-- **The past: how wrong has it been over time?** Errors that keep coming back add up. Turning repeated failures into new checks, and lessons into changed specs and templates, is what finally closes the gap. See [the life cycle](/concepts/life-cycle/#the-harness-learns-too).
+- **The past: how wrong has it been over time?** Errors that keep coming back add up. In software, the running totals are things like suppression counts, open waivers and repeated review comments. Acting on them closes the gap the present alone leaves.
 - **The trend: how fast is it getting worse?** Complexity that rises quickly is a warning before any limit is broken. This is the early warning for [drift](/concepts/drift/). Trends on noisy numbers jump around, so read them over weeks, not single changes.
+
+The analogy has a limit. A controller of this kind adjusts its output, but it never changes its own rules. Turning repeated failures into new checks, and lessons into changed specs and templates, goes one level up: it changes the controller itself. Chris Argyris and Donald Schön called this *double-loop learning*: the first loop corrects the action, the second questions the rules behind it.[^double-loop] See [the life cycle](/concepts/life-cycle/#the-harness-learns-too).
 
 ## Can we steer it? Can we see it?
 
@@ -149,10 +150,10 @@ Birgitta Böckeler sorts the controls around a coding agent along two lines.[^bo
 
 | | Computational | Inferential |
 | --- | --- | --- |
-| **Guides (before)** | Templates, generated code, protected files | Instruction files, skills, specs |
+| **Guides (before)** | Templates, generated code, protected files (which block a wrong action outright) | Instruction files, skills, specs |
 | **Sensors (after)** | Tests, linters, type checks, policies | AI review, a model acting as judge |
 
-This harness leans on the left column, because those controls give the same answer every time and cannot be talked around. A study of 2,853 repositories found that context files were the most common way to configure coding agents, and often the only one.[^galster] That is a guide with no sensor: a loop left open.
+This harness leans on the left column, because those controls give the same answer every time and cannot be talked around. A study of 2,853 repositories found that context files were the most common way to configure coding agents, and often the only one.[^galster] Inside the agent's own loop, that is a guide with no sensor. The project may still have tests and CI, but the agent gets no check while it works.
 
 ## Robust and adaptive
 
@@ -160,7 +161,7 @@ A *robust* controller works even when the system is not quite what it expected. 
 
 An *adaptive* controller tunes itself from experience. The harness adapts when the team adds checks after real failures and removes checks that only make noise.
 
-More control is not always better. One study ran the same models through different agent harnesses: the harness changed the cost a lot more than the success rate, and extra machinery often added cost without helping.[^harness-tax] Controls also age. A rule written to work around one model's habit may be dead weight after the next upgrade. Review the harness when models change, and remove what no longer earns its place.
+More control is not always better. One study ran the same models through different coding-agent harnesses, such as Claude Code and Codex: the harness changed the cost a lot more than the success rate. Most of the extra cost came from long system prompts, tool definitions and context sent with every call.[^harness-tax] That study measured the agent's own harness, not quality checks, but the lesson carries over to long instruction files and heavy skills: every addition has a running cost. Controls also age. A rule written to work around one model's habit may be dead weight after the next upgrade. Review the harness when models change, and remove what no longer earns its place.
 
 ## Steering both ways
 
@@ -173,7 +174,9 @@ Control runs in both directions. The harness steers the agent, and the team stee
 [^cybernetics]: Norbert Wiener, [Cybernetics: Or Control and Communication in the Animal and the Machine](https://www.penguinrandomhouse.com/books/663353/cybernetics-or-control-and-communication-in-the-animal-and-the-machine-reissue-of-the-1961-second-edition-by-norbert-wiener-foreword-by-doug-hill-and-sanjoy-mitter/), 1948; reissued by MIT Press. His introduction explains the name. Summary: Wikipedia, [Cybernetics](https://en.wikipedia.org/wiki/Cybernetics).
 
 [^review-mandate]: Hao He, Shyam Agarwal, Yegor Denisov-Blanch, Pavel Azaletskiy, Sanmi Koyejo and Bogdan Vasilescu, [AI Writes Faster Than Humans Can Review: A Longitudinal Study of an Enterprise 2x Mandate](https://arxiv.org/abs/2607.01904), 2026.
-[^bockeler]: Birgitta Böckeler, [Harness Engineering](https://martinfowler.com/articles/harness-engineering.html), martinfowler.com, 2026.
+[^bockeler]: Birgitta Böckeler, [Harness engineering for coding agent users](https://martinfowler.com/articles/harness-engineering.html), martinfowler.com, April 2026.
 [^galster]: Matthias Galster and others, [Harness Engineering for Agentic AI Coding Tools: An Exploratory Study](https://arxiv.org/abs/2602.14690), 2026.
 [^harness-tax]: Melissa Z. Pan and others, [HarnessTax: How Much Does the Harness Matter for Coding Agents?](https://arxiv.org/abs/2612.05657), 2026.
 [^ashby]: W. Ross Ashby, *An Introduction to Cybernetics*, Chapman and Hall, 1956. Summary: Wikipedia, [Variety (cybernetics)](https://en.wikipedia.org/wiki/Variety_(cybernetics)).
+[^double-loop]: Chris Argyris and Donald Schön, *Organizational Learning: A Theory of Action Perspective*, Addison-Wesley, 1978. Summary: Wikipedia, [Double-loop learning](https://en.wikipedia.org/wiki/Double-loop_learning).
+[^pid]: Wikipedia, [Proportional–integral–derivative controller](https://en.wikipedia.org/wiki/Proportional%E2%80%93integral%E2%80%93derivative_controller).

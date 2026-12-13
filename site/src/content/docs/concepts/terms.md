@@ -1,8 +1,6 @@
 ---
 title: Terms
 description: The words this site uses, and how they relate to common industry terms.
-sidebar:
-  order: 0
 skills: [assess-quality-harness]
 ---
 
@@ -17,6 +15,8 @@ Naming is hard, and several of these words have other meanings elsewhere. This p
 | **Life cycle** | The loops that software moves through: the project, each change, and the agent's own turns. See [the life cycle](/concepts/life-cycle/). |
 | **Gate** | A checkpoint in the life cycle where checks run and must pass before work moves on. |
 | **Check** | One deterministic rule with a pass or fail result, such as a lint rule, a policy or a test. |
+
+On this site, "the harness" alone means the quality harness.
 
 ## The gates
 

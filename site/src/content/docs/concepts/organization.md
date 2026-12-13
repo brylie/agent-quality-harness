@@ -1,11 +1,9 @@
 ---
 title: The organization is a loop too
 description: When code gets cheap, the slowest part of delivery is often process, not code. The same ideas that steer agents can steer release and governance.
-sidebar:
-  order: 7
 ---
 
-Code has rarely been the constraint in software delivery. It was simply the part everyone could see. When agents make code cheap, the narrow point shows up wherever work waits longest. In many organizations that is quality assurance, security review or release approval.
+Code has rarely been the only constraint in software delivery. It was simply the part everyone could see. When agents make code cheap, the narrow point shows up wherever work waits longest. In many organizations that is quality assurance, security review or release approval.
 
 Many teams know the shape. They plan in sprints and work in small steps, inside an organization that releases a few times a year through slow approval processes. Forrester's Dave West called this *water-scrum-fall*: agile in the middle, waterfall at both ends.[^water-scrum-fall] Agents speed up the middle. The ends stay as slow as before, and the queues in front of them grow. See [constraints and flow](/concepts/constraints/).
 
@@ -71,7 +69,7 @@ This is not about blaming people. The questions are about the system the team ru
 
 ## Making it visible
 
-Most of this is invisible from inside one team. A team sees its own sprint, not the months its work waits for release. Three practices help:
+Most of this is invisible from inside one team. A team sees its own sprint, not the months its work waits for release. Four practices help:
 
 - **Map where work waits.** Follow one change from idea to users, and write down how long it was worked on and how long it waited at each step. The waiting usually dwarfs the working.
 - **Measure the whole flow.** Time from idea to users, and how much is waiting at each step, says more than any team's own speed. See [queues and batch size](/concepts/queues/).

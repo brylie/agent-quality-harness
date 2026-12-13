@@ -1,11 +1,9 @@
 ---
 title: Constraints and flow
 description: A system moves only as fast as its narrowest point. Find it, protect its time, and expect it to move.
-sidebar:
-  order: 5
 ---
 
-Picture a chain. Pull on it, and it breaks at its weakest link. Making any other link stronger changes nothing. Eliyahu Goldratt built a way of managing on this idea, the *theory of constraints*.[^the-goal] Every system has one constraint that limits what the whole system can deliver. Improve the constraint and the whole system improves. Improve anything else and you mostly create piles of waiting work.
+Picture a chain. Pull on it, and it breaks at its weakest link. Making any other link stronger changes nothing. Eliyahu Goldratt built a way of managing on this idea, the *theory of constraints*.[^the-goal] At any time, one constraint limits what the whole system can deliver most. It moves as you fix it, and in complex systems several can interact; see [where the control view stops](/concepts/limits/). Improve the constraint and the whole system improves. Improve anything else and you mostly create piles of waiting work.
 
 This page uses that idea to explain where agentic development gets stuck, and what to do about it.
 

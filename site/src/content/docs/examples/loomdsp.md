@@ -6,7 +6,7 @@ sidebar:
 skills: [assess-quality-harness]
 ---
 
-[LoomDSP](https://github.com/brylie/LoomDSP) is an open-source modular audio environment in Rust. It was the first project assessed with this harness. It shows the most common result of an assessment: the project already had most of the checks, and the useful work was finding the few gaps.
+[LoomDSP](https://github.com/brylie/LoomDSP) is an open-source modular audio environment in Rust. It was the first project assessed with this harness. It shows a result we expect to be common: the project already had most of the checks, and the useful work was finding the few gaps.
 
 This is a snapshot from December 2026. The project has moved on since.
 
@@ -43,5 +43,5 @@ This is a snapshot from December 2026. The project has moved on since.
 ## What the example teaches
 
 - **Inventory first.** A template applied blindly would have duplicated many existing checks.
-- **Gaps cluster in the agent loop.** Projects that grew their checks for people often have none that run while an agent works.
+- **Gaps cluster in the agent loop.** In this assessment, and we expect in many others, projects that grew their checks for people often have none that run while an agent works.
 - **Rules drift between modules.** A good rule in one crate often never reaches the others.

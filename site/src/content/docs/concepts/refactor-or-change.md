@@ -1,8 +1,6 @@
 ---
 title: Refactor or change behavior, not both
 description: Keep changes that restructure code apart from changes that alter what it does, so the tests can prove each one.
-sidebar:
-  order: 15
 skills: [assess-quality-harness]
 ---
 
@@ -20,7 +18,7 @@ The tests prove different things in each case.
 | Behavior change | Changes | Change or grow | The new or changed tests describe the new behavior, and they pass |
 | Both at once | Changes | Change | Nothing clearly. A changed test could be the new behavior, or a hidden break |
 
-A mixed change is also harder to review. The reviewer cannot tell which lines are meant to change behavior, so every line needs a close look. Small changes with one purpose keep review fast, and review is now the slowest step. See [the life cycle](/concepts/life-cycle/#the-bottleneck-has-moved).
+A mixed change is also harder to review. The reviewer cannot tell which lines are meant to change behavior, so every line needs a close look. Small changes with one purpose keep review fast, and review is often the slowest step. See [constraints and flow](/concepts/constraints/).
 
 ## How to check it
 
@@ -33,7 +31,7 @@ First, each change needs a label that says which kind it is. Use a commit type s
 | Outputs stay the same | Compare stored outputs, such as snapshots or rendered results, before and after | Good for systems with clear outputs, such as renderers or audio. Needs stored references |
 | Behavior changes come with tests | A feature or fix must add or change at least one test | Catches untested changes. The test can still be weak; see [test coverage](/concepts/coverage/) |
 
-These checks run at the commit gate and in CI, where the label is known. See [the agent loop](/concepts/agent-loop/).
+These checks run at the commit gate and in CI, where the label is known. See [the gates](/concepts/terms/#the-gates).
 
 ## Telling the agent
 
