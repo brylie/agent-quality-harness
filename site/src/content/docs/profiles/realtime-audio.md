@@ -43,7 +43,7 @@ Modules that need memory, such as delay lines, get it when the patch loads, outs
 
 A panic in the audio thread stops the sound. `buffer[i]` can panic; `.get(i)` and iterators cannot. That is why `indexing_slicing` belongs on the deny list for audio code, though it is too strict for ordinary code.
 
-Control-thread code in the same crate, such as loading and validation, may use `unwrap` legitimately. A ratchet on the count per file is often better than a blanket deny.
+Control-thread code in the same crate, such as loading and validation, may use `unwrap` legitimately. A [ratchet](/concepts/ratchets-and-waivers/) on the count per file is often better than a blanket deny.
 
 ## Thread boundary
 
@@ -76,7 +76,7 @@ At 64 samples and 48 kHz, each block has about 1.33 ms for the whole graph. Timi
 
 ## Complexity in DSP code
 
-Dense math is not the same as complex logic. A filter coefficient function can be long and flat. Rely on cognitive complexity and the ratchet more than on line counts, and expect a few legitimate waivers.
+Dense math is not the same as complex logic. A filter coefficient function can be long and flat. Rely on [cognitive complexity](/concepts/terms/#cognitive-complexity) and the ratchet more than on line counts, and expect a few legitimate [waivers](/concepts/terms/#waiver).
 
 ## Decisions to record
 

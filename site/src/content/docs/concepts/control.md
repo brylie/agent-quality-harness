@@ -51,7 +51,7 @@ Control theory is the engineering side of the same idea. It asks how to drive a 
 | Compare | Policies decide pass or fail |
 | Feedback | The failure message: what is wrong, why, and how to fix it |
 
-Feedback is one part of the loop, not the whole of it. This is also why the [architecture](/concepts/architecture/) separates collectors from policies: measuring and comparing are different jobs.
+Feedback is one part of the loop, not the whole of it. This is also why the [architecture](/concepts/architecture/) separates [collectors](/concepts/terms/#collector) from [policies](/concepts/terms/#policy): measuring and comparing are different jobs.
 
 ## Open and closed loops
 
@@ -102,7 +102,7 @@ Clear feedback matters as much as fast feedback. "Failed" tells the agent it is 
 The most common controller in industry, the PID controller, reacts to three things.[^pid] In plain words:
 
 - **The present: how wrong is it now?** A failing check sends the agent back to work. This does most of the steering, but alone it leaves a lasting gap.
-- **The past: how wrong has it been over time?** Errors that keep coming back add up. In software, the running totals are things like suppression counts, open waivers and repeated review comments. Acting on them closes the gap the present alone leaves.
+- **The past: how wrong has it been over time?** Errors that keep coming back add up. In software, the running totals are things like [suppression](/concepts/suppressions/) counts, open [waivers](/concepts/terms/#waiver) and repeated review comments. Acting on them closes the gap the present alone leaves.
 - **The trend: how fast is it getting worse?** Complexity that rises quickly is a warning before any limit is broken. This is the early warning for [drift](/concepts/drift/). Trends on noisy numbers jump around, so read them over weeks, not single changes.
 
 The analogy has a limit. A controller of this kind adjusts its output, but it never changes its own rules. Turning repeated failures into new checks, and lessons into changed specs and templates, goes one level up: it changes the controller itself. Chris Argyris and Donald Schön called this *double-loop learning*: the first loop corrects the action, the second questions the rules behind it.[^double-loop] See [the life cycle](/concepts/life-cycle/#the-harness-learns-too).
@@ -122,7 +122,7 @@ Two questions decide whether a system can be controlled at all.
 
 "Tools enforce, prose explains" is a statement about choosing inputs that actually move the system. See [principles](/concepts/principles/).
 
-**Observability: can we tell what state the system is in from what we can measure?** Code that nobody understands is a part of the system nobody can see into. That is what intellectual debt is: a loss of observability. Spec traceability, trends, suppression reports and recorded decisions all make the state visible. On the product side, so do usage data and talking to users.
+**Observability: can we tell what state the system is in from what we can measure?** Code that nobody understands is a part of the system nobody can see into. That is what [intellectual debt](/concepts/terms/#intellectual-debt) is: a loss of observability. Spec traceability, trends, suppression reports and recorded decisions all make the state visible. On the product side, so do usage data and talking to users.
 
 A harness can only steer what its checks can see. W. Ross Ashby, another founder of cybernetics, put it as the law of requisite variety:[^ashby] a controller can only handle as many kinds of problem as it can tell apart. Agent output varies in more ways than any set of checks can see. Does the design fit? Was the feature worth building? Those are left to people. This is not a gap to close with more and more checks. It is the reason people stay in the loop.
 
@@ -136,7 +136,7 @@ Software has the same shape: the agent's loop turns in seconds, a change in hour
 
 Every input has a limit. When a controller keeps pushing against a limit, error builds up behind it and is released all at once later, as a large overshoot. Engineers call this *windup*.
 
-Review is often the limit in agentic development.[^review-mandate] When agents keep producing while review is full, unreviewed work piles up and lands at once, and it gets a hurried review. The remedy is the one engineers use: stop adding input while the limit is reached. In practice, that is a limit on work in progress; see [queues](/concepts/queues/#what-to-measure-and-what-to-limit) for how to set one.
+Review is often the limit in agentic development.[^review-mandate] When agents keep producing while review is full, unreviewed work piles up and lands at once, and it gets a hurried review. The remedy is the one engineers use: stop adding input while the limit is reached. In practice, that is a limit on [work in progress](/concepts/terms/#work-in-progress); see [queues](/concepts/queues/#what-to-measure-and-what-to-limit) for how to set one.
 
 ## Acting before the error
 

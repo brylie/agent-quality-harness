@@ -4,6 +4,7 @@ import starlight from '@astrojs/starlight';
 import starlightLlmsTxt from 'starlight-llms-txt';
 import { unified } from '@astrojs/markdown-remark';
 import { readFileSync } from 'node:fs';
+import { termTooltips } from './src/plugins/term-tooltips.mjs';
 
 // The site address lives in one place: `homepage` in the root package.json.
 // The bundling script reads it too. With a custom domain, the base is "/".
@@ -34,7 +35,9 @@ export default defineConfig({
   base,
   markdown: {
     processor: unified({
-      rehypePlugins: [prefixBase],
+      // Term tooltips read the same data as the Terms table. They run before
+      // prefixBase, while links still start at the site root.
+      rehypePlugins: [termTooltips({ terms: JSON.parse(readFileSync(new URL('./src/data/terms.json', import.meta.url), 'utf8')) }), prefixBase],
       // Footnotes hold each page's sources; see /contributing/writing-docs/.
       remarkRehype: { footnoteLabel: 'Sources', footnoteBackLabel: (i) => `Back to reference ${i + 1}` },
     }),
@@ -56,6 +59,21 @@ export default defineConfig({
       },
       lastUpdated: true,
       customCss: ['./src/styles/custom.css'],
+      // Escape closes an open term tooltip without moving focus, as WCAG
+      // 1.4.13 asks; hover or focus shows it again. See custom.css.
+      head: [
+        {
+          tag: 'script',
+          content: `document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') document.querySelectorAll('.term-ref').forEach((r) => r.classList.add('term-dismissed'));
+});
+document.addEventListener('focusin', (e) => e.target.closest?.('.term-ref')?.classList.remove('term-dismissed'));
+document.addEventListener('mouseover', (e) => {
+  const r = e.target.closest?.('.term-ref');
+  if (r && !r.contains(e.relatedTarget)) r.classList.remove('term-dismissed');
+});`,
+        },
+      ],
       // Dark by default; the theme menu still offers Light and Auto.
       components: {
         ThemeProvider: './src/components/ThemeProvider.astro',

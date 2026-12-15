@@ -165,7 +165,7 @@ Run `mise run baseline:tighten` once to record today's numbers, and commit `.rat
 }
 ```
 
-The `deny` rules are the tool gate: the agent cannot edit the rules, the tasks, the baseline or the hooks.[^claude-permissions] A leading `/` anchors a path at the project root. The two hooks are the edit and stop gates.
+The `deny` rules are the tool gate: the agent cannot edit the rules, the tasks, the [baseline](/concepts/terms/#baseline) or the [hooks](/concepts/terms/#hook).[^claude-permissions] A leading `/` anchors a path at the project root. The two hooks are the edit and stop gates.
 
 ```bash title="scripts/hook-check"
 #!/usr/bin/env bash

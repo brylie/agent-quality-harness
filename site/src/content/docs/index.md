@@ -58,15 +58,15 @@ Coding agents started by completing single lines. Then we asked them questions. 
 Somewhere along this path, reading every line stops being possible. Then problems grow unnoticed:
 
 - **Complexity and over-engineering.** Agents loop on problems nobody asked about, or that may never happen, and leave convoluted solutions behind.
-- **Drift.** Architecture moves in strange directions. Even specs drift, because agents will happily specify around problems they invented.
+- **[Drift](/concepts/drift/).** Architecture moves in strange directions. Even specs drift, because agents will happily specify around problems they invented.
 - **Lost reasons.** The reasons behind the code are never written down. See [why a harness](/start/why/).
 
 ## What the harness gives you
 
 - **Checks at every gate.** Set up the same checks to run when the agent edits a file, when it says it is done, on commit and in CI. Problems are caught when they are cheapest to fix.
 - **Failures the agent can fix.** Every check says what is wrong, why it matters and how to fix it, so the agent corrects its own work before you see it.
-- **Rules that are hard to bend.** Silencing a check, gaming coverage or editing the rules to get a pass is blocked or flagged, and CI checks again.
-- **Adoption without a rewrite.** Ratchets stop things getting worse without blocking on old code. Add one rule at a time.
+- **Rules that are hard to bend.** Silencing a check, [gaming](/concepts/gaming/) coverage or editing the rules to get a pass is blocked or flagged, and CI checks again.
+- **Adoption without a rewrite.** [Ratchets](/concepts/ratchets-and-waivers/) stop things getting worse without blocking on old code. Add one rule at a time.
 - **Review at the level of intent.** With tests linked to specs, you review what the change should do and let machines confirm that it does.
 
 None of this is new engineering. Specs, modular design, readable code and automated checks are old practices. The harness applies them to the new situation, and makes them checkable by machines.
@@ -81,7 +81,7 @@ npx skills add brylie/agent-quality-harness
 
 Then ask your coding agent to **assess this repository's quality harness**. It lists the checks your project already enforces, compares them with the [policy catalog](/catalog/overview/), and proposes up to five next steps. It changes nothing until you agree.
 
-The skill assesses and proposes. The checks, hooks and protected files themselves live in your project, set up step by step with your agent. The [first steps](/start/first-steps/) page shows the order.
+The skill assesses and proposes. The checks, [hooks](/concepts/terms/#hook) and [protected files](/concepts/terms/#protected-file) themselves live in your project, set up step by step with your agent. The [first steps](/start/first-steps/) page shows the order.
 
 It works with Claude Code, OpenAI Codex, GitHub Copilot, Google Antigravity and other agents that read skills. See [coding agents](/tools/coding-agents/).
 

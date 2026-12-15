@@ -64,7 +64,7 @@ A hotspot is not a mistake in the current change, so it should not fail a commit
 - **Refactor where change is frequent.** Design work pays back most in code that keeps changing. See [tactical and strategic work](concepts-tactical-and-strategic.md).
 - **Split shared files.** A central registry that every change edits can often become one entry per file, so parallel work stops colliding.
 - **Order the work.** When several agents need the same file, run those tasks one after another instead of in parallel. A short queue costs less than repeated conflicts.
-- **Add checks where the risk is.** A critical hotspot can earn a stricter complexity limit, more tests, or mutation testing, while the rest of the code stays lighter.
+- **Add checks where the risk is.** A critical hotspot can earn a stricter complexity limit, more tests, or [mutation testing](concepts-terms.md#mutation-testing), while the rest of the code stays lighter.
 - **Give it an owner.** A file with no owner drifts. Someone who cares about its design reviews changes to it.
 
 Hotspots are also where [drift](concepts-drift.md) gathers first, so watch the trend: a file that climbs the list month after month needs attention before it reaches the top.

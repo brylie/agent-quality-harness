@@ -30,12 +30,12 @@ So treat coverage as a floor that catches untested code, and use other checks to
 ## Where to set the bar
 
 - **On changed lines, not the whole project.** A high bar on new code is fair to everyone. A high bar on the whole project blocks work on old code until someone writes tests for unrelated files.
-- **As a ratchet, not a fixed number.** The project total may not drop. That works whatever the starting point.
+- **As a [ratchet](/concepts/ratchets-and-waivers/), not a fixed number.** The project total may not drop. That works whatever the starting point.
 - **Higher where mistakes cost more.** Money, security and data handling deserve more than formatting helpers.
 
 ## Meaningful coverage
 
-Mutation testing is the closest thing to a measure of meaningful coverage. The tool makes small changes to the code, such as flipping a comparison, and checks whether any test fails. A surviving change shows a line that runs in tests but is not really checked.
+[Mutation testing](/concepts/terms/#mutation-testing) is the closest thing to a measure of meaningful coverage. The tool makes small changes to the code, such as flipping a comparison, and checks whether any test fails. A surviving change usually shows a line that runs in tests but is not really checked. Not always: some changes make no difference for any valid input, so no test could catch them. Tools call these *equivalent mutants*; mark them as reviewed instead of writing tests for them.
 
 It is slow, so run it on changed code in pull requests, and on the whole project nightly or weekly. Start with the modules where a bug would hurt most.
 

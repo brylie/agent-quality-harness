@@ -54,7 +54,7 @@ Each layer may depend on the layers below it, never above. Core knows nothing ab
 
 ## The harness is a boundary too
 
-Protected files are a boundary between the agent and the rules that judge it. Without it, every other boundary is only as strong as the agent's restraint: a failing check can be "fixed" by loosening the check. See [the agent loop](/concepts/agent-loop/) for how the tool gate enforces it, and [suppressions](/concepts/suppressions/) for the quieter ways rules get loosened.
+[Protected files](/concepts/terms/#protected-file) are a boundary between the agent and the rules that judge it. Without it, every other boundary is only as strong as the agent's restraint: a failing check can be "fixed" by loosening the check. See [the agent loop](/concepts/agent-loop/) for how the tool gate enforces it, and [suppressions](/concepts/suppressions/) for the quieter ways rules get loosened.
 
 ## Making boundaries checkable
 

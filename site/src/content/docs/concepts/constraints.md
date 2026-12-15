@@ -80,7 +80,7 @@ Widening the constraint has a lever that is easy to miss. Not every change needs
 
 The table leaves out audits. The random checks described below use the same reviewers' time, so reserve part of their capacity for them. The numbers grow fast at the top, for the same reason queues do: the last few percent matter most. Jon Nen, who runs coding agents in loops at the startup Pyn, reports that his team roughly doubled its daily merges this way while the number of changes people reviewed went down.[^nen] The gain came from trusting more changes to the checks, not from reviewing faster.
 
-This only works with rules about which changes may merge alone. They are a policy like any other, so they belong in code, reviewed like code:
+This only works with rules about which changes may merge alone. They are a [policy](/concepts/terms/#policy) like any other, so they belong in code, reviewed like code:
 
 - **Always a person:** architecture, security, public interfaces, new dependencies, and the harness itself.
 - **May merge on green:** changes in a class the team has learned to trust, such as dependency patch updates, documentation fixes, or tests added without code changes. Start with almost nothing here, and widen it as the record earns trust.
@@ -116,7 +116,7 @@ The harness is made of policies, so it can become the constraint itself. A slow 
 
 ## Three more lessons
 
-**The best for one part is not the best for the whole.** An agent that solves its own task as fast as possible may damage the design everyone depends on. Each local choice can look right and still add up to [drift](/concepts/drift/). Boundaries and ratchets make the whole system's needs visible to each part.
+**The best for one part is not the best for the whole.** An agent that solves its own task as fast as possible may damage the design everyone depends on. Each local choice can look right and still add up to [drift](/concepts/drift/). [Boundaries](/concepts/boundaries/) and [ratchets](/concepts/ratchets-and-waivers/) make the whole system's needs visible to each part.
 
 **Solutions wear out.** A solution that worked last year decays unless someone maintains it. Code drifts, checks go stale, and the conditions that made a rule right change. Review the harness itself from time to time, as you would any other part of the system.
 

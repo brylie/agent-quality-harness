@@ -36,7 +36,7 @@ Most teams start at the top and move down only for the code where mistakes are e
 The check has two parts, because each catches what the other cannot:
 
 1. **An ast-grep rule** confirms every test has a tag in the right format.
-2. **A collector script** reads the spec files and confirms each tag points to a real criterion. An agent can invent `AC9` to pass the first check; only the second catches it. The same script lists criteria with no tests.
+2. **A [collector](concepts-terms.md#collector) script** reads the spec files and confirms each tag points to a real criterion. An agent can invent `AC9` to pass the first check; only the second catches it. The same script lists criteria with no tests.
 
 ## Contracts and verification
 
@@ -44,7 +44,7 @@ Some tools let you state the spec next to the code, which keeps it in the same f
 
 - **Rust**: `#[requires]` and `#[ensures]` attributes (Prusti, Creusot), and Kani proof harnesses that sit beside normal tests.
 - **Python**: the `deal` library adds contracts as decorators; CrossHair checks them by symbolic execution.
-- **TypeScript**: runtime schema validation at module boundaries (Zod and similar) is the common practical step.
+- **TypeScript**: runtime schema validation at module [boundaries](concepts-boundaries.md) (Zod and similar) is the common practical step.
 
 These are worth it on a few functions where a mistake is costly. They are not yet practical everywhere.
 
@@ -53,7 +53,7 @@ These are worth it on a few functions where a mistake is costly. They are not ye
 When the same model writes code and tests, the tests can encode the same mistake. Two techniques check from outside:
 
 - **Property-based tests** (proptest, fast-check, Hypothesis): describe rules that must always hold, and let the tool search for counterexamples.
-- **Mutation testing** (cargo-mutants, Stryker, mutmut): the tool changes the code slightly and checks whether any test notices.
+- **[Mutation testing](concepts-terms.md#mutation-testing)** (cargo-mutants, Stryker, mutmut): the tool changes the code slightly and checks whether any test notices.
 
 Neither can catch a spec that is wrong. Only a person reviewing the spec can.
 

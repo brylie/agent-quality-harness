@@ -25,11 +25,11 @@ This is a snapshot from December 2026. The project has moved on since.
 
 ## Gaps found, in priority order
 
-1. **No agent-loop hooks or protected files.** Nothing ran after an edit or when the agent stopped, and agents could edit the lint and policy files.
+1. **No agent-loop [hooks](concepts-terms.md#hook) or [protected files](concepts-terms.md#protected-file).** Nothing ran after an edit or when the agent stopped, and agents could edit the lint and [policy](concepts-terms.md#policy) files.
 2. **Safety bans covered one crate.** The DSP crate banned `unwrap`, `panic`, locks and I/O; the engine crates did not.
 3. **A rule was half tested.** The real-time rule banned locks and I/O, but tests checked only allocation.
-4. **Metrics were measured but not enforced.** Complexity was computed for reports, with no ratchet.
-5. **No check on suppressions.** Nothing required a reason for an `#[allow]`, or counted them.
+4. **Metrics were measured but not enforced.** Complexity was computed for reports, with no [ratchet](concepts-ratchets-and-waivers.md).
+5. **No check on [suppressions](concepts-suppressions.md).** Nothing required a reason for an `#[allow]`, or counted them.
 
 ## Decisions, as recorded
 
@@ -43,4 +43,4 @@ This is a snapshot from December 2026. The project has moved on since.
 
 - **Inventory first.** A template applied blindly would have duplicated many existing checks.
 - **Gaps cluster in the agent loop.** In this assessment, and we expect in many others, projects that grew their checks for people often have none that run while an agent works.
-- **Rules drift between modules.** A good rule in one crate often never reaches the others.
+- **Rules [drift](concepts-drift.md) between modules.** A good rule in one crate often never reaches the others.

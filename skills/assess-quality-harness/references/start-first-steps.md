@@ -13,12 +13,12 @@ Take stock of what the project already has. Most projects already run a formatte
 
 ## A minimal first version
 
-1. **Your existing linters, with complexity limits turned on.** Most linters have cognitive complexity or function length rules that are off by default. See [complexity](concepts-complexity.md) for what each metric measures.
+1. **Your existing linters, with complexity limits turned on.** Most linters have [cognitive complexity](concepts-terms.md#cognitive-complexity) or function length rules that are off by default. See [complexity](concepts-complexity.md) for what each metric measures.
 2. **Explained suppressions.** Turn on the lint rules that require every suppression to name a rule, give a reason and still be needed. Suppressions stay allowed, but never silent. Without this, every other rule can be switched off quietly. See [suppressions](concepts-suppressions.md).
 3. **One boundary check** for the most important layer rule in the project, such as "core never imports UI". See [boundaries](concepts-boundaries.md).
 4. **A ratchet** for file size and complexity, so existing code is not blocked but new code cannot make it worse. See [ratchets and waivers](concepts-ratchets-and-waivers.md).
-5. **Agent hooks**: a fast check after each edit, and the full check when the agent says it is done. See [the agent loop](concepts-agent-loop.md) for what hooks are and how they work.
-6. **Protected files**: agents cannot edit the rules, policies, baselines or lint configs. This is a [boundary](concepts-boundaries.md#the-harness-is-a-boundary-too) around the harness itself.
+5. **Agent [hooks](concepts-terms.md#hook)**: a fast check after each edit, and the full check when the agent says it is done. See [the agent loop](concepts-agent-loop.md) for what hooks are and how they work.
+6. **[Protected files](concepts-terms.md#protected-file)**: agents cannot edit the rules, [policies](concepts-terms.md#policy), [baselines](concepts-terms.md#baseline) or lint configs. This is a [boundary](concepts-boundaries.md#the-harness-is-a-boundary-too) around the harness itself.
 
 ## Order matters
 

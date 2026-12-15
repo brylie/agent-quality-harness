@@ -21,7 +21,7 @@ The baseline is the line. A measurement on or below it passes. A measurement abo
 
 ## Ratchets
 
-1. Measure today's numbers: complexity per function, lines per file, suppressions per file, and so on.
+1. Measure today's numbers: complexity per function, lines per file, [suppressions](concepts-suppressions.md) per file, and so on.
 2. Commit them as a baseline file.
 3. Fail when new or changed code makes a number worse than its baseline.
 4. When code gets better, lower the baseline. It never goes back up without a waiver.

@@ -6,8 +6,8 @@
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
-    "bundle": "node scripts/bundle-skills.mjs",
-    "bundle:check": "node scripts/bundle-skills.mjs --check",
+    "bundle": "node scripts/terms.mjs && node scripts/bundle-skills.mjs",
+    "bundle:check": "node scripts/terms.mjs --check && node scripts/bundle-skills.mjs --check",
     "test": "node --test scripts/*.test.mjs",
     "screenshot": "node scripts/screenshot-page.mjs",
     "site:dev": "npm --prefix site run dev",

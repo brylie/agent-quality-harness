@@ -5,7 +5,7 @@
 
 Running the same checks from Claude Code, OpenAI Codex, GitHub Copilot and Google Antigravity.
 
-The checks on this site work with any coding agent. Keep them in your task runner, such as `mise run check`, and give each agent a small hook file that calls the same tasks. Then a team can use several agents, and switch between them, without changing its rules.
+The checks on this site work with any coding agent. Keep them in your task runner, such as `mise run check`, and give each agent a small [hook](concepts-terms.md#hook) file that calls the same tasks. Then a team can use several agents, and switch between them, without changing its rules.
 
 ## Words used here
 
@@ -42,13 +42,13 @@ Differences that matter:
 - **Where hooks run.** Copilot's cloud agent supports only some of the events its CLI supports. Check the hooks reference for the surface you use.
 - **Shared formats.** Copilot also accepts hooks in Claude Code's format, with PascalCase event names such as `PreToolUse`, and reads the repository's `.claude/settings.json`.[^copilot-hooks] One hook file can then serve both agents. Test it with each.
 - **What happens when a hook fails.** In Copilot, a `preToolUse` command hook that crashes or exits with an error denies the call, but one that times out lets the call through.[^copilot-hooks] Other agents differ. Keep guards fast, and do not rely on a hook alone for anything that must not happen.
-- **Hooks are not a security boundary.** Codex's documentation calls tool hooks "a useful guardrail, not a complete enforcement boundary."[^codex-hooks] The same is true for every agent. The backstop is CI on protected files, plus required code-owner approval; see [protected files](concepts-agent-loop.md#reward-hacking) for how to set that up.
+- **Hooks are not a security boundary.** Codex's documentation calls tool hooks "a useful guardrail, not a complete enforcement boundary."[^codex-hooks] The same is true for every agent. The backstop is CI on [protected files](concepts-terms.md#protected-file), plus required code-owner approval; see [protected files](concepts-agent-loop.md#reward-hacking) for how to set that up.
 
 ## One guard for every agent
 
 Protected files are where agents differ most. Claude Code also has permission rules in its settings, but every agent above can block a tool call from a `PreToolUse` hook. So the portable approach is one script that every agent's hook calls:
 
-1. A shared script, such as `scripts/guard`, holds the list of protected files: lint configs, policies, baselines and waivers. Given a path, it says whether the path is protected, and why.
+1. A shared script, such as `scripts/guard`, holds the list of protected files: lint configs, [policies](concepts-terms.md#policy), [baselines](concepts-terms.md#baseline) and [waivers](concepts-terms.md#waiver). Given a path, it says whether the path is protected, and why.
 2. A small adapter per agent reads that agent's tool call from standard input, finds the target path, and asks the shared script. Agents describe tool calls differently: Claude Code sends the arguments as `tool_input`, Copilot as `toolArgs`. Copilot's reference does not fix the type of `toolArgs`, so accept either a JSON object or a JSON string.[^copilot-hooks] A shell call has no path field, only the command text. Check each agent's hooks reference for where it puts that text. The adapter denies a command that names a protected path, and lets other commands through, because it cannot tell what a script will touch. Resolve paths before comparing them, so a symbolic link or a `../` cannot reach a protected file under another name. And expect workarounds: an agent blocked from one command may try the same thing through `python -c` or `node -e`.
 3. The adapter denies the call in that agent's own response format, with a message that says why and what to do instead.
 
