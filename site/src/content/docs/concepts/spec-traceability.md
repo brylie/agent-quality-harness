@@ -58,11 +58,11 @@ Neither can catch a spec that is wrong. Only a person reviewing the spec can.
 
 ## A cold read
 
-A change can pass every check and still not do what its description says. One way to test that: give a model only the diff, without the title, description or spec, and ask it what the change does. Then let a second model compare that answer with what the change claims to do. A large gap means the change is unclear, does something extra, or misses its purpose.
+A change can pass every check and still not do what its description says. One way to test that: give a model the diff and the codebase, but not the title, description or spec, and ask it what the change does. Then let a second model compare that answer with what the change claims to do. A large gap is a signal to look closer. The change may be unclear, do something extra, or miss its purpose; or the model may have misread it.
 
 Jon Nen's team uses this to grade every change, and lets only well-graded changes merge without a person. They report that poorly graded changes fell from a third to under a tenth in two months, while changes also became much smaller.[^nen] Small changes are easier to read cold, which is one more reason to keep them small.
 
-A cold read is an [advisory review](/concepts/terms/): it can decide whether a change needs a person, but it should not be the only thing between a change and the main branch. Use a different model for it than the one that wrote the change, so the two are less likely to share a blind spot.
+A cold read is an [advisory review](/concepts/terms/): it can decide whether a change needs a person, but it should not be the only thing between a change and the main branch. Where you can, use a different model for it than the one that wrote the change. Two models may still share a blind spot, but the same model reviewing its own work is more likely to.
 
 ## Further reading
 

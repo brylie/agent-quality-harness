@@ -134,6 +134,13 @@ test('a lead-in that counts its list matches the list', () => {
   assert.deepEqual(wrong, [], `A lead-in names a count that the list does not match:\n${wrong.join('\n')}`);
 });
 
+test('steps and principles are named, not numbered', () => {
+  // A number goes stale when the list is reordered; a name does not.
+  const re = /\b(step|principle)s? \d+\b/gi;
+  const hits = [...pages, readme].flatMap((p) => [...prose(p.text).matchAll(re)].map((m) => `${p.rel}: ${m[0]}`));
+  assert.deepEqual(hits, [], `Refer to a step or principle by its name, so the reference survives reordering:\n${hits.join('\n')}`);
+});
+
 test('no long sentence appears on two pages', () => {
   const seen = new Map();
   for (const page of pages) {

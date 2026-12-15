@@ -33,7 +33,7 @@ These are options, not a set to adopt at once. The first two catch problems; the
 - **Share the map before starting.** Give every session the same short description of which module owns what, and the project's decision records. Each agent then extends the existing home instead of making a new one. See [tactical and strategic work](/concepts/tactical-and-strategic/).
 - **Split work by area.** Give parallel sessions parts of the code that do not overlap. Tasks that touch the same module run one after another, not side by side.
 - **Give each output one owner.** When two loops can both change the same thing, one may undo what the other did, and the code swings back and forth. Arrange recurring loops so that each file or document has one loop that writes it. Others may read it, or ask its owner for a change.
-- **Give each loop one job.** A loop that finds problems, fixes them, writes the docs and measures the result does each part worse than four loops that each do one. Agents focus on the task in front of them, so a narrow task gets the most from that focus.
+- **Give each loop one job.** Jon Nen recommends against one loop that finds problems, fixes them, writes the docs and measures the result, and for separate loops with one measurable purpose each.[^nen] His reason: agents focus narrowly on the task in front of them, so a narrow task makes the best use of that focus.
 - **Keep branches short.** The longer a branch lives, the further it drifts from the others. Small changes that merge within hours leave little room for two sessions to diverge. See [queues](/concepts/queues/#small-batches).
 
 ## Stop conditions
@@ -45,7 +45,7 @@ Agents that run unattended, on a schedule or in a loop, need rules that pause th
 - **The same failure again.** A task fails its checks several times in a row. Another attempt rarely helps; a person should look.
 - **A human-only change.** The change touches an area the [merge rules](/concepts/constraints/#widening-review-merge-by-risk) reserve for people.
 
-Add one manual stop that anyone can pull, and that halts every loop at once. Toyota's production line has the same thing: the *andon* cord, which any worker can pull to stop the line when they see a problem.[^andon] A stop that is cheap to pull, and cheap to restart from, gets used early, while the problem is still small.
+Add one manual stop that anyone can pull, and that halts every loop at once. Toyota's production line has the same thing: the *andon* cord, which any worker can pull to stop the line when they see a problem.[^toyota] A stop that is cheap to pull, and cheap to restart from, gets used early, while the problem is still small.
 
 ## A question for the assessment
 
@@ -53,4 +53,4 @@ When assessing a project that runs agents in parallel, ask: is the combination o
 
 [^merge-queue]: GitHub, [Managing a merge queue](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue), GitHub documentation, checked December 2026.
 [^nen]: Jon Nen, [Principles of Loop Engineering](https://jonathannen.com/principles-of-loop-engineering/), December 2026. The figures are his team's own reports, not a controlled study.
-[^andon]: Wikipedia, [Andon (manufacturing)](https://en.wikipedia.org/wiki/Andon_(manufacturing)).
+[^toyota]: Toyota Motor Corporation, [Toyota Production System](https://global.toyota/en/company/vision-and-philosophy/production-system/), checked December 2026.
