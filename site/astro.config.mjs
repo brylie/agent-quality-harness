@@ -59,6 +59,21 @@ export default defineConfig({
       },
       lastUpdated: true,
       customCss: ['./src/styles/custom.css'],
+      // Escape closes an open term tooltip without moving focus, as WCAG
+      // 1.4.13 asks; hover or focus shows it again. See custom.css.
+      head: [
+        {
+          tag: 'script',
+          content: `document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') document.querySelectorAll('.term-ref').forEach((r) => r.classList.add('term-dismissed'));
+});
+document.addEventListener('focusin', (e) => e.target.closest?.('.term-ref')?.classList.remove('term-dismissed'));
+document.addEventListener('mouseover', (e) => {
+  const r = e.target.closest?.('.term-ref');
+  if (r && !r.contains(e.relatedTarget)) r.classList.remove('term-dismissed');
+});`,
+        },
+      ],
       // Dark by default; the theme menu still offers Light and Auto.
       components: {
         ThemeProvider: './src/components/ThemeProvider.astro',

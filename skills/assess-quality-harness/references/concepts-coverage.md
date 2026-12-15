@@ -36,7 +36,7 @@ So treat coverage as a floor that catches untested code, and use other checks to
 
 ## Meaningful coverage
 
-[Mutation testing](concepts-terms.md#mutation-testing) is the closest thing to a measure of meaningful coverage. The tool makes small changes to the code, such as flipping a comparison, and checks whether any test fails. A surviving change shows a line that runs in tests but is not really checked.
+[Mutation testing](concepts-terms.md#mutation-testing) is the closest thing to a measure of meaningful coverage. The tool makes small changes to the code, such as flipping a comparison, and checks whether any test fails. A surviving change usually shows a line that runs in tests but is not really checked. Not always: some changes make no difference for any valid input, so no test could catch them. Tools call these *equivalent mutants*; mark them as reviewed instead of writing tests for them.
 
 It is slow, so run it on changed code in pull requests, and on the whole project nightly or weekly. Start with the modules where a bug would hurt most.
 

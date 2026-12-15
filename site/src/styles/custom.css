@@ -29,11 +29,10 @@
 .sl-markdown-content .term-tip {
   position: absolute;
   left: 0;
-  top: 100%;
+  top: calc(100% + 0.25rem);
   z-index: 10;
   width: max-content;
   max-width: min(22rem, 80vw);
-  margin-top: 0.25rem;
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--sl-color-gray-5);
   border-radius: 0.375rem;
@@ -47,13 +46,31 @@
   visibility: hidden;
   opacity: 0;
   transition: opacity 0.1s;
-  pointer-events: none;
+}
+
+/* Bridges the gap above the tooltip, so the pointer can move from the link
+   onto the tooltip without losing hover. Readers who magnify the screen need
+   to reach it to read it. */
+.sl-markdown-content .term-tip::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 0.35rem;
 }
 
 .sl-markdown-content .term-ref:hover .term-tip,
 .sl-markdown-content .term-ref:focus-within .term-tip {
   visibility: visible;
   opacity: 1;
+}
+
+/* Escape hides an open tooltip without moving focus; see the script in
+   astro.config.mjs. It shows again on the next hover or focus. */
+.sl-markdown-content .term-ref.term-dismissed .term-tip {
+  visibility: hidden;
+  opacity: 0;
 }
 
 @media (hover: none) {
