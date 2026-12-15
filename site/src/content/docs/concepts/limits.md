@@ -23,6 +23,8 @@ That is the deepest risk of agent-written code. A team can build a large, clean,
 
 Lean manufacturing treats variation as waste. In software, some variation is how teams learn: trying an idea, adapting when the rules do not fit the situation. Safety research calls this *Safety-II*: things usually go right because people adjust to conditions, not only because they follow rules.[^safety-ii] David Woods adds that resilience, the ability to stretch when surprises exceed the plan, depends on slack: spare time, skill and people.[^woods] Squeezing out all slack for efficiency removes it, slowly, without anyone deciding to.[^rasmussen]
 
+For agent loops, this suggests a different goal from "never regress". Aim for a system that recovers: small regressions are allowed as long as they are measured, noticed quickly and easy to revert. Jon Nen calls this goal *meta-stability*.[^nen] It trades a little correctness at any one moment for a system that keeps adapting.
+
 ## Where each view fits
 
 | | Where control loops fit | Where they stop |
@@ -44,3 +46,4 @@ So use the harness hard where the target is clear and the result can be checked.
 [^safety-ii]: Erik Hollnagel, Robert L. Wears and Jeffrey Braithwaite, [From Safety-I to Safety-II: A White Paper](https://www.england.nhs.uk/signuptosafety/wp-content/uploads/sites/16/2015/10/safety-1-safety-2-whte-papr.pdf), 2015.
 [^woods]: David D. Woods, [Four Concepts for Resilience and the Implications for the Future of Resilience Engineering](https://doi.org/10.1016/j.ress.2015.03.018), *Reliability Engineering and System Safety*, 2015.
 [^rasmussen]: Jens Rasmussen, [Risk Management in a Dynamic Society: A Modelling Problem](https://doi.org/10.1016/S0925-7535(97)00052-0), *Safety Science*, 1997.
+[^nen]: Jon Nen, [Principles of Loop Engineering](https://jonathannen.com/principles-of-loop-engineering/), December 2026. The figures are his team's own reports, not a controlled study.

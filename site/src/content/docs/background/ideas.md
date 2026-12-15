@@ -63,6 +63,8 @@ This page traces those ideas to their sources, for readers who want to go deeper
 
 **[Organizational Learning](https://en.wikipedia.org/wiki/Double-loop_learning)**, Chris Argyris and Donald Schön. Single-loop learning corrects the action; double-loop learning questions the rules behind it. A failing check is the first loop. Turning a repeated failure into a new check, or deleting a rule that no longer helps, is the second. See [control](/concepts/control/#present-past-and-trend).
 
+**[Principles of Loop Engineering](https://jonathannen.com/principles-of-loop-engineering/)**, Jon Nen. Practical rules from running coding agents in loops at a startup: limit open work, give each loop one job and one owner, close every loop with real feedback, let some loop delete, and add stop conditions and a manual stop. It also shows how merging low-risk changes without a person widens review. See [constraints](/concepts/constraints/#widening-review-merge-by-risk) and [parallel agents](/concepts/parallel-agents/#stop-conditions).
+
 ## Systems, flow and drift
 
 **[Thinking in Systems](https://en.wikipedia.org/wiki/Thinking_In_Systems:_A_Primer)**, Donella Meadows. Systems are made of stocks, flows and feedback loops, and their behavior comes from their structure. Meadows ranked the [places to intervene](https://en.wikipedia.org/wiki/Twelve_leverage_points) in a system: changing a number is weak; changing rules, information flows and goals is stronger. Checks are rules. Spec review and shared goals sit higher. See [the life cycle](/concepts/life-cycle/#where-to-push).

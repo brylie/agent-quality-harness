@@ -67,6 +67,27 @@ Goldratt's method for improving a system has five steps.[^five-steps]
 
 The *inertia trap* is a rule made for the old constraint that stays after the constraint has moved. "A person reads every line" made sense when people wrote every line. Kept out of habit, it becomes the thing that holds the system back.
 
+## Widening review: merge by risk
+
+Step 4 has a lever that is easy to miss. Not every change needs a person to read it before it merges. If people can review a fixed number of changes a day, and some share of all changes merges on its own once every check passes, total throughput is the review capacity divided by the share that still needs a person:
+
+| Changes merged without a person | Changes per day, with 10 reviews a day |
+| --- | --- |
+| None | 10 |
+| Half | 20 |
+| 4 in 5 | 50 |
+| 9 in 10 | 100 |
+
+The numbers grow fast at the top, for the same reason queues do: the last few percent matter most. Jon Nen, who runs coding agents in loops at the startup Pyn, reports that his team roughly doubled its daily merges this way while the number of changes people reviewed went down.[^nen] The gain came from trusting more changes to the checks, not from reviewing faster.
+
+This only works with rules about which changes may merge alone. They are a policy like any other, so they belong in code, reviewed like code:
+
+- **Always a person:** architecture, security, public interfaces, new dependencies, and the harness itself.
+- **May merge on green:** changes in a class the team has learned to trust, such as dependency patch updates, documentation fixes, or tests added without code changes. Start with almost nothing here, and widen it as the record earns trust.
+- **Check by surprise:** a person reads a random sample of the changes that merged alone. Without that, the rule becomes an invitation to [game the checks](/concepts/gaming/).
+
+Two conditions make it safe: checks people trust, and rollback that is cheap and fast. Where a bad merge is hard to undo, keep the share small.
+
 ## Throughput, inventory and operating expense
 
 Goldratt measured a system with three numbers.[^ta] Each has a plain match in software.
@@ -110,3 +131,4 @@ The harness is made of policies, so it can become the constraint itself. A slow 
 
 [^review-mandate]: Hao He, Shyam Agarwal, Yegor Denisov-Blanch, Pavel Azaletskiy, Sanmi Koyejo and Bogdan Vasilescu, [AI Writes Faster Than Humans Can Review: A Longitudinal Study of an Enterprise 2x Mandate](https://arxiv.org/abs/2607.01904), 2026.
 [^the-goal]: Eliyahu M. Goldratt and Jeff Cox, *The Goal: A Process of Ongoing Improvement*, North River Press, 1984. Summary: Wikipedia, [The Goal](https://en.wikipedia.org/wiki/The_Goal_(novel)).
+[^nen]: Jon Nen, [Principles of Loop Engineering](https://jonathannen.com/principles-of-loop-engineering/), December 2026. The figures are his team's own reports, not a controlled study.

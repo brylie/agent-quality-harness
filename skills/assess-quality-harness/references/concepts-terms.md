@@ -16,7 +16,7 @@ Naming is hard, and several of these words have other meanings elsewhere. This p
 | **Life cycle** | The loops that software moves through: the project, each change, and the agent's own turns. See [the life cycle](https://brylie.github.io/agent-quality-harness/concepts/life-cycle/). |
 | **Gate** | A checkpoint in the life cycle where checks run and must pass before work moves on. |
 | **Check** | One deterministic rule with a pass or fail result, such as a lint rule, a policy or a test. |
-| **Advisory review** | A model's or person's judgment on a change, such as an AI reviewer or a reflection prompt. Useful, but never a gate: it can vary from run to run, and a model reviewing another model's work may share its blind spots. |
+| **Advisory review** | A model's or person's judgment on a change, such as an AI reviewer or a reflection prompt. Useful, but never a gate: it can vary from run to run, and a model reviewing another model's work may share its blind spots, so use a different model where you can. |
 
 On this site, "the harness" alone means the quality harness.
 

@@ -23,6 +23,8 @@ Each of these is an option, not a requirement. They work at different points in 
 - **In review: a second pass for design.** A separate reviewer, a person or an agent with fresh context, reads the change for structure only: duplication, a missing abstraction, a module that is doing two jobs. The author's context is full of the task; a fresh reader sees the shape.
 - **Over time: a design review.** On a schedule, an agent reads the [hotspot report](concepts-hotspots.md) and proposes a few improvements where change is frequent. It proposes; people choose.
 
+- **Over time: a loop that subtracts.** Most agent work adds code. Something has to remove it: deprecated features, stale TODOs and issues, and duplicates written quickly that a later refactor can merge. The harness needs the same pruning. Each new model changes which hooks and rules still help, and every rule has a running cost (see [robust and adaptive](https://brylie.github.io/agent-quality-harness/concepts/control/#robust-and-adaptive)). A project with no loop that deletes only grows.[^nen]
+
 ## Guidelines for balance
 
 - **Notice, then decide.** An agent that sees an improvement should note it, not do it in the middle of a task. Acting on every idea grows the scope, which is its own failure. Small improvements inside the code being changed are fine; anything larger is a proposal.
@@ -34,3 +36,4 @@ Each of these is an option, not a requirement. They work at different points in 
 
 [^ousterhout]: John Ousterhout, *A Philosophy of Software Design*, Yaknyam Press, 2018. About the author: Wikipedia, [John Ousterhout](https://en.wikipedia.org/wiki/John_Ousterhout).
 [^claude-hooks]: Anthropic, [Hooks reference](https://code.claude.com/docs/en/hooks), Claude Code documentation, checked December 2026.
+[^nen]: Jon Nen, [Principles of Loop Engineering](https://jonathannen.com/principles-of-loop-engineering/), December 2026. The figures are his team's own reports, not a controlled study.
