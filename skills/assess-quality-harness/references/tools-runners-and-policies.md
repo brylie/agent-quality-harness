@@ -15,7 +15,7 @@ These tools are shared across languages. Each row has several good choices.
 | just, make | Simple and well known | No tool pinning |
 | package.json scripts, cargo aliases | No extra tool | Tied to one language |
 
-The point is one named entry for each check, so agent hooks, git hooks and CI all call the same command.
+The point is one named entry for each check, so agent [hooks](concepts-terms.md#hook), git hooks and CI all call the same command.
 
 ## Git hooks
 
@@ -42,11 +42,11 @@ Any of these works if the hooks call your named tasks rather than duplicating th
 | conftest with Rego | Reads JSON, YAML, TOML and HCL directly; policies are testable with `opa test`; shared across languages | Rego is unfamiliar to most developers |
 | A short script | No new language | Each project writes its own; harder to share |
 
-Conftest is a good fit for footprint limits, ratchets, waivers and configuration rules. It can also check the output of commands that print JSON, such as a diff summary or an infrastructure plan.
+Conftest is a good fit for footprint limits, [ratchets](concepts-ratchets-and-waivers.md), [waivers](concepts-terms.md#waiver) and configuration rules. It can also check the output of commands that print JSON, such as a diff summary or an infrastructure plan.
 
 ## Scripting collectors
 
-Collectors can be Python or TypeScript. Both can be single files with pinned dependencies:
+[Collectors](concepts-terms.md#collector) can be Python or TypeScript. Both can be single files with pinned dependencies:
 
 - **Python with uv**: a script declares its Python version and dependencies in an inline header. `uv` downloads what it needs.
 - **TypeScript with Bun or Deno**: similar single-file scripts. Bun can also compile a standalone binary, though it is large because it includes the runtime.

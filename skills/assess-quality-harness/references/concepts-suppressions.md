@@ -13,9 +13,9 @@ Banning them outright does not work. People and agents then reach for worse work
 
 1. **Each suppression names a rule and gives a reason.** A blanket suppression, which turns off every rule, fails.
 2. **Each suppression must still be needed.** When the code is fixed, the suppression must go. Otherwise stale suppressions pile up and hide new problems.
-3. **The count is ratcheted.** The number of suppressions per file or folder cannot grow without a waiver, and the baseline drops as code improves. See [ratchets and waivers](concepts-ratchets-and-waivers.md).
+3. **The count is ratcheted.** The number of suppressions per file or folder cannot grow without a [waiver](concepts-terms.md#waiver), and the [baseline](concepts-terms.md#baseline) drops as code improves. See [ratchets and waivers](concepts-ratchets-and-waivers.md).
 4. **Broad exceptions live in config, scoped by path.** "Tests may use `unwrap`" is one reviewed line in the lint config, not a comment in every test file.
-5. **Loosening the config is reviewed.** Lint configs are protected files. Agents cannot edit them, and a policy compares them with a baseline.
+5. **Loosening the config is reviewed.** Lint configs are [protected files](concepts-terms.md#protected-file). Agents cannot edit them, and a [policy](concepts-terms.md#policy) compares them with a baseline.
 
 Most of this is built into the tools you already use.
 
@@ -42,7 +42,7 @@ Most of this is built into the tools you already use.
 The most powerful suppression is a rule switched off in the config. It is easy to miss in a diff, so check it with a policy:
 
 - Ruff settings in `pyproject.toml`, Clippy lints in `Cargo.toml`, and Biome or Oxlint configs are TOML or JSON. Conftest reads them directly.
-- ESLint's flat config is JavaScript, which conftest cannot read. A small collector runs `eslint --print-config <file>`, which prints the resolved config as JSON, and the policy reads that.
+- ESLint's flat config is JavaScript, which conftest cannot read. A small [collector](concepts-terms.md#collector) runs `eslint --print-config <file>`, which prints the resolved config as JSON, and the policy reads that.
 
 The policy compares each rule's level with a baseline. A rule that goes from `error` to `warn` or `off` fails, unless a waiver allows it.
 

@@ -23,6 +23,7 @@ export function slug(term) {
 export function validate(terms) {
   const problems = [];
   const seen = new Set();
+  const pages = new Set();
   terms.forEach((t, i) => {
     const where = `entry ${i + 1}${t.term ? ` (${t.term})` : ''}`;
     for (const key of ['id', 'term', 'meaning']) {
@@ -32,6 +33,12 @@ export function validate(terms) {
     if (seen.has(t.id)) problems.push(`${where}: id "${t.id}" is used twice`);
     seen.add(t.id);
     if (typeof t.meaning === 'string' && t.meaning.includes('|')) problems.push(`${where}: "|" would break the table`);
+    if (t.page !== undefined) {
+      if (!/^\/[a-z0-9/-]+\/$/.test(t.page)) problems.push(`${where}: "page" should be a site path like /concepts/drift/`);
+      else if (!t.meaning?.includes(`](${t.page})`)) problems.push(`${where}: the meaning should link to its page, ${t.page}`);
+      if (pages.has(t.page)) problems.push(`${where}: page ${t.page} already belongs to another term`);
+      pages.add(t.page);
+    }
   });
   return problems;
 }
@@ -49,8 +56,11 @@ export function withTable(page, terms) {
 }
 
 // The meaning as plain text, for a tooltip: Markdown links and emphasis removed.
+// A closing "See ..." sentence is left out: the link the reader hovers
+// already goes there.
 export function plain(meaning) {
   return meaning
+    .replace(/\s*See [^.]*\.$/, '')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/[*_`]/g, '')
     .trim();

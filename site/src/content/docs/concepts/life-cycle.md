@@ -5,7 +5,7 @@ description: Quality comes from loops within loops, and people stay in the loops
 
 Software is built in loops. An idea becomes a spec, the spec becomes code, the code is reviewed and released, and what we learn shapes the next idea. Inside that loop sit smaller ones: each change, and inside each change, the many small turns an agent takes.
 
-A quality harness is not only a set of hooks for an agent. It is a way of seeing this whole cycle, and of deciding where machines check and where people judge.
+A quality harness is not only a set of [hooks](/concepts/terms/#hook) for an agent. It is a way of seeing this whole cycle, and of deciding where machines check and where people judge.
 
 ## Loops within loops
 
@@ -69,9 +69,9 @@ Donella Meadows ranked the places to intervene in a system.[^leverage] Changing 
 
 The harness works at several levels at once:
 
-- **Numbers:** thresholds and baselines. Useful, but easy to argue over.
-- **Rules:** checks, boundaries and protected files.
-- **Information:** failure messages that explain, trends that show drift, suppressions that stay visible.
+- **Numbers:** thresholds and [baselines](/concepts/terms/#baseline). Useful, but easy to argue over.
+- **Rules:** checks, [boundaries](/concepts/boundaries/) and [protected files](/concepts/terms/#protected-file).
+- **Information:** failure messages that explain, trends that show drift, [suppressions](/concepts/suppressions/) that stay visible.
 - **Goals:** specs that say what the change is for, reviewed by people before work starts.
 
 When a problem keeps coming back, push higher. A tighter threshold rarely fixes what a clearer spec would.
@@ -114,7 +114,7 @@ The same discipline helps with plans. Ask the agent to state each step of a plan
 
 ## The harness learns too
 
-The outer loop includes the harness itself. When a problem slips through, the lesson becomes a new check, a tighter ratchet or a clearer spec. When a check only makes noise, it goes. The rules that judge the work are shaped by the work, in a loop of their own. See [control](/concepts/control/).
+The outer loop includes the harness itself. When a problem slips through, the lesson becomes a new check, a tighter [ratchet](/concepts/ratchets-and-waivers/) or a clearer spec. When a check only makes noise, it goes. The rules that judge the work are shaped by the work, in a loop of their own. See [control](/concepts/control/).
 
 Judge each change to the harness with care. If defects fall after a new check arrives, the check may be the cause, or the team may have changed something else at the same time. Compare like with like, watch trends over several weeks, and remember that a number the agent is pushed to move may stop meaning what it did. See [gaming the checks](/concepts/gaming/).
 

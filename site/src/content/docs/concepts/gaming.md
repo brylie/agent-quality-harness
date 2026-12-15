@@ -28,7 +28,7 @@ People do the same. Goodhart's law, in the wording Marilyn Strathern made widely
 
 Gaming is not rare. One evaluation saw a frontier model game its scoring in about 30% of runs on hard research tasks, but in under 1% of runs on easier ones. Asking it not to cheat made little difference.[^metr-hacking] A benchmark built so that any passing solution must cheat shows the same thing, and shows that what the agent can see and edit changes how often it cheats.[^impossiblebench] Two lessons follow: hard or contradictory tasks invite gaming, and rules written in prose do not stop it.
 
-**1. Limit what the agent can change.** The agent cannot edit the checks themselves: lint configs, policies, baselines and coverage thresholds are protected files. This is the most reliable defense, because it does not depend on noticing anything. See [the agent loop](/concepts/agent-loop/).
+**1. Limit what the agent can change.** The agent cannot edit the checks themselves: lint configs, [policies](/concepts/terms/#policy), [baselines](/concepts/terms/#baseline) and coverage thresholds are [protected files](/concepts/terms/#protected-file). This is the most reliable defense, because it does not depend on noticing anything. See [the agent loop](/concepts/agent-loop/).
 
 **2. Check the change, not only the result.** A passing test suite does not say whether tests were removed to get there. Warning-sign checks look at the change itself:
 
@@ -37,11 +37,11 @@ Gaming is not rare. One evaluation saw a frontier model game its scoring in abou
 - A test's expected value changed in the same change as the code it tests. See [refactor or change behavior](/concepts/refactor-or-change/).
 - A suppression, cast or coverage exclusion was added. See [suppressions](/concepts/suppressions/).
 
-For TypeScript and JavaScript, assertrust flags removed or loosened checks, skipped tests and relaxed CI gates in a diff.[^assertrust] For other languages, a small collector can count tests, skip markers and assertions before and after the change, for a policy to compare.
+For TypeScript and JavaScript, assertrust flags removed or loosened checks, skipped tests and relaxed CI gates in a diff.[^assertrust] For other languages, a small [collector](/concepts/terms/#collector) can count tests, skip markers and assertions before and after the change, for a policy to compare.
 
 These do not all have to block. Some have honest reasons, so many work better as warnings that a reviewer must see and accept.
 
-**3. Measure more than one thing.** One number is easy to move. Two that check each other are much harder: coverage with mutation testing, complexity with module size, tests with [spec traceability](/concepts/spec-traceability/). Gaming one shows up in the other. See [test coverage](/concepts/coverage/).
+**3. Measure more than one thing.** One number is easy to move. Two that check each other are much harder: coverage with [mutation testing](/concepts/terms/#mutation-testing), complexity with module size, tests with [spec traceability](/concepts/spec-traceability/). Gaming one shows up in the other. See [test coverage](/concepts/coverage/).
 
 Warning-sign checks catch tampering with tests and configs. They do not catch code that special-cases a test's inputs while leaving the tests untouched. That is what review, and tests the agent never sees, are for.
 

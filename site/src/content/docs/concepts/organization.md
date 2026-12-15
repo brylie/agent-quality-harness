@@ -41,7 +41,7 @@ The research does not support the intuition behind it. DORA found that heavyweig
 
 Governance asks a reasonable question: how do we know this change is safe? Today, people answer it by hand, release by release.
 
-A harness already produces much of the answer, for every change, as data. Its collectors record facts: the tests passed, the boundaries held, no new suppressions appeared, new dependencies were checked. Its policies decide pass or fail on those facts, the same way every time. See [architecture](/concepts/architecture/).
+A harness already produces much of the answer, for every change, as data. Its [collectors](/concepts/terms/#collector) record facts: the tests passed, the [boundaries](/concepts/boundaries/) held, no new [suppressions](/concepts/suppressions/) appeared, new dependencies were checked. Its [policies](/concepts/terms/#policy) decide pass or fail on those facts, the same way every time. See [architecture](/concepts/architecture/).
 
 That evidence can travel with each change. Governance then moves from reviewing each release to two other jobs: agreeing on the rules the policies enforce, and auditing by surprise to check that the evidence means what it claims. This is the same split between machines and people that the harness uses for code review. The industry calls it *policy as code* or *continuous compliance*.
 

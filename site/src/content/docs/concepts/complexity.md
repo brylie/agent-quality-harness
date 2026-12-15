@@ -52,7 +52,7 @@ function shouldNotify(user: User, event: Event): boolean {
 
 Cognitive complexity sees what a reader sees: the second function makes you hold three conditions in your head at once. That is why it is usually the better metric for review. Cyclomatic complexity is still useful for test planning.
 
-Exact scores vary a little between tools, because each tool counts some constructs differently. Compare a function with its own baseline in the same tool, not with a number from another tool.
+Exact scores vary a little between tools, because each tool counts some constructs differently. Compare a function with its own [baseline](/concepts/terms/#baseline) in the same tool, not with a number from another tool.
 
 ## Tactical and strategic work
 

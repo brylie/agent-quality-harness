@@ -20,7 +20,7 @@ The storm was outside anyone's control. The hazardous state was not: it came fro
 Software teams often wait for the accident. A near miss with no harm gets no review. Agentic work has its own hazardous states, at every level of the system:
 
 - **Code:** a file that many changes touch at once, a complex file that keeps changing, a critical path with a history of severe bugs. See [hotspots](concepts-hotspots.md).
-- **Harness:** a check that has been failing and skipped for weeks, a baseline nobody has tightened, a gate that runs too slowly to be used.
+- **Harness:** a check that has been failing and skipped for weeks, a [baseline](concepts-terms.md#baseline) nobody has tightened, a gate that runs too slowly to be used.
 - **Flow:** a review queue near full capacity, agents idle on questions nobody has seen, a build that is often red. See [queues](https://brylie.github.io/agent-quality-harness/concepts/queues/).
 - **Organization:** one person who alone can approve a kind of change, a known scaling limit with no owner. See [the organization](https://brylie.github.io/agent-quality-harness/concepts/organization/).
 

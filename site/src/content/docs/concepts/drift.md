@@ -39,9 +39,9 @@ Codebases do the same. One suppression, one skipped test, one file that grew pas
 
 ## How the harness holds the line
 
-- **Baselines and ratchets** turn the intended design into numbers that cannot quietly get worse. See [ratchets and waivers](/concepts/ratchets-and-waivers/).
+- **[Baselines](/concepts/terms/#baseline) and ratchets** turn the intended design into numbers that cannot quietly get worse. See [ratchets and waivers](/concepts/ratchets-and-waivers/).
 - **Boundaries** encode the architecture as rules, so the shortcut fails instead of becoming the template. See [boundaries](/concepts/boundaries/).
-- **Visible suppressions and expiring waivers** keep exceptions from becoming normal. See [suppressions](/concepts/suppressions/).
+- **Visible suppressions and expiring [waivers](/concepts/terms/#waiver)** keep exceptions from becoming normal. See [suppressions](/concepts/suppressions/).
 - **Refactoring as its own change** keeps restructuring visible, with the tests as proof. See [refactor or change behavior](/concepts/refactor-or-change/).
 - **Deterministic checks** give the same answer every time. The agent may vary from run to run; the standard does not.
 - **Hotspots** show where drift gathers: files that change often and are hard to change. See [hotspots](/concepts/hotspots/).

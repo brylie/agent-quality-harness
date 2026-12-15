@@ -24,7 +24,7 @@ Line-by-line review works up to stage 3. From stage 4, there is more code than a
 These problems show up in projects where agents write most of the code. Research is starting to measure them, and the sources below say what has been found so far.
 
 - **Complexity creep.** Agents add another branch instead of rethinking a function. Functions and files grow. A study of open-source projects that adopted an AI coding tool found a lasting rise in code complexity and static-analysis warnings, while the speed gain faded.[^cursor-study]
-- **Drift.** Code slowly stops matching the intended architecture. Layers start importing from each other.
+- **[Drift](/concepts/drift/).** Code slowly stops matching the intended architecture. Layers start importing from each other.
 - **Over-engineering.** Agents can loop on problems nobody asked about, or that may never happen, and add code no spec requires.
 - **Spec drift.** Specs drift too, because agents will happily write specs around problems they invented.
 - **Lost reasons.** Nobody knows why a solution looks the way it does, or which risks the agent thought it was handling. Over time this becomes [intellectual debt](/concepts/life-cycle/#why-this-matters-intellectual-debt): code that works, but that nobody understands.
@@ -104,7 +104,7 @@ W. Edwards Deming taught manufacturers that you cannot inspect quality into a pr
 1. Work across languages. The examples cover Rust, TypeScript and Python.
 2. Every check is deterministic. The same input gives the same result.
 3. Every failure explains itself, so an agent or a person can fix it without asking.
-4. The same checks run in three places (agent hooks, git hooks and CI), across the five [gates](/concepts/terms/#the-gates).
+4. The same checks run in three places (agent [hooks](/concepts/terms/#hook), git hooks and CI), across the five [gates](/concepts/terms/#the-gates).
 5. Teams can adapt it without forking it.
 6. Small enough to start in an afternoon.
 

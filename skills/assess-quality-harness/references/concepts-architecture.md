@@ -26,7 +26,7 @@ A policy reads facts and returns pass or fail, with a message. Policies can be:
 
 - **Built into a tool**, such as a linter rule or a Clippy ban. Prefer these when they exist.
 - **ast-grep rules** for structural patterns in code.
-- **Rego policies** run by conftest, for anything that reads JSON, YAML, TOML or HCL. Footprint limits, ratchets and waivers fit well here. `opa test` lets you unit-test the policies themselves.
+- **Rego policies** run by conftest, for anything that reads JSON, YAML, TOML or HCL. Footprint limits, [ratchets](concepts-ratchets-and-waivers.md) and [waivers](concepts-terms.md#waiver) fit well here. `opa test` lets you unit-test the policies themselves.
 
 Rego is optional. A short script is fine for a small project. Rego pays off when several projects share the same policies.
 
@@ -48,7 +48,7 @@ Every runner calls the same named tasks, for example `mise run check`. So a chec
 
 ## Two task levels
 
-- **Fast**: under a second, on changed files only. Formatting, single-file lint, suppression rules.
-- **Full**: everything. Types, tests, boundaries, ratchets, policies.
+- **Fast**: under a second, on changed files only. Formatting, single-file lint, [suppression](concepts-suppressions.md) rules.
+- **Full**: everything. Types, tests, [boundaries](concepts-boundaries.md), ratchets, policies.
 
 Keeping these separate is what makes it practical to run checks inside the agent's loop.

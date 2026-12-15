@@ -29,7 +29,7 @@ test('the Terms page table matches the data', () => {
 });
 
 test('plain text drops links and emphasis', () => {
-  assert.equal(plain('See [the life cycle](/concepts/life-cycle/), **now**.'), 'See the life cycle, now.');
+  assert.equal(plain('Work, **now**, in [the loop](/x/). See [the life cycle](/concepts/life-cycle/).'), 'Work, now, in the loop.');
   assert.equal(slug('Advisory review'), 'advisory-review');
 });
 
@@ -53,4 +53,20 @@ test('other links are left alone', () => {
   const tree = { type: 'root', children: [link('/concepts/terms/'), link('/concepts/terms/#the-gates'), link('/concepts/queues/#gate')] };
   termTooltips({ terms: [{ id: 'gate', term: 'Gate', meaning: 'A checkpoint.' }] })()(tree);
   assert.deepEqual(tree.children.map((n) => n.tagName), ['a', 'a', 'a']);
+});
+
+test('links to a term\'s own page get its tooltip; links to a section do not', () => {
+  const tree = { type: 'root', children: [link('/concepts/drift/'), link('/concepts/drift'), link('/concepts/drift/#hotspots')] };
+  termTooltips({ terms: [{ id: 'drift', term: 'Drift', page: '/concepts/drift/', meaning: 'Slow change. See [drift](/concepts/drift/).' }] })()(tree);
+  assert.deepEqual(tree.children.map((n) => n.tagName), ['span', 'span', 'a']);
+  assert.equal(tree.children[0].children[1].children[0].value, 'Slow change.');
+});
+
+test('a page must belong to one term and be linked from its meaning', () => {
+  const problems = validate([
+    { id: 'drift', term: 'Drift', page: '/concepts/drift/', meaning: 'Slow change.' },
+    { id: 'gaming', term: 'Gaming', page: '/concepts/drift/', meaning: 'See [drift](/concepts/drift/).' },
+  ]);
+  assert.match(problems.join('\n'), /should link to its page/);
+  assert.match(problems.join('\n'), /already belongs to another term/);
 });

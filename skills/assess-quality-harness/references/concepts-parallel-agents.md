@@ -21,7 +21,7 @@ Teams of people have always had these problems. Parallel agents meet them more o
 
 ## Why the usual checks miss it
 
-Every check described on this site runs on one change. A boundary check, a complexity ratchet and the test suite all pass on each branch. The clash only exists in the combination, and the combination is first built after the merge, when it is already on the main branch.
+Every check described on this site runs on one change. A boundary check, a complexity [ratchet](concepts-ratchets-and-waivers.md) and the test suite all pass on each branch. The clash only exists in the combination, and the combination is first built after the merge, when it is already on the main branch.
 
 ## What helps
 

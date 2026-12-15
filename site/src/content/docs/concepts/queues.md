@@ -74,7 +74,7 @@ Agents push the other way. One request can produce a change that touches dozens 
 
 - **Measure the queue.** Count open pull requests and how long each has waited. A queue that is not measured is not managed, and in software it is easy not to see.
 - **Limit work in progress.** Cap open agent pull requests per reviewer. When the cap is reached, agents stop starting new work, the [windup](/concepts/control/#when-the-queue-is-full) remedy.
-- **Limit change size.** A check on lines or files changed keeps batches small, with a waiver for the rare change that cannot be split.
+- **Limit change size.** A check on lines or files changed keeps batches small, with a [waiver](/concepts/terms/#waiver) for the rare change that cannot be split.
 - **Leave slack.** Plan reviewers' time below full load. The spare capacity is what keeps waits short, and it gives room to learn and to handle surprises.
 
 ## Review in order of value
