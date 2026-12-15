@@ -56,6 +56,15 @@ When the same model writes code and tests, the tests can encode the same mistake
 
 Neither can catch a spec that is wrong. Only a person reviewing the spec can.
 
+## A cold read
+
+A change can pass every check and still not do what its description says. One way to test that: give a model the diff and the codebase, but not the title, description or spec, and ask it what the change does. Then let a second model compare that answer with what the change claims to do. A large gap is a signal to look closer. The change may be unclear, do something extra, or miss its purpose; or the model may have misread it.
+
+Jon Nen's team uses this to grade every change, and lets only well-graded changes merge without a person. They report that poorly graded changes fell from a third to under a tenth in two months, while changes also became much smaller.[^nen] Small changes are easier to read cold, which is one more reason to keep them small.
+
+A cold read is an [advisory review](/concepts/terms/#advisory-review): it can decide whether a change needs a person, but it should not be the only thing between a change and the main branch. Where you can, use a different model for it than the one that wrote the change. It may catch something the first model missed, though two models can share blind spots too.
+
 ## Further reading
 
 The design recipe in *How to Design Programs*: purpose, examples, then code. And *Specification by Example*, on agreeing concrete examples that become tests. See [ideas behind the harness](/background/ideas/#specs-and-correctness).
+[^nen]: Jon Nen, [Principles of Loop Engineering](https://jonathannen.com/principles-of-loop-engineering/), December 2026. The figures are his team's own reports, not a controlled study.

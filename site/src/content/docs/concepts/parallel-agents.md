@@ -29,13 +29,28 @@ These are options, not a set to adopt at once. The first two catch problems; the
 - **Test the combination before it lands.** A merge queue tests each pull request together with the latest main branch and the pull requests ahead of it in the queue, and merges only if the required checks pass on that combination.[^merge-queue] Without a queue, require branches to be up to date with main before merging, and run the full check on main after every merge.
 - **Give each concept one home.** A [boundary](/concepts/boundaries/) rule can say where a kind of code lives: only the `http` module may use the HTTP client crate, only the `time` module parses dates. A second implementation somewhere else then fails a check, instead of waiting for someone to notice.
 - **Watch new dependencies.** A dependency allowlist, or a review of every new dependency, catches the second library for a job one already does. See the [policy catalog](/catalog/overview/#dependencies).
-- **Look for copies.** A copy-paste detector catches duplicated code. It does not catch two different implementations of the same idea, so a periodic search for near-duplicate functions, by a person or an agent, is a useful [advisory review](/concepts/terms/) on top.
+- **Look for copies.** A copy-paste detector catches duplicated code. It does not catch two different implementations of the same idea, so a periodic search for near-duplicate functions, by a person or an agent, is a useful [advisory review](/concepts/terms/#advisory-review) on top.
 - **Share the map before starting.** Give every session the same short description of which module owns what, and the project's decision records. Each agent then extends the existing home instead of making a new one. See [tactical and strategic work](/concepts/tactical-and-strategic/).
 - **Split work by area.** Give parallel sessions parts of the code that do not overlap. Tasks that touch the same module run one after another, not side by side.
+- **Give each output one owner.** When two loops can both change the same thing, one may undo what the other did, and the code swings back and forth. Arrange recurring loops so that each file or document has one loop that writes it. Others may read it, or ask its owner for a change.
+- **Give each loop one job.** Jon Nen recommends against one loop that finds problems, fixes them, writes the docs and measures the result, and for separate loops with one measurable purpose each.[^nen] His reason: agents focus narrowly on the task in front of them, so a narrow task makes the best use of that focus.
 - **Keep branches short.** The longer a branch lives, the further it drifts from the others. Small changes that merge within hours leave little room for two sessions to diverge. See [queues](/concepts/queues/#small-batches).
+
+## Stop conditions
+
+Agents that run unattended, on a schedule or in a loop, need rules that pause them. A person at the keyboard notices when things go wrong; an unattended loop does not. Useful conditions to pause on:[^nen]
+
+- **The queue is full.** Open changes waiting for review reach their limit. Producing more only builds the pile. See [queues](/concepts/queues/#what-to-measure-and-what-to-limit).
+- **Too many conflicts.** Merge conflicts in a period pass a threshold, a sign that loops are working over each other.
+- **The same failure again.** A task fails its checks several times in a row. Another attempt rarely helps; a person should look.
+- **A human-only change.** The change touches an area the [merge rules](/concepts/constraints/#widening-review-merge-by-risk) reserve for people.
+
+Add one manual stop that anyone can pull, and that halts every loop at once. Toyota's production line has the same thing: the *andon* cord, which any worker can pull to stop the line when they see a problem.[^toyota] A stop that is cheap to pull, and cheap to restart from, gets used early, while the problem is still small.
 
 ## A question for the assessment
 
 When assessing a project that runs agents in parallel, ask: is the combination of changes ever checked before it reaches main? If the answer is no, a merge queue or an up-to-date-branch rule is usually the first step, because it turns every clash above into a failing check instead of a surprise.
 
 [^merge-queue]: GitHub, [Managing a merge queue](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue), GitHub documentation, checked December 2026.
+[^nen]: Jon Nen, [Principles of Loop Engineering](https://jonathannen.com/principles-of-loop-engineering/), December 2026. The figures are his team's own reports, not a controlled study.
+[^toyota]: Toyota Motor Corporation, [Toyota Production System](https://global.toyota/en/company/vision-and-philosophy/production-system/), checked December 2026.

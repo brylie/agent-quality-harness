@@ -36,7 +36,7 @@ Each check does one thing, decides it the same way every time, and explains its 
 
 ## Runners and gates
 
-Three runners carry the checks to the [gates](concepts-terms.md):
+Three runners carry the checks to the [gates](concepts-terms.md#the-gates):
 
 | Runner | Gates | What runs |
 | --- | --- | --- |

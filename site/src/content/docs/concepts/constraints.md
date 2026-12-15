@@ -62,10 +62,31 @@ Goldratt's method for improving a system has five steps.[^five-steps]
 1. **Find the constraint.** Look for where work waits. In the example on this page, that is the review queue.
 2. **Waste none of its time.** Every minute a reviewer spends on formatting, lint or a missing test is a minute lost to the whole system. Machines take all of that. Changes arrive small, with one purpose, linked to their spec, with any warning signs listed at the top. See [refactor or change behavior](/concepts/refactor-or-change/) and [gaming the checks](/concepts/gaming/).
 3. **Set everything else to its pace.** This is the step people find hardest. Agents should produce only as much as review can take in, even if that leaves agents idle. A part that is not the constraint gains nothing by running at full speed; it only builds the pile. In practice: a limit on open pull requests per reviewer. See [control](/concepts/control/#when-the-queue-is-full) and [queues and batch size](/concepts/queues/).
-4. **Widen the constraint.** Only after the first three steps: train more reviewers, improve review tools, or let agents do a first review pass, with a person still owning the merge.
-5. **Start again, and watch for inertia.** Once review flows, the constraint moves, perhaps to writing specs or to learning what users need. Go back to step 1.
+4. **Widen the constraint.** Only after finding the constraint, wasting none of its time and setting everything else to its pace: train more reviewers, improve review tools, or let agents do a first review pass, with a person still owning the merge.
+5. **Start again, and watch for inertia.** Once review flows, the constraint moves, perhaps to writing specs or to learning what users need. Go back to finding the constraint.
 
 The *inertia trap* is a rule made for the old constraint that stays after the constraint has moved. "A person reads every line" made sense when people wrote every line. Kept out of habit, it becomes the thing that holds the system back.
+
+## Widening review: merge by risk
+
+Widening the constraint has a lever that is easy to miss. Not every change needs a person to read it before it merges. If people can review a fixed number of changes a day, and some share of all changes merges on its own once every check passes, total throughput is the review capacity divided by the share that still needs a person:[^nen]
+
+| Changes merged without a person | Changes per day, with 10 reviews a day |
+| --- | --- |
+| None | 10 |
+| Half | 20 |
+| 4 in 5 | 50 |
+| 9 in 10 | 100 |
+
+The table leaves out audits. The random checks described below use the same reviewers' time, so reserve part of their capacity for them. The numbers grow fast at the top, for the same reason queues do: the last few percent matter most. Jon Nen, who runs coding agents in loops at the startup Pyn, reports that his team roughly doubled its daily merges this way while the number of changes people reviewed went down.[^nen] The gain came from trusting more changes to the checks, not from reviewing faster.
+
+This only works with rules about which changes may merge alone. They are a policy like any other, so they belong in code, reviewed like code:
+
+- **Always a person:** architecture, security, public interfaces, new dependencies, and the harness itself.
+- **May merge on green:** changes in a class the team has learned to trust, such as dependency patch updates, documentation fixes, or tests added without code changes. Start with almost nothing here, and widen it as the record earns trust.
+- **Check by surprise:** a person reads a random sample of the changes that merged alone. Without that, the rule becomes an invitation to [game the checks](/concepts/gaming/).
+
+Two conditions make it safe: checks people trust, and rollback that is cheap and fast. Where a bad merge is hard to undo, keep the share small.
 
 ## Throughput, inventory and operating expense
 
@@ -110,3 +131,4 @@ The harness is made of policies, so it can become the constraint itself. A slow 
 
 [^review-mandate]: Hao He, Shyam Agarwal, Yegor Denisov-Blanch, Pavel Azaletskiy, Sanmi Koyejo and Bogdan Vasilescu, [AI Writes Faster Than Humans Can Review: A Longitudinal Study of an Enterprise 2x Mandate](https://arxiv.org/abs/2607.01904), 2026.
 [^the-goal]: Eliyahu M. Goldratt and Jeff Cox, *The Goal: A Process of Ongoing Improvement*, North River Press, 1984. Summary: Wikipedia, [The Goal](https://en.wikipedia.org/wiki/The_Goal_(novel)).
+[^nen]: Jon Nen, [Principles of Loop Engineering](https://jonathannen.com/principles-of-loop-engineering/), December 2026. The figures are his team's own reports, not a controlled study.

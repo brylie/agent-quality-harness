@@ -8,14 +8,14 @@ Naming is hard, and several of these words have other meanings elsewhere. This p
 
 | Term | Meaning here |
 | --- | --- |
-| **Coding agent** | A model working through a tool that lets it read, edit and run code, such as Claude Code, OpenAI Codex, GitHub Copilot or Google Antigravity. On this site, "agent" alone means a coding agent. |
-| **Contributor** | Anyone who changes the project: a coding agent, an engineer, or a product owner who edits specs and docs. The checks treat every contributor the same way. See [principles](/concepts/principles/). |
-| **Harness** | Everything around a model that turns it into an agent: tools, instructions, permissions and feedback. Coding agents ship with a base harness. |
-| **Quality harness** | The part of the harness that keeps code healthy: the checks, the gates they run at, and the policies, ratchets and waivers behind them. This site and its skills describe it. |
-| **Life cycle** | The loops that software moves through: the project, each change, and the agent's own turns. See [the life cycle](/concepts/life-cycle/). |
-| **Gate** | A checkpoint in the life cycle where checks run and must pass before work moves on. |
-| **Check** | One deterministic rule with a pass or fail result, such as a lint rule, a policy or a test. |
-| **Advisory review** | A model's or person's judgment on a change, such as an AI reviewer or a reflection prompt. Useful, but never a gate: it can vary from run to run, and a model reviewing another model's work may share its blind spots. |
+| <span id="coding-agent"></span>**Coding agent** | A model working through a tool that lets it read, edit and run code, such as Claude Code, OpenAI Codex, GitHub Copilot or Google Antigravity. On this site, "agent" alone means a coding agent. |
+| <span id="contributor"></span>**Contributor** | Anyone who changes the project: a coding agent, an engineer, or a product owner who edits specs and docs. The checks treat every contributor the same way. See [principles](/concepts/principles/). |
+| <span id="harness"></span>**Harness** | Everything around a model that turns it into an agent: tools, instructions, permissions and feedback. Coding agents ship with a base harness. |
+| <span id="quality-harness"></span>**Quality harness** | The part of the harness that keeps code healthy: the checks, the gates they run at, and the policies, ratchets and waivers behind them. This site and its skills describe it. |
+| <span id="life-cycle"></span>**Life cycle** | The loops that software moves through: the project, each change, and the agent's own turns. See [the life cycle](/concepts/life-cycle/). |
+| <span id="gate"></span>**Gate** | A checkpoint in the life cycle where checks run and must pass before work moves on. |
+| <span id="check"></span>**Check** | One deterministic rule with a pass or fail result, such as a lint rule, a policy or a test. |
+| <span id="advisory-review"></span>**Advisory review** | A model's or person's judgment on a change, such as an AI reviewer or a reflection prompt. Useful, but never a gate: it can vary from run to run, and a model reviewing another model's work may share its blind spots, so a different model may help where you can use one. |
 
 On this site, "the harness" alone means the quality harness.
 
