@@ -7,6 +7,9 @@ The words this site uses, and how they relate to common industry terms.
 
 Naming is hard, and several of these words have other meanings elsewhere. This page says how this site uses them. The aim is to fit common industry usage, not to define a standard.
 
+<!-- terms:start -->
+<!-- Generated from site/src/data/terms.json by `npm run bundle`. Edit the data, not this table. -->
+
 | Term | Meaning here |
 | --- | --- |
 | <span id="coding-agent"></span>**Coding agent** | A model working through a tool that lets it read, edit and run code, such as Claude Code, OpenAI Codex, GitHub Copilot or Google Antigravity. On this site, "agent" alone means a coding agent. |
@@ -17,6 +20,8 @@ Naming is hard, and several of these words have other meanings elsewhere. This p
 | <span id="gate"></span>**Gate** | A checkpoint in the life cycle where checks run and must pass before work moves on. |
 | <span id="check"></span>**Check** | One deterministic rule with a pass or fail result, such as a lint rule, a policy or a test. |
 | <span id="advisory-review"></span>**Advisory review** | A model's or person's judgment on a change, such as an AI reviewer or a reflection prompt. Useful, but never a gate: it can vary from run to run, and a model reviewing another model's work may share its blind spots, so a different model may help where you can use one. |
+
+<!-- terms:end -->
 
 On this site, "the harness" alone means the quality harness.
 

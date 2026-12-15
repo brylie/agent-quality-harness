@@ -4,6 +4,7 @@ import starlight from '@astrojs/starlight';
 import starlightLlmsTxt from 'starlight-llms-txt';
 import { unified } from '@astrojs/markdown-remark';
 import { readFileSync } from 'node:fs';
+import { termTooltips } from './src/plugins/term-tooltips.mjs';
 
 // The site address lives in one place: `homepage` in the root package.json.
 // The bundling script reads it too. With a custom domain, the base is "/".
@@ -34,7 +35,9 @@ export default defineConfig({
   base,
   markdown: {
     processor: unified({
-      rehypePlugins: [prefixBase],
+      // Term tooltips read the same data as the Terms table. They run before
+      // prefixBase, while links still start at the site root.
+      rehypePlugins: [termTooltips({ terms: JSON.parse(readFileSync(new URL('./src/data/terms.json', import.meta.url), 'utf8')) }), prefixBase],
       // Footnotes hold each page's sources; see /contributing/writing-docs/.
       remarkRehype: { footnoteLabel: 'Sources', footnoteBackLabel: (i) => `Back to reference ${i + 1}` },
     }),

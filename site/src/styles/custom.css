@@ -18,3 +18,46 @@
   white-space: normal;
   font-size: var(--sl-text-h4);
 }
+
+/* Tooltips on links to a term; see src/plugins/term-tooltips.mjs. They show
+   on hover and on keyboard focus. Touch screens have no hover, so there the
+   link just opens the term. */
+.sl-markdown-content .term-ref {
+  position: relative;
+}
+
+.sl-markdown-content .term-tip {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  z-index: 10;
+  width: max-content;
+  max-width: min(22rem, 80vw);
+  margin-top: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.375rem;
+  background: var(--sl-color-bg-nav);
+  color: var(--sl-color-text);
+  box-shadow: var(--sl-shadow-md);
+  font-size: var(--sl-text-sm);
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1.45;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.1s;
+  pointer-events: none;
+}
+
+.sl-markdown-content .term-ref:hover .term-tip,
+.sl-markdown-content .term-ref:focus-within .term-tip {
+  visibility: visible;
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .sl-markdown-content .term-tip {
+    display: none;
+  }
+}
