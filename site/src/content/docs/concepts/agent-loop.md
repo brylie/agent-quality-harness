@@ -52,7 +52,7 @@ A hook works like a habit anchored to something you already do: after every edit
   </g>
 </svg>
 
-Coding agents such as Claude Code, OpenAI Codex, GitHub Copilot and Google Antigravity can run commands at fixed points, called hooks. They give the quality harness three [gates](/concepts/terms/) inside the agent:
+Coding agents such as Claude Code, OpenAI Codex, GitHub Copilot and Google Antigravity can run commands at fixed points, called hooks. They give the quality harness three [gates](/concepts/terms/#the-gates) inside the agent:
 
 - **Tool gate**, before a tool call. Block an edit to a protected file, or a destructive git command. This is *mistake-proofing* (poka-yoke, from the Toyota Production System)[^poka-yoke]: the wrong action is simply not possible.
 - **Edit gate**, after a file edit. Run the formatter and a fast lint on that file. Keep this under a second.

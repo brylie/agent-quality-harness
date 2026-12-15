@@ -62,7 +62,7 @@ A change can pass every check and still not do what its description says. One wa
 
 Jon Nen's team uses this to grade every change, and lets only well-graded changes merge without a person. They report that poorly graded changes fell from a third to under a tenth in two months, while changes also became much smaller.[^nen] Small changes are easier to read cold, which is one more reason to keep them small.
 
-A cold read is an [advisory review](/concepts/terms/): it can decide whether a change needs a person, but it should not be the only thing between a change and the main branch. Where you can, use a different model for it than the one that wrote the change. It may catch something the first model missed, though two models can share blind spots too.
+A cold read is an [advisory review](/concepts/terms/#advisory-review): it can decide whether a change needs a person, but it should not be the only thing between a change and the main branch. Where you can, use a different model for it than the one that wrote the change. It may catch something the first model missed, though two models can share blind spots too.
 
 ## Further reading
 

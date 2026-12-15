@@ -50,7 +50,9 @@ function anchorsOf(text) {
   const headings = [...body.matchAll(/^#{1,6}[ \t]+(.+?)[ \t]*#*$/gm)].map((m) =>
     m[1].replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, ''),
   );
-  return new Set(headings.map(slug));
+  // Explicit anchors too, such as a term in a table: <span id="advisory-review"></span>
+  const ids = [...body.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  return new Set([...headings.map(slug), ...ids]);
 }
 
 function pageFor(urlPath) {
