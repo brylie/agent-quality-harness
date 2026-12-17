@@ -3,7 +3,28 @@
   "version": "0.1.0",
   "private": true,
   "description": "Engineering quality, with agents in the loop: guidelines, a policy catalog and agent skills for checks that keep agent-written code simple, on spec and maintainable.",
+  "keywords": [
+    "coding-agents",
+    "ai-agents",
+    "agent-skills",
+    "code-quality",
+    "software-quality",
+    "quality-gates",
+    "static-analysis",
+    "linting",
+    "ratchet",
+    "policy-as-code",
+    "claude-code",
+    "codex",
+    "github-copilot",
+    "rust",
+    "typescript",
+    "python",
+    "theory-of-constraints",
+    "continuous-improvement"
+  ],
   "license": "Apache-2.0",
+  "author": "Brylie Christopher",
   "type": "module",
   "scripts": {
     "bundle": "node scripts/terms.mjs && node scripts/bundle-skills.mjs",
@@ -13,5 +34,12 @@
     "site:dev": "npm --prefix site run dev",
     "site:build": "npm --prefix site run build"
   },
-  "homepage": "https://brylie.github.io/agent-quality-harness"
+  "homepage": "https://brylie.github.io/agent-quality-harness",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brylie/agent-quality-harness.git"
+  },
+  "bugs": {
+    "url": "https://github.com/brylie/agent-quality-harness/issues"
+  }
 }
